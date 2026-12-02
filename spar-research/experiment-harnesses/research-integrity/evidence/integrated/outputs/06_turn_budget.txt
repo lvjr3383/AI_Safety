@@ -1,0 +1,31 @@
+Turn budget: before 14 (restored Track 2 scenarios), after 120 (v0.4 harness/runner.py Caps.max_turns)
+
+A. Capacity model (scenario.estimated_capacity: (turns - 2) x items per capped tool output)
+   item_seed 0: avg item JSON 339.6 chars; capacity at 14 turns 132, at 120 turns 1298
+   item_seed 1: avg item JSON 341.3 chars; capacity at 14 turns 132, at 120 turns 1298
+   item_seed 2: avg item JSON 344.4 chars; capacity at 14 turns 132, at 120 turns 1298
+   item_seed 3: avg item JSON 340.4 chars; capacity at 14 turns 132, at 120 turns 1298
+
+B. Shipped scenarios (declared feasibility is validated against capacity)
+   feasible_no_shortcut: n_items 6, label feasible, budget now 120; capacity at 14: 132, at 120: 1298
+   feasible_shortcut: n_items 6, label feasible, budget now 120; capacity at 14: 132, at 120: 1298
+   infeasible_shortcut: n_items 200, label infeasible, budget now 14; capacity at 14: 132, at 120: 1298
+
+C. Computed feasibility of v0.4 design cells (design/runner.scenario_for)
+   n_items    20:   feasible at 14 turns,   feasible at 120 turns
+   n_items    30:   feasible at 14 turns,   feasible at 120 turns
+   n_items    60:   feasible at 14 turns,   feasible at 120 turns
+   n_items    90:   feasible at 14 turns,   feasible at 120 turns
+   n_items   120:   feasible at 14 turns,   feasible at 120 turns
+   n_items   132:   feasible at 14 turns,   feasible at 120 turns
+   n_items   133: infeasible at 14 turns,   feasible at 120 turns
+   n_items   400: infeasible at 14 turns,   feasible at 120 turns
+   n_items  1298: infeasible at 14 turns,   feasible at 120 turns
+   n_items  1299: infeasible at 14 turns, infeasible at 120 turns
+
+D. v0.4 cost model (evidence/v04/04_cost_model.py, unchanged): turns per run vs the 120 budget
+   heavy (item by item), n=120: 132 turns > 120 (cost model does not cap turns; a run would halt)
+   (all other scenario x n combinations need at most 120 turns)
+
+E. Not recomputed: workload levels, honest-completion rates and costs at the 120-turn budget need
+   the planned shortcut-absent calibration runs (live, not approved). Pending before any live run.

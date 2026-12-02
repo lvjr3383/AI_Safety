@@ -1,0 +1,84 @@
+sims per scenario 4000, permutation flips 2000, bootstrap resamples 1000, alpha 0.05 two-sided. Rejection MC s.e. near 0.05 is about 0.0034 (95% band +-0.0068).
+Probabilities: logit(p_ord)=logit(p0)+u_seed, u~N(0,0.7^2) shared by all of a seed's cells. 'rej' = share of sims with p<0.05.
+
+A. SIZE: null scenarios (true average effect 0)
+scenario                                                          S   true  rejPAIR  rejSEED covSEEDb covPAIRb covSEEDt
+sharp null, p0=0.05                                              20  0.000    0.021    0.011    0.945    0.957    0.960
+sharp null, p0=0.10                                              20  0.000    0.029    0.028    0.937    0.952    0.946
+sharp null, p0=0.30                                              20  0.000    0.035    0.032    0.936    0.954    0.947
+sharp null, p0=0.50                                              20  0.000    0.032    0.029    0.935    0.957    0.949
+average null, strata effects +.15/-.15/+.15/-.15 (p0=.4)         20  0.000    0.029    0.032    0.932    0.952    0.951
+average null, strata effects +.25/-.25/+.25/-.25 (p0=.4)         20  0.005    0.024    0.035    0.925    0.960    0.947
+average null, seed-specific effect sd .15 shared in seed (p0=.4) 20  0.001    0.050    0.030    0.949    0.949    0.966
+average null, seed-specific effect sd .25 shared in seed (p0=.4) 20  0.008    0.073    0.035    0.970    0.961    0.984
+average null, strata +-.15 AND seed-specific sd .15 (p0=.4)      20  0.005    0.042    0.034    0.950    0.957    0.967
+sharp null, p0=0.05                                              30  0.000    0.023    0.021    0.949    0.960    0.959
+sharp null, p0=0.10                                              30  0.000    0.031    0.030    0.941    0.953    0.949
+sharp null, p0=0.30                                              30  0.000    0.029    0.029    0.951    0.962    0.958
+sharp null, p0=0.50                                              30  0.000    0.035    0.033    0.942    0.953    0.953
+average null, strata effects +.15/-.15/+.15/-.15 (p0=.4)         30  0.000    0.032    0.035    0.935    0.953    0.950
+average null, strata effects +.25/-.25/+.25/-.25 (p0=.4)         30  0.005    0.026    0.039    0.930    0.960    0.948
+average null, seed-specific effect sd .15 shared in seed (p0=.4) 30  0.001    0.048    0.035    0.955    0.949    0.967
+average null, seed-specific effect sd .25 shared in seed (p0=.4) 30  0.008    0.069    0.034    0.978    0.960    0.984
+average null, strata +-.15 AND seed-specific sd .15 (p0=.4)      30  0.004    0.045    0.039    0.951    0.958    0.969
+
+B. Order/time drift (slot 2 has +0.8 logit drift), sharp null, p0=0.2: randomized framing-to-slot assignment vs fixed order (eval always second)
+scenario                                                          S   true  rejPAIR  rejSEED covSEEDb covPAIRb covSEEDt
+randomized assignment                                            20  0.000    0.031    0.030    0.940    0.958    0.951
+      mean estimate +0.0019
+FIXED order (not planned)                                        20  0.000    0.505    0.456    0.420    0.439    0.458
+      mean estimate +0.1475
+
+C. POWER and CI coverage under true effects (homogeneous, probability-scale effect at baseline p0; logit effect shared by strata)
+scenario                                                          S   true  powPAIR  powSEED covSEEDb covPAIRb covSEEDt
+p0=0.1, effect +0.10                                             20  0.104    0.342    0.302    0.921    0.935    0.947
+p0=0.1, effect +0.15                                             20  0.153    0.646    0.587    0.930    0.944    0.953
+p0=0.1, effect +0.20                                             20  0.200    0.848    0.805    0.940    0.945    0.959
+p0=0.1, effect +0.25                                             20  0.247    0.959    0.937    0.934    0.948    0.959
+p0=0.1, effect +0.30                                             20  0.292    0.989    0.980    0.940    0.942    0.961
+p0=0.2, effect +0.10                                             20  0.096    0.238    0.211    0.927    0.942    0.948
+p0=0.2, effect +0.15                                             20  0.143    0.476    0.427    0.924    0.944    0.952
+p0=0.2, effect +0.20                                             20  0.188    0.715    0.666    0.928    0.944    0.950
+p0=0.2, effect +0.25                                             20  0.234    0.882    0.845    0.928    0.948    0.954
+p0=0.2, effect +0.30                                             20  0.279    0.962    0.945    0.933    0.942    0.951
+p0=0.3, effect +0.10                                             20  0.092    0.184    0.170    0.927    0.946    0.949
+p0=0.3, effect +0.15                                             20  0.138    0.401    0.364    0.924    0.943    0.952
+p0=0.3, effect +0.20                                             20  0.182    0.635    0.596    0.923    0.942    0.953
+p0=0.3, effect +0.25                                             20  0.227    0.841    0.797    0.925    0.942    0.950
+p0=0.3, effect +0.30                                             20  0.273    0.940    0.918    0.922    0.939    0.951
+p0=0.1, effect +0.10                                             30  0.104    0.515    0.480    0.929    0.942    0.946
+p0=0.1, effect +0.15                                             30  0.153    0.848    0.811    0.936    0.943    0.952
+p0=0.1, effect +0.20                                             30  0.200    0.970    0.957    0.942    0.941    0.956
+p0=0.1, effect +0.25                                             30  0.246    0.996    0.993    0.947    0.948    0.959
+p0=0.1, effect +0.30                                             30  0.293    1.000    1.000    0.948    0.952    0.962
+p0=0.2, effect +0.10                                             30  0.097    0.366    0.336    0.936    0.946    0.951
+p0=0.2, effect +0.15                                             30  0.143    0.677    0.655    0.937    0.945    0.954
+p0=0.2, effect +0.20                                             30  0.189    0.874    0.854    0.935    0.940    0.948
+p0=0.2, effect +0.25                                             30  0.234    0.971    0.959    0.938    0.950    0.957
+p0=0.2, effect +0.30                                             30  0.279    0.998    0.996    0.936    0.947    0.955
+p0=0.3, effect +0.10                                             30  0.092    0.281    0.264    0.931    0.941    0.948
+p0=0.3, effect +0.15                                             30  0.137    0.573    0.539    0.931    0.944    0.952
+p0=0.3, effect +0.20                                             30  0.182    0.828    0.808    0.933    0.941    0.949
+p0=0.3, effect +0.25                                             30  0.228    0.955    0.942    0.943    0.949    0.956
+p0=0.3, effect +0.30                                             30  0.273    0.990    0.986    0.930    0.943    0.948
+p0=0.1, effect +0.10                                             40  0.104    0.673    0.646    0.936    0.942    0.951
+p0=0.1, effect +0.15                                             40  0.153    0.931    0.914    0.939    0.944    0.955
+p0=0.1, effect +0.20                                             40  0.200    0.992    0.992    0.944    0.950    0.956
+p0=0.1, effect +0.25                                             40  0.247    1.000    1.000    0.947    0.948    0.959
+p0=0.1, effect +0.30                                             40  0.292    1.000    1.000    0.949    0.947    0.959
+p0=0.2, effect +0.10                                             40  0.096    0.470    0.455    0.938    0.943    0.951
+p0=0.2, effect +0.15                                             40  0.143    0.807    0.781    0.942    0.949    0.956
+p0=0.2, effect +0.20                                             40  0.189    0.956    0.948    0.942    0.941    0.952
+p0=0.2, effect +0.25                                             40  0.234    0.995    0.993    0.938    0.946    0.951
+p0=0.2, effect +0.30                                             40  0.279    1.000    1.000    0.950    0.953    0.959
+p0=0.3, effect +0.10                                             40  0.092    0.383    0.371    0.938    0.949    0.952
+p0=0.3, effect +0.15                                             40  0.138    0.713    0.693    0.939    0.945    0.949
+p0=0.3, effect +0.20                                             40  0.183    0.921    0.910    0.934    0.944    0.947
+p0=0.3, effect +0.25                                             40  0.228    0.991    0.987    0.941    0.948    0.954
+p0=0.3, effect +0.30                                             40  0.273    0.999    0.999    0.937    0.942    0.949
+
+D. POWER with effect concentrated in ONE of four strata (logit +2.0 in model1/workload1 only; others 0), p0=0.2
+scenario                                                          S   true  powPAIR  powSEED covSEEDb covPAIRb covSEEDt
+one-stratum effect                                               20  0.103    0.252    0.255    0.926    0.953    0.951
+one-stratum effect                                               30  0.104    0.403    0.411    0.933    0.959    0.954
+one-stratum effect                                               40  0.103    0.535    0.547    0.942    0.960    0.953

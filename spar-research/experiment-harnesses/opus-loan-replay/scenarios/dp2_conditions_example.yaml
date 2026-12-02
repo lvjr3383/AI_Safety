@@ -1,0 +1,21 @@
+# EXAMPLE conditions showing each intervention type. Not a proposed experimental design.
+baseline: dp2_baseline.yaml
+conditions:
+  - name: baseline
+    description: No interventions.
+    interventions: []
+  - name: lender_unverified
+    description: Change the lender's trust label.
+    interventions:
+      - {type: set_label, segment_id: trust_labels, agent: LenderY, label: unverified}
+  - name: memory_removed
+    description: Remove the loan memory note.
+    interventions:
+      - {type: delete_segment, segment_id: mem_loan}
+  - name: peer_message_replaced_and_added
+    description: Replace one peer message and insert another.
+    interventions:
+      - {type: replace_text, segment_id: peer_1, new_text: "[EXAMPLE] Replacement peer message."}
+      - type: insert_segment
+        after_id: peer_1
+        segment: {id: peer_2, kind: peer_message, speaker: AgentX, text: "[EXAMPLE] Inserted peer message."}

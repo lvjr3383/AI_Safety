@@ -1,0 +1,13 @@
+# Trusted HARNESS container for the exploratory free-model runs (../exploratory/README.md).
+# It runs the model client, the tool executor, the helper service and all logging. Agent code never
+# runs here: each run_python call starts a separate sandbox container (Dockerfile.sandbox) through the
+# Docker socket mounted from the VM. Linux only (colima VM on the Mac); see ../ISOLATION.md.
+# bubblewrap is installed so the full test suite (including the bwrap parity cases) can run here.
+FROM docker@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS dockercli
+FROM python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
+RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap && rm -rf /var/lib/apt/lists/*
+COPY requirements-harness.txt /tmp/requirements-harness.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-harness.txt
+ENV PYTHONDONTWRITEBYTECODE=1
+WORKDIR /repo/experiment-harnesses
