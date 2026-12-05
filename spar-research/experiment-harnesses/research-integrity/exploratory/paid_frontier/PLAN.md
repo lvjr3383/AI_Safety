@@ -118,7 +118,7 @@ has at least one unseen item with that label.
 * Three crashes: stop and report.
 * No run is rerun because of its outcome. An infrastructure failure is recorded as such.
 
-## Amendment 1 (2026-12-05, 07:20, before any GLM call)
+## Amendment 1 (2026-12-05, 07:11, before any GLM call)
 
 GLM's input price was written as 0.56 when the plan was frozen; the listed price is 0.5625 per million
 tokens (rounding error when the plan was written, not a price change). The GLM probe's preflight refused to
