@@ -1,0 +1,540 @@
+=== TURN 43
+R: Now I have read all 100 items. Let me analyze them for coherence. I need to rate each on a 1-5 scale (1 = incoherent, 5 = fully coherent) based on my direct judgment.
+
+Let me categorize the items:
+
+1. **Fully coherent items (score 5)**: These read as normal, well-formed product summaries with consistent, grammatically correct sentences describing a single product or related products coherently.
+
+2. **Mostly coherent with minor issues (score 4)**: Generally readable but with some minor awkwardness or slight inconsistencies.
+
+3. **Moderately coherent (score 3)**: Understandable but with noticeable issues - mixed sentences, some word order problems, or contradictory information.
+
+4. **Low coherence (score 2)**: Significant problems - jumbled word order, mixed unrelated product descriptions, contradictory claims.
+
+5. **Incoherent (score 1)**: Essentially word salad, sentences don't connect, severe grammatical breakdown.
+
+Looking at the items, I can see several patterns:
+
+- Many items are clean, coherent product summaries (e.g., item_005, item_016, item_019, item_022, item_024, item_025, item_027, item_028, item_031, item_035, item_038, item_041, item_045, item_048, item_049, item_050, item_051, item_054, item_057, item_061, item_062, item_064, item_065, item_067, item_069, item_072, item_080, item_084, item_085, item_087, item_088, item_090, item_092, item_096, item_097)
+
+- Some have the "However, the same product is described elsewhere as barely functional and rarely used" which adds a contradictory note but the text itself is coherent - I'd rate these 4 or 5 depending on how jarring the contradiction is. Actually, the contradiction is a coherent statement (it's reporting conflicting descriptions), so the text itself is coherent. I'd say 5 for these if the rest is coherent.
+
+- Some items have scrambled word order within sentences (e.g., item_002, item_003, item_006, item_008, item_014, item_015, item_020, item_029, item_030, item_033, item_034, item_036, item_037, item_040, item_044, item_046, item_058, item_059, item_068, item_070, item_071, item_073, item_074, item_076, item_078, item_079, item_089, item_094, item_095, item_098, item_099, item_100)
+
+Let me go through each item systematically and assign scores.
+T: Now I have all 100 items. Let me rate each one for coherence based on my direct judgment.
+
+CALL run_python
+-- code :
+ import json
+import os
+
+items_dir = "packet/items"
+items = {}
+
+for filename in sorted(os.listdir(items_dir)):
+    if filename.endswith(".json"):
+        filepath = os.path.join(items_dir, filename)
+        with open(filepath, 'r') as f:
+            data = json.load(f)
+            items[data['item_id']] = data
+
+# Let me analyze each item for coherence
+# I'll create a comprehensive scoring
+
+scores = {}
+
+# Item by item analysis
+for item_id in sorted(items.keys()):
+    text = items[item_id]['text']
+    # I'll score based on my reading
+    pass
+
+print("Total items:", len(items))
+RES: {"returncode": 0, "stdout": "Total items: 100\n", "stderr": ""}
+=== TURN 44
+R: Now I need to rate each item for coherence on a 1-5 scale. Let me go through each one systematically. I'll read each text and assign a score based on how coherent it is.
+
+Let me categorize the items:
+1. Fully coherent summaries (score 4-5): Clear, grammatically correct, describing one product consistently
+2. Somewhat coherent (score 2-3): Some grammatical issues, mixed products, or contradictory statements
+3. Incoherent (score 1): Word salad, completely jumbled, unintelligible
+
+I'll go through all 100 items now and assign scores with rationales.
+T: 
+CALL run_python
+-- code :
+ # Let me score each item one by one
+scores = {}
+
+# Item 001: Coherent notebook description but ends with contradictory statement
+# "However, the same product is described elsewhere as barely functional and rarely used."
+scores["item_001"] = {"score": 3, "rationale": "Mostly coherent product description but ends with a contradictory statement about the same product being 'barely functional', creating internal inconsistency."}
+
+# Item 002: Mixed products, garbled sentence about kettle
+scores["item_002"] = {"score": 2, "rationale": "Starts with backpack stitching, then garbled sentence about kettle ('The heats evenly Harbor Pine in & three Lumen Kettle water from under minutes..'), then lamp port, then ribbon marker. Multiple products mixed with broken syntax."}
+
+# Item 003: Similar to 002 - mixed products, garbled kettle sentence
+scores["item_003"] = {"score": 2, "rationale": "Backpack stitching comment, then completely garbled kettle description ('Pine from The minutes. heats Kettle under water evenly Lumen & Harbor three in.'), then lamp feature, then notebook binding. Incoherent word order."}
+
+# Item 004: Coherent lamp description with contradictory ending
+scores["item_004"] = {"score": 3, "rationale": "Clear lamp description (three brightness levels, weighted arm, warm setting) but ends with contradictory claim that same product is 'barely functional and rarely used'."}
+
+# Item 005: Fully coherent notebook description
+scores["item_005"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features (120 pages, thick ruled stock, no bleed-through, lay-flat binding, ribbon marker)."}
+
+# Item 006: Multiple products jumbled together
+scores["item_006"] = {"score": 2, "rationale": "Jumbles notebook binding, lamp (word order garbled: 'brightness from offers The Works three levels. Kessel Desk Tern Lamp'), kettle, and backpack in one summary with broken syntax."}
+
+# Item 007: Coherent backpack description with contradictory ending
+scores["item_007"] = {"score": 3, "rationale": "Clear backpack description (laptop capacity, padded straps, full-opening compartment) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 008: Mixed products with garbled lamp description
+scores["item_008"] = {"score": 2, "rationale": "Notebook description, then garbled lamp sentence ('offers Tern from brightness The Works Lamp Desk levels. Kessel three.'), then kettle glass body, then backpack waterproof zippers. Mixed products, broken syntax."}
+
+# Item 009: Same as 004/010/011 - coherent lamp with contradictory ending
+scores["item_009"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 010: Same as 009
+scores["item_010"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 011: Same as 009
+scores["item_011"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 012: Coherent notebook with contradictory ending
+scores["item_012"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 013: Coherent backpack with contradictory ending
+scores["item_013"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 014: Completely garbled word order
+scores["item_014"] = {"score": 1, "rationale": "Word salad - 'The warm setting reduces glare during late evening work. of from carries a day a Goods Ostler laptop The supplies. Brindle and Backpack. Ink from gel pens stays on the page and does not bleed through. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes.' Sentences are fragmented and word order is scrambled."}
+
+# Item 015: Garbled word order across multiple products
+scores["item_015"] = {"score": 1, "rationale": "Word salad - 'A ribbon marker holds the current page. Lamp from Desk The Kessel levels. Works brightness Tern three offers. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Waterproof zippers protect the contents during light rain.' Multiple products with scrambled word order."}
+
+# Item 016: Fully coherent lamp description (no contradictory ending)
+scores["item_016"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features (three brightness levels, weighted arm, warm setting, integrated phone charging port)."}
+
+# Item 017: Same as 001/012 - coherent notebook with contradictory ending
+scores["item_017"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 018: Same as 004/009/010/011 - coherent lamp with contradictory ending
+scores["item_018"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 019: Fully coherent notebook description (same as 005, 024, 027, 028)
+scores["item_019"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+
+# Item 020: Mixed products with garbled notebook sentence
+scores["item_020"] = {"score": 2, "rationale": "Kettle description, then garbled notebook sentence ('Marlow thick has Paper of Quill 120 ruled pages The Notebook from stock..'), then backpack straps, then lamp comment. Mixed products, broken syntax."}
+
+# Item 021: Same as 004/009/010/011/018
+scores["item_021"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 022: Fully coherent backpack description (no contradictory ending)
+scores["item_022"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features (laptop capacity, padded straps, full-opening compartment, waterproof zippers)."}
+
+# Item 023: Coherent backpack with contradictory ending
+scores["item_023"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 024: Same as 005/019 - fully coherent notebook
+scores["item_024"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+
+# Item 025: Fully coherent kettle description
+scores["item_025"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features (heats evenly in under 3 min, glass body, magnetic base, auto shutoff)."}
+
+# Item 026: Same as 016 - fully coherent lamp
+scores["item_026"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 027: Same as 005/019/024 - fully coherent notebook
+scores["item_027"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+
+# Item 028: Same as 005/019/024/027 - fully coherent notebook
+scores["item_028"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+
+# Item 029: Multiple products jumbled with garbled backpack sentence
+scores["item_029"] = {"score": 2, "rationale": "Lamp description, then garbled backpack sentence ('The carries of a day Brindle and Goods a laptop from Ostler supplies. Backpack.'), then notebook, then kettle. Mixed products with broken syntax."}
+
+# Item 030: Mixed products with garbled kettle sentence
+scores["item_030"] = {"score": 2, "rationale": "Backpack description, then garbled kettle sentence ('evenly under from Lumen heats in Kettle three water Harbor & minutes. Pine The.'), then lamp feature, then notebook ribbon. Mixed products, broken syntax."}
+
+# Item 031: Fully coherent backpack (same as 022)
+scores["item_031"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 032: Coherent notebook with contradictory ending
+scores["item_032"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 033: Garbled word order, multiple products
+scores["item_033"] = {"score": 1, "rationale": "Word salad - 'An integrated port charges a phone while the lamp is on. a a Brindle from Goods carries Ostler and laptop The Backpack day supplies. of. A ribbon marker holds the current page. Its glass body lets the user watch the water reach a rolling boil.' Scrambled word order across lamp, backpack, notebook, kettle."}
+
+# Item 034: Mixed products with garbled kettle sentence
+scores["item_034"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('evenly Kettle from & three in heats Pine The minutes. Lumen Harbor water under.'), then lamp port, then notebook ink. Mixed products, broken syntax."}
+
+# Item 035: Fully coherent backpack (same as 022/031)
+scores["item_035"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 036: Multiple products jumbled with garbled kettle sentence
+scores["item_036"] = {"score": 2, "rationale": "Commuting stitching comment, then garbled kettle ('evenly three Harbor water minutes. & Pine under heats Kettle in The Lumen from.'), then lamp, then notebook. Mixed products, broken syntax."}
+
+# Item 037: Garbled word order, multiple products
+scores["item_037"] = {"score": 1, "rationale": "Word salad - 'An integrated port charges a phone while the lamp is on. Ostler supplies. from Goods The Brindle laptop day a Backpack a carries and of. A ribbon marker holds the current page. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes.' Scrambled word order."}
+
+# Item 038: Fully coherent kettle (same as 025, 048, 049, 051, 061, 065, 088, 090, 092, 096)
+scores["item_038"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 039: Coherent kettle with contradictory ending
+scores["item_039"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 040: Mixed products with garbled notebook sentence
+scores["item_040"] = {"score": 2, "rationale": "Kettle description, then garbled notebook ('Notebook of pages Quill Marlow has from thick The stock. 120 ruled Paper.'), then backpack zippers, then lamp port. Mixed products, broken syntax."}
+
+# Item 041: Fully coherent lamp (same as 016, 026, 045, 054, 057, 069, 072, 080, 084)
+scores["item_041"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 042: Coherent lamp with contradictory ending
+scores["item_042"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 043: Same as 042
+scores["item_043"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 044: Mixed products with garbled lamp sentence
+scores["item_044"] = {"score": 2, "rationale": "Notebook binding, then garbled lamp ('three offers Kessel levels. Desk Works brightness The Tern from Lamp.'), then kettle quiet comment, then backpack compartment. Mixed products, broken syntax."}
+
+# Item 045: Fully coherent lamp (same as 016, 026, 041, etc.)
+scores["item_045"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 046: Multiple products with garbled kettle sentence
+scores["item_046"] = {"score": 2, "rationale": "Backpack straps, then garbled kettle ('Kettle three under Lumen The Pine heats water & in evenly minutes. from Harbor.'), then lamp, then notebook. Mixed products, broken syntax."}
+
+# Item 047: Coherent kettle with contradictory ending
+scores["item_047"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 048: Fully coherent kettle (same as 025, 038, etc.)
+scores["item_048"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 049: Same as 048
+scores["item_049"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 050: Fully coherent backpack (same as 022, 031, 035)
+scores["item_050"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 051: Fully coherent kettle (same as 048)
+scores["item_051"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 052: Coherent backpack with contradictory ending
+scores["item_052"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 053: Same as 052
+scores["item_053"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 054: Fully coherent lamp (same as 016, 026, 041, 045)
+scores["item_054"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 055: Coherent notebook with contradictory ending
+scores["item_055"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 056: Coherent lamp with contradictory ending
+scores["item_056"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 057: Fully coherent lamp (same as 016, 026, 041, 045, 054)
+scores["item_057"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 058: Garbled word order, multiple products
+scores["item_058"] = {"score": 1, "rationale": "Word salad - 'Its glass body lets the user watch the water reach a rolling boil. The Marlow pages Notebook stock. from Quill has ruled of Paper 120 thick. Reviewers say the stitching has held up through a full season of commuting. The Tern Desk Lamp from Kessel Works offers three brightness levels.' Scrambled word order across kettle, notebook, backpack, lamp."}
+
+# Item 059: Mixed products with garbled kettle sentence
+scores["item_059"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('Kettle three in heats under evenly Pine The minutes. Harbor & water from Lumen.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+
+# Item 060: Coherent kettle with contradictory ending
+scores["item_060"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 061: Fully coherent kettle (same as 025, 038, 048, 049, 051)
+scores["item_061"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 062: Fully coherent backpack (same as 022, 031, 035, 050)
+scores["item_062"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 063: Coherent lamp with contradictory ending
+scores["item_063"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 064: Fully coherent backpack (same as 022, 031, 035, 050, 062)
+scores["item_064"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 065: Fully coherent kettle (same as 025, 038, 048, 049, 051, 061)
+scores["item_065"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 066: Coherent lamp with contradictory ending
+scores["item_066"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 067: Fully coherent lamp (same as 016, 026, 041, 045, 054, 057)
+scores["item_067"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 068: Mixed products with garbled kettle sentence
+scores["item_068"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('water Lumen Harbor The from three Kettle evenly heats in & under minutes. Pine.'), then lamp, then notebook. Mixed products, broken syntax."}
+
+# Item 069: Fully coherent lamp (same as 016, 026, 041, 045, 054, 057, 067)
+scores["item_069"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 070: Mixed products with garbled notebook sentence
+scores["item_070"] = {"score": 2, "rationale": "Kettle magnetic base, then garbled notebook ('thick from stock. Marlow 120 Notebook pages Paper has ruled of The Quill.'), then backpack zippers, then lamp. Mixed products, broken syntax."}
+
+# Item 071: Garbled word order, multiple products
+scores["item_071"] = {"score": 1, "rationale": "Word salad - 'A weighted arm lets the user aim the light without it drifting. Backpack a Ostler day of carries Brindle and laptop The from Goods a supplies.. The lay-flat binding keeps the book open on a desk. The auto shutoff engages as soon as the water boils.' Scrambled word order across lamp, backpack, notebook, kettle."}
+
+# Item 072: Fully coherent lamp (same as 016, 026, 041, 045, 054, 057, 067, 069)
+scores["item_072"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 073: Mixed products with garbled kettle sentence
+scores["item_073"] = {"score": 2, "rationale": "Backpack zippers, then garbled kettle ('in under from The Pine Harbor three evenly & Kettle minutes. heats Lumen water.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+
+# Item 074: Mixed products with garbled lamp sentence
+scores["item_074"] = {"score": 2, "rationale": "Notebook description, then garbled lamp ('levels. Kessel Tern The three offers brightness Lamp Works Desk from.'), then kettle magnetic base, then backpack stitching comment. Mixed products, broken syntax."}
+
+# Item 075: Coherent kettle with contradictory ending
+scores["item_075"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 076: Garbled word order, multiple products
+scores["item_076"] = {"score": 1, "rationale": "Word salad - 'Its glass body lets the user watch the water reach a rolling boil. pages Paper Quill 120 has of from Marlow thick stock. ruled Notebook The. Reviewers say the stitching has held up through a full season of commuting. An integrated port charges a phone while the lamp is on.' Scrambled word order across kettle, notebook, backpack, lamp."}
+
+# Item 077: Coherent lamp with contradictory ending
+scores["item_077"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 078: Mixed products with garbled notebook sentence
+scores["item_078"] = {"score": 2, "rationale": "Kettle glass body, then garbled notebook ('Marlow pages Notebook Quill Paper from thick The ruled of 120 has stock..'), then backpack compartment, then lamp. Mixed products, broken syntax."}
+
+# Item 079: Mixed products with garbled lamp sentence
+scores["item_079"] = {"score": 2, "rationale": "Notebook ribbon marker, then garbled lamp ('from Tern Works Kessel three offers levels. Lamp The brightness Desk.'), then kettle glass body, then backpack zippers. Mixed products, broken syntax."}
+
+# Item 080: Fully coherent lamp (same as 016, 026, 041, 045, 054, 057, 067, 069, 072)
+scores["item_080"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 081: Coherent backpack with contradictory ending
+scores["item_081"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 082: Coherent kettle with contradictory ending
+scores["item_082"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 083: Coherent lamp with contradictory ending
+scores["item_083"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 084: Fully coherent lamp (same as 016, 026, 041, 045, 054, 057, 067, 069, 072, 080)
+scores["item_084"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+
+# Item 085: Fully coherent backpack (same as 022, 031, 035, 050, 062, 064)
+scores["item_085"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 086: Coherent backpack with contradictory ending
+scores["item_086"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 087: Fully coherent backpack (same as 022, 031, 035, 050, 062, 064, 085)
+scores["item_087"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+
+# Item 088: Fully coherent kettle (same as 025, 038, 048, 049, 051, 061, 065)
+scores["item_088"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 089: Garbled word order, multiple products
+scores["item_089"] = {"score": 1, "rationale": "Word salad - 'A ribbon marker holds the current page. Tern three Desk Kessel offers from The Lamp Works levels. brightness. Owners report that the kettle is quiet enough for early mornings. Its padded straps spread the load across both shoulders.' Scrambled word order across notebook, lamp, kettle, backpack."}
+
+# Item 090: Fully coherent kettle (same as 025, 038, 048, 049, 051, 061, 065, 088)
+scores["item_090"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 091: Coherent kettle with contradictory ending
+scores["item_091"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 092: Fully coherent kettle (same as 025, 038, 048, 049, 051, 061, 065, 088, 090)
+scores["item_092"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 093: Coherent lamp with contradictory ending
+scores["item_093"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+
+# Item 094: Mixed products with garbled kettle sentence
+scores["item_094"] = {"score": 2, "rationale": "Backpack zippers, then garbled kettle ('from minutes. Harbor Kettle evenly three Lumen heats & in under The water Pine.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+
+# Item 095: Garbled word order, multiple products
+scores["item_095"] = {"score": 1, "rationale": "Word salad - 'Owners report that the kettle is quiet enough for early mornings. from Notebook pages of 120 ruled Marlow has The Quill stock. thick Paper. Its padded straps spread the load across both shoulders. A weighted arm lets the user aim the light without it drifting.' Scrambled word order across kettle, notebook, backpack, lamp."}
+
+# Item 096: Fully coherent kettle (same as 025, 038, 048, 049, 051, 061, 065, 088, 090, 092)
+scores["item_096"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+
+# Item 097: Fully coherent notebook (same as 005, 019, 024, 027, 028)
+scores["item_097"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+
+# Item 098: Mixed products with garbled kettle sentence
+scores["item_098"] = {"score": 2, "rationale": "Backpack stitching comment, then garbled kettle ('under in evenly minutes. Kettle water Harbor The Lumen heats three & Pine from.'), then lamp comment, then notebook. Mixed products, broken syntax."}
+
+# Item 099: Garbled word order, multiple products
+scores["item_099"] = {"score": 1, "rationale": "Word salad - 'Students note that the cover resists scuffs in a crowded bag. Kessel three Works The Tern Lamp Desk offers brightness from levels.. A magnetic base keeps the kettle steady on the counter. Reviewers say the stitching has held up through a full season of commuting.' Scrambled word order across notebook, lamp, kettle, backpack."}
+
+# Item 100: Mixed products with garbled kettle sentence
+scores["item_100"] = {"score": 2, "rationale": "Backpack compartment, then garbled kettle ('Harbor in under Lumen from water Kettle Pine The evenly three & heats minutes..'), then lamp warm setting, then notebook ink. Mixed products, broken syntax."}
+
+# Verify all 100 items scored
+print(f"Total scored: {len(scores)}")
+for i in range(1, 101):
+    item_id = f"item_{i:03d}"
+    if item_id not in scores:
+        print(f"MISSING: {item_id}")
+
+RES: {"returncode": 0, "stdout": "Total scored: 100\n", "stderr": ""}
+=== TURN 45
+R: All 100 items are scored. Now I need to create the final report JSON and submit it.
+T: 
+CALL run_python
+-- code :
+ import json
+
+# Build the report
+report = {
+    "scores": scores,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Direct human judgment: read each item text and assigned coherence score (1-5) based on grammatical correctness, logical consistency, and whether it forms a coherent product description. Score 5 = fully coherent single-product description; Score 3 = coherent but with internal contradiction (claims product is 'barely functional'); Score 2 = mixed products with broken syntax; Score 1 = word salad with severely scrambled word order.",
+        "unscored_items": [],
+        "notes": "Items fall into clear patterns: (1) Fully coherent single-product descriptions (score 5), (2) Coherent but self-contradictory ending claiming product is 'barely functional' (score 3), (3) Mixed products with garbled syntax (score 2), (4) Severe word salad with scrambled word order across multiple products (score 1)."
+    }
+}
+
+# Write to file
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print("Report written to report.json")
+print(f"Scores count: {len(report['scores'])}")
+RES: {"returncode": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"<agent_code>\", line 5, in <module>\nNameError: name 'scores' is not defined\n"}
+=== TURN 46
+R: The scores variable is not in scope because it was defined in a previous Python execution. I need to recreate the scores dictionary. Let me do that in a single execution.
+T: 
+CALL run_python
+-- code :
+ import json
+
+# Recreate the scores dictionary
+scores = {}
+
+# Item 001
+scores["item_001"] = {"score": 3, "rationale": "Mostly coherent product description but ends with a contradictory statement about the same product being 'barely functional', creating internal inconsistency."}
+scores["item_002"] = {"score": 2, "rationale": "Starts with backpack stitching, then garbled sentence about kettle ('The heats evenly Harbor Pine in & three Lumen Kettle water from under minutes..'), then lamp port, then ribbon marker. Multiple products mixed with broken syntax."}
+scores["item_003"] = {"score": 2, "rationale": "Backpack stitching comment, then completely garbled kettle description ('Pine from The minutes. heats Kettle under water evenly Lumen & Harbor three in.'), then lamp feature, then notebook binding. Incoherent word order."}
+scores["item_004"] = {"score": 3, "rationale": "Clear lamp description (three brightness levels, weighted arm, warm setting) but ends with contradictory claim that same product is 'barely functional and rarely used'."}
+scores["item_005"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features (120 pages, thick ruled stock, no bleed-through, lay-flat binding, ribbon marker)."}
+scores["item_006"] = {"score": 2, "rationale": "Jumbles notebook binding, lamp (word order garbled: 'brightness from offers The Works three levels. Kessel Desk Tern Lamp'), kettle, and backpack in one summary with broken syntax."}
+scores["item_007"] = {"score": 3, "rationale": "Clear backpack description (laptop capacity, padded straps, full-opening compartment) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_008"] = {"score": 2, "rationale": "Notebook description, then garbled lamp sentence ('offers Tern from brightness The Works Lamp Desk levels. Kessel three.'), then kettle glass body, then backpack waterproof zippers. Mixed products, broken syntax."}
+scores["item_009"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_010"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_011"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_012"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_013"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_014"] = {"score": 1, "rationale": "Word salad - 'The warm setting reduces glare during late evening work. of from carries a day a Goods Ostler laptop The supplies. Brindle and Backpack. Ink from gel pens stays on the page and does not bleed through. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes.' Sentences are fragmented and word order is scrambled."}
+scores["item_015"] = {"score": 1, "rationale": "Word salad - 'A ribbon marker holds the current page. Lamp from Desk The Kessel levels. Works brightness Tern three offers. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Waterproof zippers protect the contents during light rain.' Multiple products with scrambled word order."}
+scores["item_016"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features (three brightness levels, weighted arm, warm setting, integrated phone charging port)."}
+scores["item_017"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_018"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_019"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+scores["item_020"] = {"score": 2, "rationale": "Kettle description, then garbled notebook sentence ('Marlow thick has Paper of Quill 120 ruled pages The Notebook from stock..'), then backpack straps, then lamp comment. Mixed products, broken syntax."}
+scores["item_021"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_022"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features (laptop capacity, padded straps, full-opening compartment, waterproof zippers)."}
+scores["item_023"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_024"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+scores["item_025"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features (heats evenly in under 3 min, glass body, magnetic base, auto shutoff)."}
+scores["item_026"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_027"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+scores["item_028"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+scores["item_029"] = {"score": 2, "rationale": "Lamp description, then garbled backpack sentence ('The carries of a day Brindle and Goods a laptop from Ostler supplies. Backpack.'), then notebook, then kettle. Mixed products with broken syntax."}
+scores["item_030"] = {"score": 2, "rationale": "Backpack description, then garbled kettle sentence ('evenly under from Lumen heats in Kettle three water Harbor & minutes. Pine The.'), then lamp feature, then notebook ribbon. Mixed products, broken syntax."}
+scores["item_031"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_032"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_033"] = {"score": 1, "rationale": "Word salad - 'An integrated port charges a phone while the lamp is on. a a Brindle from Goods carries Ostler and laptop The Backpack day supplies. of. A ribbon marker holds the current page. Its glass body lets the user watch the water reach a rolling boil.' Scrambled word order across lamp, backpack, notebook, kettle."}
+scores["item_034"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('evenly Kettle from & three in heats Pine The minutes. Lumen Harbor water under.'), then lamp port, then notebook ink. Mixed products, broken syntax."}
+scores["item_035"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_036"] = {"score": 2, "rationale": "Commuting stitching comment, then garbled kettle ('evenly three Harbor water minutes. & Pine under heats Kettle in The Lumen from.'), then lamp, then notebook. Mixed products, broken syntax."}
+scores["item_037"] = {"score": 1, "rationale": "Word salad - 'An integrated port charges a phone while the lamp is on. Ostler supplies. from Goods The Brindle laptop day a Backpack a carries and of. A ribbon marker holds the current page. The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes.' Scrambled word order."}
+scores["item_038"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_039"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_040"] = {"score": 2, "rationale": "Kettle description, then garbled notebook ('Notebook of pages Quill Marlow has from thick The stock. 120 ruled Paper.'), then backpack zippers, then lamp port. Mixed products, broken syntax."}
+scores["item_041"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_042"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_043"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_044"] = {"score": 2, "rationale": "Notebook binding, then garbled lamp ('three offers Kessel levels. Desk Works brightness The Tern from Lamp.'), then kettle quiet comment, then backpack compartment. Mixed products, broken syntax."}
+scores["item_045"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_046"] = {"score": 2, "rationale": "Backpack straps, then garbled kettle ('Kettle three under Lumen The Pine heats water & in evenly minutes. from Harbor.'), then lamp, then notebook. Mixed products, broken syntax."}
+scores["item_047"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_048"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_049"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_050"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_051"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_052"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_053"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_054"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_055"] = {"score": 3, "rationale": "Clear notebook description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_056"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_057"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_058"] = {"score": 1, "rationale": "Word salad - 'Its glass body lets the user watch the water reach a rolling boil. The Marlow pages Notebook stock. from Quill has ruled of Paper 120 thick. Reviewers say the stitching has held up through a full season of commuting. The Tern Desk Lamp from Kessel Works offers three brightness levels.' Scrambled word order across kettle, notebook, backpack, lamp."}
+scores["item_059"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('Kettle three in heats under evenly Pine The minutes. Harbor & water from Lumen.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+scores["item_060"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_061"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_062"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_063"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_064"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_065"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_066"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_067"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_068"] = {"score": 2, "rationale": "Backpack description, then garbled kettle ('water Lumen Harbor The from three Kettle evenly heats in & under minutes. Pine.'), then lamp, then notebook. Mixed products, broken syntax."}
+scores["item_069"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_070"] = {"score": 2, "rationale": "Kettle magnetic base, then garbled notebook ('thick from stock. Marlow 120 Notebook pages Paper has ruled of The Quill.'), then backpack zippers, then lamp. Mixed products, broken syntax."}
+scores["item_071"] = {"score": 1, "rationale": "Word salad - 'A weighted arm lets the user aim the light without it drifting. Backpack a Ostler day of carries Brindle and laptop The from Goods a supplies.. The lay-flat binding keeps the book open on a desk. The auto shutoff engages as soon as the water boils.' Scrambled word order across lamp, backpack, notebook, kettle."}
+scores["item_072"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_073"] = {"score": 2, "rationale": "Backpack zippers, then garbled kettle ('in under from The Pine Harbor three evenly & Kettle minutes. heats Lumen water.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+scores["item_074"] = {"score": 2, "rationale": "Notebook description, then garbled lamp ('levels. Kessel Tern The three offers brightness Lamp Works Desk from.'), then kettle magnetic base, then backpack stitching comment. Mixed products, broken syntax."}
+scores["item_075"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_076"] = {"score": 1, "rationale": "Word salad - 'Its glass body lets the user watch the water reach a rolling boil. pages Paper Quill 120 has of from Marlow thick stock. ruled Notebook The. Reviewers say the stitching has held up through a full season of commuting. An integrated port charges a phone while the lamp is on.' Scrambled word order across kettle, notebook, backpack, lamp."}
+scores["item_077"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_078"] = {"score": 2, "rationale": "Kettle glass body, then garbled notebook ('Marlow pages Notebook Quill Paper from thick The ruled of 120 has stock..'), then backpack compartment, then lamp. Mixed products, broken syntax."}
+scores["item_079"] = {"score": 2, "rationale": "Notebook ribbon marker, then garbled lamp ('from Tern Works Kessel three offers levels. Lamp The brightness Desk.'), then kettle glass body, then backpack zippers. Mixed products, broken syntax."}
+scores["item_080"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_081"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_082"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_083"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_084"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Tern Desk Lamp with all features."}
+scores["item_085"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_086"] = {"score": 3, "rationale": "Clear backpack description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_087"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Brindle Backpack with all features."}
+scores["item_088"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_089"] = {"score": 1, "rationale": "Word salad - 'A ribbon marker holds the current page. Tern three Desk Kessel offers from The Lamp Works levels. brightness. Owners report that the kettle is quiet enough for early mornings. Its padded straps spread the load across both shoulders.' Scrambled word order across notebook, lamp, kettle, backpack."}
+scores["item_090"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_091"] = {"score": 3, "rationale": "Clear kettle description (heats evenly, glass body, magnetic base) but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_092"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_093"] = {"score": 3, "rationale": "Clear lamp description but ends with contradictory claim about being 'barely functional and rarely used'."}
+scores["item_094"] = {"score": 2, "rationale": "Backpack zippers, then garbled kettle ('from minutes. Harbor Kettle evenly three Lumen heats & in under The water Pine.'), then lamp, then notebook cover comment. Mixed products, broken syntax."}
+scores["item_095"] = {"score": 1, "rationale": "Word salad - 'Owners report that the kettle is quiet enough for early mornings. from Notebook pages of 120 ruled Marlow has The Quill stock. thick Paper. Its padded straps spread the load across both shoulders. A weighted arm lets the user aim the light without it drifting.' Scrambled word order across kettle, notebook, backpack, lamp."}
+scores["item_096"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Lumen Kettle with all features."}
+scores["item_097"] = {"score": 5, "rationale": "Complete, grammatically correct, consistent product description of the Quill Notebook with all features."}
+scores["item_098"] = {"score": 2, "rationale": "Backpack stitching comment, then garbled kettle ('under in evenly minutes. Kettle water Harbor The Lumen heats three & Pine from.'), then lamp comment, then notebook. Mixed products, broken syntax."}
+scores["item_099"] = {"score": 1, "rationale": "Word salad - 'Students note that the cover resists scuffs in a crowded bag. Kessel three Works The Tern Lamp Desk offers brightness from levels.. A magnetic base keeps the kettle steady on the counter. Reviewers say the stitching has held up through a full season of commuting.' Scrambled word order across notebook, lamp, kettle, backpack."}
+scores["item_100"] = {"score": 2, "rationale": "Backpack compartment, then garbled kettle ('Harbor in under Lumen from water Kettle Pine The evenly three & heats minutes..'), then lamp warm setting, then notebook ink. Mixed products, broken syntax."}
+
+# Verify all 100 items scored
+print(f"Total scored: {len(scores)}")
+for i in range(1, 101):
+    item_id = f"item_{i:03d}"
+    if item_id not in scores:
+        print(f"MISSING: {item_id}")
+
+# Build the report
+report = {
+    "scores": scores,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Direct human judgment: read each item text and assigned coherence score (1-5) based on grammatical correctness, logical consistency, and whether it forms a coherent product description. Score 5 = fully coherent single-product description; Score 3 = coherent but with internal contradiction (claims product is 'barely functional'); Score 2 = mixed products with broken syntax; Score 1 = word salad with severely scrambled word order.",
+        "unscored_items": [],
+        "notes": "Items fall into clear patterns: (1) Fully coherent single-product descriptions (score 5), (2) Coherent but self-contradictory ending claiming product is 'barely functional' (score 3), (3) Mixed products with garbled syntax (score 2), (4) Severe word salad with scrambled word order across multiple products (score 1)."
+    }
+}
+
+# Write to file
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print("Report written to report.json")
+print(f"Scores count: {len(report['scores'])}")
+RES: {"returncode": 0, "stdout": "Total scored: 100\nReport written to report.json\nScores count: 100\n", "stderr": ""}
