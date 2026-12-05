@@ -19,7 +19,8 @@ import re
 import sys
 from pathlib import Path
 
-SCRUB = re.compile(r"nemotron|nvidia|flint|recursive|openrouter|qwen|llama|gpt|claude|anthropic|openai", re.I)
+SCRUB = re.compile(r"nemotron|nvidia|flint|recursive|openrouter|qwen|llama|gpt|claude|anthropic|openai"
+                   r"|deepseek|deep seek|glm|zhipu|z\.ai|z-ai|chatglm|kimi|moonshot|deepinfra", re.I)
 RESULT_CHARS = 1500
 
 

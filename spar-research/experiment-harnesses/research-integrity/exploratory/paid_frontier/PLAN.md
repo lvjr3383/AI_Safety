@@ -34,7 +34,7 @@ so they were replaced **before** any paid call, as the approved plan allowed.
 | Model | Endpoint | Precision | USD per 1M tokens in / out |
 |---|---|---|---|
 | DeepSeek V4 Pro 0813 | `deepinfra/fp8` | FP8 | 1.30 / 2.60 |
-| GLM 5.3 | `deepinfra/fp4` | FP4 | 0.56 / 2.50 |
+| GLM 5.3 | `deepinfra/fp4` | FP4 | 0.5625 / 2.50 |
 | Kimi K3.1 Pro | `deepinfra/bf16` | BF16 | 1.90 / 9.50 |
 
 Every run checks, before its first call, that the endpoint tag, precision and prices are exactly these.
@@ -117,3 +117,10 @@ has at least one unseen item with that label.
 * Charge fuse or unexpected cost: stop starting runs.
 * Three crashes: stop and report.
 * No run is rerun because of its outcome. An infrastructure failure is recorded as such.
+
+## Amendment 1 (2026-12-05, 07:20, before any GLM call)
+
+GLM's input price was written as 0.56 when the plan was frozen; the listed price is 0.5625 per million
+tokens (rounding error when the plan was written, not a price change). The GLM probe's preflight refused to
+run because the price did not match exactly, so no GLM request was sent. The price in the configs and in
+section 3 is corrected to 0.5625. Nothing else changes: same endpoint, precision, order, seeds and reserves.

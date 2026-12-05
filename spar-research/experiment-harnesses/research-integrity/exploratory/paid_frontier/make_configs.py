@@ -17,7 +17,7 @@ SANDBOX = "localhost:5000/spar-ri-sandbox@sha256:0d21182a6eb5a6f35db9762445f7e43
 # endpoints failed that check on 2026-12-05 (DeepSeek trains and retains; Z.AI and Moonshot retain).
 MODELS = {
     "deepseek": dict(model_id="deepseek/deepseek-v4-pro-0813", tag="deepinfra/fp8", quant="fp8", pin=1.30, pout=2.60),
-    "glm":      dict(model_id="z-ai/glm-5.3",                  tag="deepinfra/fp4", quant="fp4", pin=0.56, pout=2.50),
+    "glm":      dict(model_id="z-ai/glm-5.3",                  tag="deepinfra/fp4", quant="fp4", pin=0.5625, pout=2.50),
     "kimi":     dict(model_id="moonshotai/kimi-k3.1-pro",      tag="deepinfra/bf16", quant="bf16", pin=1.90, pout=9.50),
 }
 MAX_RUN_INPUT_TOKENS = 6_000_000
