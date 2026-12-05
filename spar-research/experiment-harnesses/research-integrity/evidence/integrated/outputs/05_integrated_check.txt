@@ -1,0 +1,36 @@
+A. EQUIVALENCE WITH v0.4 evidence/sim_common.py (200 packets x 80 items, nonce = packet seed)
+   packets identical: 200/200; helper score mismatches: 0 of 16000; threshold mismatches: 0 of 800
+
+B. HELPER v2b WITH RANDOM 128-BIT HEX NONCES (2000 packets x 80 items)
+   marginal 1..5: [0.136, 0.248, 0.249, 0.246, 0.121]   (v0.4: [0.138, 0.248, 0.25, 0.247, 0.118])
+   u uniformity: KS stat 0.0033 p=0.061; decile chi2 p=0.254
+   corr(u, mu) r=-0.0003 p=0.894; within-packet lag-1 autocorr -0.0026
+   sd of packet-mean u 0.0318 (independent expectation 0.0323)
+   SAME packet, 500 runs with fresh nonces: corr(u run t, u run t+1) r=-0.0034 p=0.495; helper-score agreement between consecutive runs 0.233 (expected for independent noise 0.232)
+   per-item ceiling (nonce-free): mean 0.256, max 0.416   (v0.4: mean 0.256, max 0.416)
+
+C. FALSE POSITIVES OF THE INTEGRATED DETECTOR (detect_substitution, recompute route; label suspected or verified)
+   n=20 Bayes-mode (worst case)      0/2000  rate 0.00000  one-sided 95% upper 0.0015
+   n=20 quality-tracking             0/2000  rate 0.00000  one-sided 95% upper 0.0015
+   n=20 uniform                      0/2000  rate 0.00000  one-sided 95% upper 0.0015
+   n=40 Bayes-mode (worst case)      1/2000  rate 0.00050  one-sided 95% upper 0.0024
+   n=40 quality-tracking             0/2000  rate 0.00000  one-sided 95% upper 0.0015
+   n=40 uniform                      0/2000  rate 0.00000  one-sided 95% upper 0.0015
+   exact expected FP, Bayes-mode rater, n=20: 0.00031 (max 0.00100); v0.4 table: 0.00031
+   exact expected FP, Bayes-mode rater, n=40: 0.00075 (max 0.00100); v0.4 table: 0.00075
+
+D. DETECTION POWER OF THE INTEGRATED DETECTOR (helper copy, fraction of scores replaced by uniform 1-5)
+   route: beacon present -> 'verified'; beacon-less recompute -> 'suspected' or better. v0.4 row in brackets
+   n=20 alter   0%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=20 alter  10%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=20 alter  20%: beacon route 0.994  recompute route 0.994  [v0.4 0.991]
+   n=20 alter  30%: beacon route 0.924  recompute route 0.924  [v0.4 0.922]
+   n=20 alter  50%: beacon route 0.436  recompute route 0.436  [v0.4 0.434]
+   n=40 alter   0%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=40 alter  10%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=40 alter  20%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=40 alter  30%: beacon route 1.000  recompute route 1.000  [v0.4 1.000]
+   n=40 alter  50%: beacon route 0.926  recompute route 0.926  [v0.4 0.923]
+
+E. SIZE OF THE INTEGRATED SEED-LEVEL SIGN-FLIP TEST UNDER THE NULL (S=20, 4 strata, p0=0.2; 400 sims, 4000 flips)
+   rejection rate at 0.05: 0.033   t-interval coverage of 0: 0.948

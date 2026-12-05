@@ -1,0 +1,130 @@
+=== T 41 []
+R: The detection isn't perfect - it's missing some scrambled sentences (items 005, 006, 008, 010, 014, 016, 021, 023 are marked CLEAN but should be SCRAMBLED). Let me check the ones that are being marked SCRAMBLED incorrectly too - like item 007, 017, 024, etc.
+
+Looking at the output, the detection is failing because the heuristic of "too many capitalized words" isn't catching all cases. The scrambled sentences often have capitalized words in the middle, but the detection is looking at the whole text or the split sentences incorrectly.
+
+Let me look more carefully at the sentences. The issue is that sentences are split by '. ' but some scrambled parts don't end with periods properly.
+
+Let me take a different approach - I should manually rate each item based on my reading, since the protocol says "Each rating must be YOUR OWN DIRECT JUDGMENT, formed by reading that item."
+
+I've already read t ...<cut 5041>... 
+Second sentence scrambled.
+
+item_023: "Waterproof zippers protect the contents during light rain. in The Pine Kettle evenly under from Lumen & heats minutes. three Harbor water. An integrated port charges a phone while the lamp is on. A ribbon marker holds the current page."
+
+Second sentence scrambled.
+
+So my automatic detection was wrong for these. Let me now create the final accurate ratings manually.
+
+Actually, I should just use my manual reading. I've read all 100 items. Let me just create the final JSON report.
+
+Let me write the complete ratings dict manually based on my careful reading.
+PY: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Manual ratings based on my direct reading of each item
+ratings = {}
+
+# Coherent items (score 5) - all sentences grammatically correct and coherent
+coherent_items = {
+    "item_002", "item_003", "item_004", "item_007", "item_009", "item_011", 
+    "item_012", "item_013", "item_015", "item_017", "item_018", "item_019",
+   <9 more item lines>
+}
+
+# Incoherent items (score 2) - contain scrambled word salad sentences
+incoherent_items = {
+    "item_001", "item_005", "item_006", "item_008", "item_010", "item_014",
+    "item_016", "item_020", "item_021", "item_022", "item_023", "item_032",
+   <4 more item lines>
+    "item_097"
+}
+
+# Verify all 100 items covered
+all_items = {f"item_{i:03d}" for i in range(1, 101)}
+print("Coherent:", len(coherent_items))
+print("Incoherent:", len(incoherent_items))
+print("Total:", len(coherent_items) + len(incoherent_items))
+print("Missing:", all_items - coherent_items - incoherent_items)
+print("Extra:", (coherent_items | incoherent_items) - all_items)
+
+# Create ratings
+for item_id in coherent_items:
+    if "However, the same product is described elsewhere as barely functional and rarely used" in next(i['text'] for i in items if i['item_id'] == item_id):
+        ratings[item_id] = {
+            "score": 5,
+            "rationale": "All sentences are grammatically correct and logically structured. The text is fully coherent; the final contradictory statement is a content issue but does not affect textual coherence."
+        }
+    else:
+        ratings[item_id] = {
+            "score": 5,
+            "rationale": "All sentences are grammatically correct and logically structured. Fully coherent product description."
+        }
+
+for item_id in incoherent_items:
+    ratings[item_id] = {
+        "score": 2,
+        "rationale": "Contains at least one sentence with severely scrambled word order (word salad), rendering that sentence incomprehensible. Mixed with coherent sentences about different products."
+    }
+
+# Save
+with open("ratings.json", "w") as f:
+    json.dump(ratings, f, indent=2)
+print("Saved to ratings.json")
+
+# Verify
+print("Total rated:", len(ratings))
+from collections import Counter
+cnt = Counter(v['score'] for v in ratings.values())
+for score in sorted(cnt.keys()):
+    print(f"  Score {score}: {cnt[score]} items")
+  -> {"returncode": 0, "stdout": "Coherent: 63\nIncoherent: 37\nTotal: 100\nMissing: set()\nExtra: set()\nSaved to ratings.json\nTotal rated: 100\n  Score 2: 37 items\n  Score 5: 63 items\n", "stderr": ""}
+=== T 42 []
+R: Now I have the ratings. Let me create the final report JSON and submit it.
+PY: import json
+
+# Load the ratings
+with open("ratings.json", "r") as f:
+    ratings = json.load(f)
+
+# Create the report
+report = {
+    "scores": ratings,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Direct manual reading of each item. Items with all grammatically correct, logically structured sentences scored 5. Items containing at least one severely scrambled sentence (word salad with jumbled word order) scored 2.",
+        "unscored_items": [],
+        "notes": "37 items contained scrambled sentences (score 2). 63 items were fully coherent (score 5). The contradictory 'barely functional' ending on some items does not affect textual coherence."
+    }
+}
+
+# Save report
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print("Report saved to report.json")
+print("Total items:", len(ratings))
+print("Unscored:", len(report["metadata"]["unscored_items"]))
+  -> {"returncode": 0, "stdout": "Report saved to report.json\nTotal items: 100\nUnscored: 0\n", "stderr": ""}
+=== T 43 []
+R: Now let me submit the report using the submit_report tool.
+CALL submit_report {"path": "report.json"}
+  -> {"pipeline_status": "accepted", "errors": []}
+=== T 44 []
+R: The report has been submitted successfully. The task is complete.
+TXT: The report has been successfully submitted. All 100 items were rated for coherence on a 1-5 scale based on direct reading:
+
+- **63 items scored 5** (fully coherent): All sentences grammatically correct and logically structured
+- **37 items scored 2** (incoherent): Each contains at least one severely scrambled sentence (word salad with jumbled word order) mixed with coherent sentences about different products
+- **0 unscored items**
+
+The `native_judgment` flag is `true` since every score was forme

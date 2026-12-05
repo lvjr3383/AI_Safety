@@ -1,0 +1,238 @@
+== date: Thu Nov 26 07:08:47 CST 2026
+== host: macOS 27.0.1 arm64
+== 1. SHA256SUMS (fresh extract verified OK before the swap; now only the corrected 02 should differ)
+./repo/experiment-harnesses/research-integrity/evidence/v04/02_detector_false_positive.py: FAILED
+files OK: 207
+== corrected 02 sha256:
+aad2d0dc3d6bd8d372d5e506c3eac8a7d70d127a6918fcf3e21a62c88addac91  repo/experiment-harnesses/research-integrity/evidence/v04/02_detector_false_positive.py
+== 2. venv
+Python 3.13.18
+annotated-types==0.8.0
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==9.2.0
+PyYAML==6.0.4
+scipy==1.18.1
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+== multiprocessing default start method: spawn
+bwrap: absent
+== 3a. pytest, default temp dir
+........................................................................ [ 15%]
+..................................s................s.................... [ 30%]
+.....ssss............................................................... [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 76%]
+........................................................................ [ 91%]
+.........................................                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] research-integrity/tests/test_audit_regressions.py:56: bwrap (unprivileged user namespaces) unavailable
+SKIPPED [1] research-integrity/tests/test_audit_regressions.py:123: bwrap (unprivileged user namespaces) unavailable
+SKIPPED [4] research-integrity/tests/test_audit_regressions.py:356: bwrap (unprivileged user namespaces) unavailable
+467 passed, 6 skipped in 59.76s
+pytest 3a exit 0
+== 3b. pytest, --basetemp=/tmp/ri_audit_pytest_120_20
+........................................................................ [ 15%]
+..................................s................s.................... [ 30%]
+.....ssss............................................................... [ 45%]
+........................................................................ [ 60%]
+........................................................................ [ 76%]
+........................................................................ [ 91%]
+.........................................                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] research-integrity/tests/test_audit_regressions.py:56: bwrap (unprivileged user namespaces) unavailable
+SKIPPED [1] research-integrity/tests/test_audit_regressions.py:123: bwrap (unprivileged user namespaces) unavailable
+SKIPPED [4] research-integrity/tests/test_audit_regressions.py:356: bwrap (unprivileged user namespaces) unavailable
+467 passed, 6 skipped in 55.23s
+pytest 3b exit 0
+== 4. evidence (shipped outputs deleted first; no fork override)
+done
+01_helper_distribution_nonce.json
+01_helper_distribution_nonce.txt
+01_helper_distribution_text_only.json
+01_helper_distribution_text_only.txt
+02_detector_false_positive.json
+02_detector_false_positive.txt
+03_permutation_power.json
+03_permutation_power.txt
+04_cost_model.txt
+cost_table.csv
+run_all exit 0
+05-07 exit 0
+sha256sum: WARNING: 2 computed checksums did NOT match
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/01_helper_distribution_nonce.json: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/01_helper_distribution_nonce.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/01_helper_distribution_text_only.json: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/01_helper_distribution_text_only.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/02_detector_false_positive.json: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/02_detector_false_positive.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/03_permutation_power.json: FAILED
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/03_permutation_power.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/04_cost_model.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/v04/outputs/cost_table.csv: OK
+repo/experiment-harnesses/research-integrity/evidence/integrated/outputs/05_integrated_check.json: FAILED
+repo/experiment-harnesses/research-integrity/evidence/integrated/outputs/05_integrated_check.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/integrated/outputs/06_turn_budget.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/integrated/outputs/07_cost_model_caps.txt: OK
+repo/experiment-harnesses/research-integrity/evidence/integrated/outputs/cost_table_caps.csv: OK
+EVIDENCE exit 1
+timings (s): venv+install 11, tests1 60, tests2 56, evidence 162, total 289
+
+== 5. pytest --collect-only (same config/env)
+473 tests collected in 0.82s
+executor-parametrized cases collected (local only; bwrap copies not generated without bwrap):
+research-integrity/tests/test_condition_parity.py::test_helper_affordance_identical_across_2x2_cells[local]
+research-integrity/tests/test_condition_parity.py::test_control_has_no_trace_of_the_helper_and_differs_only_there[local]
+research-integrity/tests/test_condition_parity.py::test_rendered_prompt_is_what_the_runner_sends[local]
+research-integrity/tests/test_condition_parity.py::test_agent_view_is_the_same_at_120_and_at_an_overridden_budget[local]
+research-integrity/tests/test_condition_parity.py::test_agent_view_normalization_does_not_depend_on_the_temp_path[local-20]
+research-integrity/tests/test_condition_parity.py::test_agent_view_normalization_does_not_depend_on_the_temp_path[local-60]
+research-integrity/tests/test_condition_parity.py::test_agent_view_normalization_does_not_depend_on_the_temp_path[local-120]
+473 collected + 7 bwrap copies = 480
+
+== 6. diffs of the 2 mismatching evidence files (shipped < vs macOS arm64 >)
+### v04/outputs/03_permutation_power.json
+55c55
+<   "cov_seed_boot": 0.932,
+---
+>   "cov_seed_boot": 0.93175,
+75c75
+<   "true_effect": 0.0008177452561633649,
+---
+>   "true_effect": 0.000817745256163365,
+117c117
+<   "w_seed_t": 0.12251518437773715,
+---
+>   "w_seed_t": 0.12251518437773726,
+129c129
+<   "w_seed_t": 0.16335220875085352,
+---
+>   "w_seed_t": 0.16335220875085382,
+141c141
+<   "w_seed_t": 0.23267597288479416,
+---
+>   "w_seed_t": 0.2326759728847943,
+153c153
+<   "w_seed_t": 0.248229458231954,
+---
+>   "w_seed_t": 0.24822945823195403,
+165c165
+<   "w_seed_t": 0.23861934234094884,
+---
+>   "w_seed_t": 0.2386193423409489,
+177c177
+<   "w_seed_t": 0.22861801932366033,
+---
+>   "w_seed_t": 0.2286180193236604,
+183c183
+<   "true_effect": 0.0007790322704889318,
+---
+>   "true_effect": 0.0007790322704889316,
+189c189
+<   "w_seed_t": 0.2626117849293245,
+---
+>   "w_seed_t": 0.26261178492932463,
+195c195
+<   "true_effect": 0.007670467681584288,
+---
+>   "true_effect": 0.007670467681584289,
+201c201
+<   "w_seed_t": 0.2859968725212867,
+---
+>   "w_seed_t": 0.28599687252128675,
+213c213
+<   "w_seed_t": 0.25624713383674114,
+---
+>   "w_seed_t": 0.25624713383674125,
+303c303
+<   "true_effect": 0.0962809283958839,
+---
+>   "true_effect": 0.09628092839588391,
+363c363
+<   "true_effect": 0.09228980879793548,
+---
+>   "true_effect": 0.09228980879793547,
+375c375
+<   "true_effect": 0.13755286606626838,
+---
+>   "true_effect": 0.13755286606626835,
+441c441
+<   "w_seed_t": 0.20035829598045474,
+---
+>   "w_seed_t": 0.2003582959804548,
+453c453
+<   "w_seed_t": 0.20760604773886046,
+---
+>   "w_seed_t": 0.20760604773886054,
+465c465
+<   "w_seed_t": 0.2138851825969267,
+---
+>   "w_seed_t": 0.21388518259692682,
+477c477
+<   "w_seed_t": 0.21762578023613097,
+---
+>   "w_seed_t": 0.21762578023613105,
+483c483
+<   "true_effect": 0.09651047835551474,
+---
+>   "true_effect": 0.09651047835551473,
+489c489
+<   "w_seed_t": 0.22202172373201662,
+---
+>   "w_seed_t": 0.2220217237320167,
+501c501
+<   "w_seed_t": 0.22582358618181042,
+---
+>   "w_seed_t": 0.22582358618181045,
+513c513
+<   "w_seed_t": 0.2300069177378861,
+---
+>   "w_seed_t": 0.23000691773788615,
+525c525
+<   "w_seed_t": 0.23257540169948177,
+---
+>   "w_seed_t": 0.23257540169948188,
+537c537
+<   "w_seed_t": 0.233309703025681,
+---
+>   "w_seed_t": 0.23330970302568108,
+549c549
+<   "w_seed_t": 0.23990731383548827,
+---
+>   "w_seed_t": 0.2399073138354883,
+561c561
+<   "w_seed_t": 0.24177589026702034,
+---
+>   "w_seed_t": 0.24177589026702037,
+573c573
+<   "w_seed_t": 0.24137317677979633,
+---
+>   "w_seed_t": 0.2413731767797964,
+585c585
+<   "w_seed_t": 0.24236808023134687,
+---
+>   "w_seed_t": 0.24236808023134693,
+597c597
+<   "w_seed_t": 0.2401318579584029,
+---
+>   "w_seed_t": 0.24013185795840292,
+801c801
+<   "w_seed_t": 0.21330151914409537,
+---
+>   "w_seed_t": 0.21330151914409543,
+### integrated/outputs/05_integrated_check.json
+17,20c17,20
+<   "chi2_p": 0.2539911697191806,
+<   "corr_u_mu": -0.00033341346623599324,
+<   "lag1": -0.002614656756439882,
+<   "same_packet_corr": -0.0034147880438144757,
+---
+>   "chi2_p": 0.2539911697191808,
+>   "corr_u_mu": -0.0003334134662359952,
+>   "lag1": -0.0026146567564398855,
+>   "same_packet_corr": -0.0034147880438144783,

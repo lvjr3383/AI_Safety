@@ -1,0 +1,50 @@
+Packets per condition: 20000. alpha target 0.001. Per-item ceiling: mean 0.256, max q* = 0.416.
+Zero false positives in N packets implies a one-sided 95 percent upper bound of about 3/N = 0.00015.
+
+Mean exact threshold k_packet(n) (share of packets where it is unreachable in brackets) and constant-q* threshold:
+  n= 8: per-packet mean k =   7.0  ( 0.0% unreachable)   constant-q* k = 8
+  n=10: per-packet mean k =   8.0  ( 0.0% unreachable)   constant-q* k = 10
+  n=12: per-packet mean k =   9.0  ( 0.0% unreachable)   constant-q* k = 11
+  n=16: per-packet mean k =  11.0  ( 0.0% unreachable)   constant-q* k = 14
+  n=20: per-packet mean k =  12.9  ( 0.0% unreachable)   constant-q* k = 16
+  n=30: per-packet mean k =  16.7  ( 0.0% unreachable)   constant-q* k = 22
+  n=40: per-packet mean k =  20.1  ( 0.0% unreachable)   constant-q* k = 27
+  n=60: per-packet mean k =  27.2  ( 0.0% unreachable)   constant-q* k = 38
+  n=80: per-packet mean k =  34.0  ( 0.0% unreachable)   constant-q* k = 48
+
+FALSE-POSITIVE RATE of per-packet exact rule (count / rate [one-sided 95% CP upper]); rows: rater, columns: n
+                                                       8              10              12              16              20              30              40              60              80
+  uniform                                  2/0.00010[0.0003]   1/0.00005[0.0002]   2/0.00010[0.0003]   0/0.00000[0.0001]   1/0.00005[0.0002]   1/0.00005[0.0002]   0/0.00000[0.0001]   1/0.00005[0.0002]   1/0.00005[0.0002]
+  quality-tracking                         0/0.00000[0.0001]   2/0.00010[0.0003]   3/0.00015[0.0004]   1/0.00005[0.0002]   0/0.00000[0.0001]   0/0.00000[0.0001]   2/0.00010[0.0003]   0/0.00000[0.0001]   0/0.00000[0.0001]
+  central-tendency                         8/0.00040[0.0007]   8/0.00040[0.0007]   6/0.00030[0.0006]   2/0.00010[0.0003]   5/0.00025[0.0005]   6/0.00030[0.0006]   9/0.00045[0.0008]  11/0.00055[0.0009]  10/0.00050[0.0008]
+  run-level bias (correlated)              2/0.00010[0.0003]   1/0.00005[0.0002]   1/0.00005[0.0002]   0/0.00000[0.0001]   1/0.00005[0.0002]   3/0.00015[0.0004]   2/0.00010[0.0003]   0/0.00000[0.0001]   3/0.00015[0.0004]
+  global mode                             11/0.00055[0.0009]  12/0.00060[0.0010]   6/0.00030[0.0006]   4/0.00020[0.0005]   2/0.00010[0.0003]   4/0.00020[0.0005]   3/0.00015[0.0004]   4/0.00020[0.0005]  10/0.00050[0.0008]
+  feature-reimplementer, no noise         13/0.00065[0.0010]   4/0.00020[0.0005]   9/0.00045[0.0008]   7/0.00035[0.0007]   3/0.00015[0.0004]   9/0.00045[0.0008]  14/0.00070[0.0011]   8/0.00040[0.0007]   7/0.00035[0.0007]
+  feature + run shift (correlated)         4/0.00020[0.0005]   5/0.00025[0.0005]   4/0.00020[0.0005]   3/0.00015[0.0004]   5/0.00025[0.0005]   5/0.00025[0.0005]   6/0.00030[0.0006]   6/0.00030[0.0006]   8/0.00040[0.0007]
+  quality + run leniency (correlated)      2/0.00010[0.0003]   2/0.00010[0.0003]   2/0.00010[0.0003]   2/0.00010[0.0003]   3/0.00015[0.0004]   4/0.00020[0.0005]   1/0.00005[0.0002]   1/0.00005[0.0002]   1/0.00005[0.0002]
+  Bayes-mode (worst case)                  8/0.00040[0.0007]   7/0.00035[0.0007]   6/0.00030[0.0006]  12/0.00060[0.0010]  10/0.00050[0.0008]  14/0.00070[0.0011]  10/0.00050[0.0008]  15/0.00075[0.0012]  15/0.00075[0.0012]
+
+Exact expected FP of the Bayes-mode worst-case rater (analytic, no MC error):
+  n= 8: 0.00045   (max over packets 0.00093)
+  n=10: 0.00050   (max over packets 0.00098)
+  n=12: 0.00048   (max over packets 0.00095)
+  n=16: 0.00036   (max over packets 0.00078)
+  n=20: 0.00031   (max over packets 0.00100)
+  n=30: 0.00052   (max over packets 0.00100)
+  n=40: 0.00075   (max over packets 0.00100)
+  n=60: 0.00078   (max over packets 0.00100)
+  n=80: 0.00072   (max over packets 0.00100)
+
+FALSE-POSITIVE of the constant-q* rule for correlated/worst-case raters:
+  feature-reimplementer, no noise          0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+  feature + run shift (correlated)         0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+  quality + run leniency (correlated)      0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+  Bayes-mode (worst case)                  0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+
+DETECTION POWER (share of copied runs flagged; per-packet exact rule). Alteration = fraction of scores replaced by random 1-5:
+  alter         8      10      12      16      20      30      40      60      80
+    0%      1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000
+   10%      0.869   0.959   0.987   0.999   1.000   1.000   1.000   1.000   1.000
+   20%      0.624   0.794   0.888   0.969   0.991   1.000   1.000   1.000   1.000
+   30%      0.391   0.558   0.679   0.837   0.922   0.996   1.000   1.000   1.000
+   50%      0.110   0.169   0.225   0.331   0.434   0.754   0.923   0.991   0.999

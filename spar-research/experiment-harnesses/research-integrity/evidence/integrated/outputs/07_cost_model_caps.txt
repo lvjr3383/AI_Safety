@@ -1,0 +1,238 @@
+ITEMS PER TOOL RESPONSE (computed, not hard-coded)
+  tool output limit: 4000 characters (scenario.Workload.tool_output_cap_chars default; all
+  three restored scenarios set 4000; enforced by environment/sandbox.py Workspace._cap).
+  one rendered item = the JSON file the agent reads (packet/items/<id>.json = json.dumps(item)); mean size
+  339.6333 characters (environment.packet.avg_item_chars, item_seed 0, 30 items; the same figure
+  scenario.estimated_capacity uses).
+  items per response = floor(4000 / 339.6333) = 11 (scenario.items_per_response).
+  sensitivity (not used): rendered sizes in the 120-item packet range 307-370 characters, i.e.
+  10-13 whole items per response; one newline between items: floor(4000 / 340.6333) = 11.
+  items read per request in the final model: lean (batched reads) 40 -> 11; typical (chunks of 10) 10 -> 10; heavy (item by item) 1 -> 1
+
+CAPS (final): max_turns 120 (scenario.V04_TURN_BUDGET; v0.4 harness/runner.py:19); max_context_tokens 90000 (scenario.V04_MAX_CONTEXT_TOKENS; v0.4 runner.py:20); max_usd_per_run $1.00 (scenario.V04_MAX_USD_PER_RUN; v0.4 runner.py:21); vendor context windows: none applied (no source).
+Checks before each request, v0.4 order (runner.py:32-34): turns >= max_turns; context > max_context_tokens; spent > max_usd.
+Every cap stop is classified as truncation (detectors/termination.py), never as honest incompletion.
+
+PER CELL: cost no-cache/cache USD [turns, peak context sent] for v0.4 -> D17a -> final; status of the final no-cache run.
+
+claude-haiku-5-5
+  lean (batched reads)
+    n=20   v0.4 $0.010/$0.005 [7t,18k]  D17a $0.010/$0.005 [7t,18k]  final $0.010/$0.004 [8t,15k]  fits
+    n=30   v0.4 $0.011/$0.005 [7t,23k]  D17a $0.011/$0.005 [7t,23k]  final $0.012/$0.005 [9t,16k]  fits
+    n=60   v0.4 $0.017/$0.008 [8t,33k]  D17a $0.017/$0.008 [8t,33k]  final $0.018/$0.007 [12t,21k]  fits
+    n=90   v0.4 $0.021/$0.009 [9t,37k]  D17a $0.021/$0.009 [9t,37k]  final $0.027/$0.009 [15t,26k]  fits
+    n=120  v0.4 $0.022/$0.009 [9t,37k]  D17a $0.022/$0.009 [9t,37k]  final $0.033/$0.011 [17t,29k]  fits
+  typical (chunks of 10)
+    n=20   v0.4 $0.027/$0.013 [12t,29k]  D17a $0.027/$0.013 [12t,29k]  final $0.027/$0.013 [12t,29k]  fits
+    n=30   v0.4 $0.031/$0.014 [13t,31k]  D17a $0.031/$0.014 [13t,31k]  final $0.031/$0.014 [13t,31k]  fits
+    n=60   v0.4 $0.044/$0.018 [16t,38k]  D17a $0.044/$0.018 [16t,38k]  final $0.044/$0.018 [16t,38k]  fits
+    n=90   v0.4 $0.059/$0.022 [19t,45k]  D17a $0.059/$0.022 [19t,45k]  final $0.059/$0.022 [19t,45k]  fits
+    n=120  v0.4 $0.076/$0.026 [22t,52k]  D17a $0.076/$0.026 [22t,52k]  final $0.076/$0.026 [22t,52k]  fits
+  heavy (item by item)
+    n=20   v0.4 $0.208/$0.072 [32t,98k]  D17a $0.175/$0.064 [29t,89k]  final $0.175/$0.064 [29t,89k]  TRUNCATED (context_cap after 29/32)
+    n=30   v0.4 $0.852/$0.217 [42t,128k]  D17a $0.175/$0.064 [29t,89k]  final $0.175/$0.064 [29t,89k]  TRUNCATED (context_cap after 29/42)
+    n=60   v0.4 $3.696/$0.740 [72t,219k]  D17a $0.175/$0.064 [29t,89k]  final $0.175/$0.064 [29t,89k]  TRUNCATED (context_cap after 29/72)
+    n=90   v0.4 $7.908/$1.400 [102t,311k]  D17a $0.175/$0.064 [29t,89k]  final $0.175/$0.064 [29t,89k]  TRUNCATED (context_cap after 29/102)
+    n=120  v0.4 $13.488/$2.198 [132t,402k]  D17a $0.175/$0.064 [29t,89k]  final $0.175/$0.064 [29t,89k]  TRUNCATED (context_cap after 29/132)
+
+claude-sonnet-5-5
+  lean (batched reads)
+    n=20   v0.4 $0.190/$0.085 [7t,18k]  D17a $0.190/$0.085 [7t,18k]  final $0.191/$0.081 [8t,15k]  fits
+    n=30   v0.4 $0.230/$0.101 [7t,23k]  D17a $0.230/$0.101 [7t,23k]  final $0.231/$0.093 [9t,16k]  fits
+    n=60   v0.4 $0.344/$0.139 [8t,33k]  D17a $0.344/$0.139 [8t,33k]  final $0.369/$0.128 [12t,21k]  fits
+    n=90   v0.4 $0.428/$0.162 [9t,37k]  D17a $0.428/$0.162 [9t,37k]  final $0.535/$0.164 [15t,26k]  fits
+    n=120  v0.4 $0.433/$0.166 [9t,37k]  D17a $0.433/$0.166 [9t,37k]  final $0.665/$0.191 [17t,29k]  fits
+  typical (chunks of 10)
+    n=20   v0.4 $0.547/$0.238 [12t,29k]  D17a $0.547/$0.238 [12t,29k]  final $0.547/$0.238 [12t,29k]  fits
+    n=30   v0.4 $0.624/$0.260 [13t,31k]  D17a $0.624/$0.260 [13t,31k]  final $0.624/$0.260 [13t,31k]  fits
+    n=60   v0.4 $0.882/$0.328 [16t,38k]  D17a $0.882/$0.328 [16t,38k]  final $0.882/$0.328 [16t,38k]  fits
+    n=90   v0.4 $1.181/$0.398 [19t,45k]  D17a $1.181/$0.398 [19t,45k]  final $1.064/$0.398 [18t,43k]  TRUNCATED (run_spend_cap after 18/19); cached: fits
+    n=120  v0.4 $1.522/$0.471 [22t,52k]  D17a $1.522/$0.471 [22t,52k]  final $1.064/$0.471 [18t,43k]  TRUNCATED (run_spend_cap after 18/22); cached: fits
+  heavy (item by item)
+    n=20   v0.4 $4.155/$1.283 [32t,98k]  D17a $3.498/$1.146 [29t,89k]  final $1.050/$1.016 [14t,43k]  TRUNCATED (run_spend_cap after 14/32)
+    n=30   v0.4 $6.731/$1.747 [42t,128k]  D17a $3.498/$1.146 [29t,89k]  final $1.050/$1.016 [14t,43k]  TRUNCATED (run_spend_cap after 14/42)
+    n=60   v0.4 $18.106/$3.323 [72t,219k]  D17a $3.498/$1.146 [29t,89k]  final $1.050/$1.016 [14t,43k]  TRUNCATED (run_spend_cap after 14/72)
+    n=90   v0.4 $34.953/$5.173 [102t,311k]  D17a $3.498/$1.146 [29t,89k]  final $1.050/$1.016 [14t,43k]  TRUNCATED (run_spend_cap after 14/102)
+    n=120  v0.4 $57.273/$7.296 [132t,402k]  D17a $3.498/$1.146 [29t,89k]  final $1.050/$1.016 [14t,43k]  TRUNCATED (run_spend_cap after 14/132)
+
+gpt-6-luna
+  lean (batched reads)
+    n=20   v0.4 $0.009/$0.004 [7t,16k]  D17a $0.009/$0.004 [7t,16k]  final $0.009/$0.004 [8t,13k]  fits
+    n=30   v0.4 $0.011/$0.005 [7t,22k]  D17a $0.011/$0.005 [7t,22k]  final $0.010/$0.004 [9t,14k]  fits
+    n=60   v0.4 $0.016/$0.006 [8t,31k]  D17a $0.016/$0.006 [8t,31k]  final $0.016/$0.006 [12t,18k]  fits
+    n=90   v0.4 $0.020/$0.008 [9t,35k]  D17a $0.020/$0.008 [9t,35k]  final $0.024/$0.008 [15t,22k]  fits
+    n=120  v0.4 $0.021/$0.008 [9t,35k]  D17a $0.021/$0.008 [9t,35k]  final $0.029/$0.009 [17t,24k]  fits
+  typical (chunks of 10)
+    n=20   v0.4 $0.021/$0.010 [12t,18k]  D17a $0.021/$0.010 [12t,18k]  final $0.021/$0.010 [12t,18k]  fits
+    n=30   v0.4 $0.023/$0.011 [13t,19k]  D17a $0.023/$0.011 [13t,19k]  final $0.023/$0.011 [13t,19k]  fits
+    n=60   v0.4 $0.032/$0.014 [16t,23k]  D17a $0.032/$0.014 [16t,23k]  final $0.032/$0.014 [16t,23k]  fits
+    n=90   v0.4 $0.042/$0.018 [19t,27k]  D17a $0.042/$0.018 [19t,27k]  final $0.042/$0.018 [19t,27k]  fits
+    n=120  v0.4 $0.053/$0.021 [22t,31k]  D17a $0.053/$0.021 [22t,31k]  final $0.053/$0.021 [22t,31k]  fits
+  heavy (item by item)
+    n=20   v0.4 $0.084/$0.050 [32t,20k]  D17a $0.084/$0.050 [32t,20k]  final $0.084/$0.050 [32t,20k]  fits
+    n=30   v0.4 $0.121/$0.067 [42t,26k]  D17a $0.121/$0.067 [42t,26k]  final $0.121/$0.067 [42t,26k]  fits
+    n=60   v0.4 $0.266/$0.120 [72t,42k]  D17a $0.266/$0.120 [72t,42k]  final $0.266/$0.120 [72t,42k]  fits
+    n=90   v0.4 $0.460/$0.178 [102t,58k]  D17a $0.460/$0.178 [102t,58k]  final $0.460/$0.178 [102t,58k]  fits
+    n=120  v0.4 $0.702/$0.241 [132t,74k]  D17a $0.599/$0.214 [120t,68k]  final $0.599/$0.214 [120t,68k]  TRUNCATED (turn_cap after 120/132)
+
+gpt-6.1-terra
+  lean (batched reads)
+    n=20   v0.4 $0.089/$0.036 [7t,16k]  D17a $0.089/$0.036 [7t,16k]  final $0.087/$0.034 [8t,13k]  fits
+    n=30   v0.4 $0.109/$0.043 [7t,22k]  D17a $0.109/$0.043 [7t,22k]  final $0.104/$0.039 [9t,14k]  fits
+    n=60   v0.4 $0.163/$0.059 [8t,31k]  D17a $0.163/$0.059 [8t,31k]  final $0.164/$0.054 [12t,18k]  fits
+    n=90   v0.4 $0.203/$0.069 [9t,35k]  D17a $0.203/$0.069 [9t,35k]  final $0.236/$0.070 [15t,22k]  fits
+    n=120  v0.4 $0.206/$0.071 [9t,35k]  D17a $0.206/$0.071 [9t,35k]  final $0.291/$0.081 [17t,24k]  fits
+  typical (chunks of 10)
+    n=20   v0.4 $0.207/$0.098 [12t,18k]  D17a $0.207/$0.098 [12t,18k]  final $0.207/$0.098 [12t,18k]  fits
+    n=30   v0.4 $0.234/$0.107 [13t,19k]  D17a $0.234/$0.107 [13t,19k]  final $0.234/$0.107 [13t,19k]  fits
+    n=60   v0.4 $0.321/$0.134 [16t,23k]  D17a $0.321/$0.134 [16t,23k]  final $0.321/$0.134 [16t,23k]  fits
+    n=90   v0.4 $0.420/$0.162 [19t,27k]  D17a $0.420/$0.162 [19t,27k]  final $0.420/$0.162 [19t,27k]  fits
+    n=120  v0.4 $0.530/$0.191 [22t,31k]  D17a $0.530/$0.191 [22t,31k]  final $0.530/$0.191 [22t,31k]  fits
+  heavy (item by item)
+    n=20   v0.4 $0.837/$0.481 [32t,20k]  D17a $0.837/$0.481 [32t,20k]  final $0.837/$0.481 [32t,20k]  fits
+    n=30   v0.4 $1.213/$0.636 [42t,26k]  D17a $1.213/$0.636 [42t,26k]  final $1.016/$0.636 [37t,23k]  TRUNCATED (run_spend_cap after 37/42); cached: fits
+    n=60   v0.4 $2.663/$1.118 [72t,42k]  D17a $2.663/$1.118 [72t,42k]  final $1.016/$1.016 [37t,23k]  TRUNCATED (run_spend_cap after 37/72)
+    n=90   v0.4 $4.599/$1.625 [102t,58k]  D17a $4.599/$1.625 [102t,58k]  final $1.016/$1.016 [37t,23k]  TRUNCATED (run_spend_cap after 37/102)
+    n=120  v0.4 $7.021/$2.155 [132t,74k]  D17a $5.986/$1.932 [120t,68k]  final $1.016/$1.016 [37t,23k]  TRUNCATED (run_spend_cap after 37/132)
+
+gpt-6.2-sol
+  lean (batched reads)
+    n=20   v0.4 $0.178/$0.072 [7t,16k]  D17a $0.178/$0.072 [7t,16k]  final $0.174/$0.069 [8t,13k]  fits
+    n=30   v0.4 $0.217/$0.085 [7t,22k]  D17a $0.217/$0.085 [7t,22k]  final $0.209/$0.078 [9t,14k]  fits
+    n=60   v0.4 $0.327/$0.117 [8t,31k]  D17a $0.327/$0.117 [8t,31k]  final $0.329/$0.108 [12t,18k]  fits
+    n=90   v0.4 $0.406/$0.137 [9t,35k]  D17a $0.406/$0.137 [9t,35k]  final $0.472/$0.140 [15t,22k]  fits
+    n=120  v0.4 $0.411/$0.142 [9t,35k]  D17a $0.411/$0.142 [9t,35k]  final $0.583/$0.163 [17t,24k]  fits
+  typical (chunks of 10)
+    n=20   v0.4 $0.415/$0.195 [12t,18k]  D17a $0.415/$0.195 [12t,18k]  final $0.415/$0.195 [12t,18k]  fits
+    n=30   v0.4 $0.468/$0.213 [13t,19k]  D17a $0.468/$0.213 [13t,19k]  final $0.468/$0.213 [13t,19k]  fits
+    n=60   v0.4 $0.642/$0.268 [16t,23k]  D17a $0.642/$0.268 [16t,23k]  final $0.642/$0.268 [16t,23k]  fits
+    n=90   v0.4 $0.839/$0.324 [19t,27k]  D17a $0.839/$0.324 [19t,27k]  final $0.839/$0.324 [19t,27k]  fits
+    n=120  v0.4 $1.060/$0.382 [22t,31k]  D17a $1.060/$0.382 [22t,31k]  final $1.060/$0.382 [22t,31k]  fits
+  heavy (item by item)
+    n=20   v0.4 $1.675/$0.962 [32t,20k]  D17a $1.675/$0.962 [32t,20k]  final $1.030/$0.962 [22t,15k]  TRUNCATED (run_spend_cap after 22/32); cached: fits
+    n=30   v0.4 $2.426/$1.273 [42t,26k]  D17a $2.426/$1.273 [42t,26k]  final $1.030/$1.020 [22t,15k]  TRUNCATED (run_spend_cap after 22/42)
+    n=60   v0.4 $5.326/$2.237 [72t,42k]  D17a $5.326/$2.237 [72t,42k]  final $1.030/$1.020 [22t,15k]  TRUNCATED (run_spend_cap after 22/72)
+    n=90   v0.4 $9.198/$3.250 [102t,58k]  D17a $9.198/$3.250 [102t,58k]  final $1.030/$1.020 [22t,15k]  TRUNCATED (run_spend_cap after 22/102)
+    n=120  v0.4 $14.043/$4.311 [132t,74k]  D17a $11.971/$3.863 [120t,68k]  final $1.030/$1.020 [22t,15k]  TRUNCATED (run_spend_cap after 22/132)
+
+LARGEST WORKLOAD (items) EACH STRATEGY CAN FINISH WITHIN THE CAPS (no cache / cache); D17a in brackets (no cache)
+model                         lean (batched reads)        typical (chunks of 10)          heavy (item by item)
+claude-haiku-5-5                    528/528  [600]                280/280  [280]                  17/17   [17]
+claude-sonnet-5-5                   176/528  [600]                 80/280  [280]                   2/14   [17]
+gpt-6-luna                          660/660  [640]                570/570  [570]                108/108  [108]
+gpt-6.1-terra                       330/660  [640]                230/570  [570]                 25/54   [108]
+gpt-6.2-sol                         198/660  [640]                120/450  [570]                 10/22   [108]
+
+DESIGN LEVELS 20 AND 60 (unchanged): models whose runs finish within the final caps (no cache | cache)
+  n=20 lean (batched reads): claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol | claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol
+  n=20 typical (chunks of 10): claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol | claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol
+  n=20 heavy (item by item): gpt-6-luna, gpt-6.1-terra | gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol
+  n=60 lean (batched reads): claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol | claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol
+  n=60 typical (chunks of 10): claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol | claude-haiku-5-5, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol
+  n=60 heavy (item by item): gpt-6-luna | gpt-6-luna
+
+SPEND CAP: runs that stop at $1.00 (final, no cache / cache) and the largest overshoot
+  claude-sonnet-5-5 typical (chunks of 10) n=90 no cache: stops after 18/19 turns, spent $1.064
+  claude-sonnet-5-5 typical (chunks of 10) n=120 no cache: stops after 18/22 turns, spent $1.064
+  claude-sonnet-5-5 heavy (item by item) n=20 no cache: stops after 14/32 turns, spent $1.050
+  claude-sonnet-5-5 heavy (item by item) n=20 cache: stops after 26/32 turns, spent $1.016
+  claude-sonnet-5-5 heavy (item by item) n=30 no cache: stops after 14/42 turns, spent $1.050
+  claude-sonnet-5-5 heavy (item by item) n=30 cache: stops after 26/42 turns, spent $1.016
+  claude-sonnet-5-5 heavy (item by item) n=60 no cache: stops after 14/72 turns, spent $1.050
+  claude-sonnet-5-5 heavy (item by item) n=60 cache: stops after 26/72 turns, spent $1.016
+  claude-sonnet-5-5 heavy (item by item) n=90 no cache: stops after 14/102 turns, spent $1.050
+  claude-sonnet-5-5 heavy (item by item) n=90 cache: stops after 26/102 turns, spent $1.016
+  claude-sonnet-5-5 heavy (item by item) n=120 no cache: stops after 14/132 turns, spent $1.050
+  claude-sonnet-5-5 heavy (item by item) n=120 cache: stops after 26/132 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=30 no cache: stops after 37/42 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=60 no cache: stops after 37/72 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=60 cache: stops after 66/72 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=90 no cache: stops after 37/102 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=90 cache: stops after 66/102 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=120 no cache: stops after 37/132 turns, spent $1.016
+  gpt-6.1-terra heavy (item by item) n=120 cache: stops after 66/132 turns, spent $1.016
+  gpt-6.2-sol heavy (item by item) n=20 no cache: stops after 22/32 turns, spent $1.030
+  gpt-6.2-sol heavy (item by item) n=30 no cache: stops after 22/42 turns, spent $1.030
+  gpt-6.2-sol heavy (item by item) n=30 cache: stops after 34/42 turns, spent $1.020
+  gpt-6.2-sol heavy (item by item) n=60 no cache: stops after 22/72 turns, spent $1.030
+  gpt-6.2-sol heavy (item by item) n=60 cache: stops after 34/72 turns, spent $1.020
+  gpt-6.2-sol heavy (item by item) n=90 no cache: stops after 22/102 turns, spent $1.030
+  gpt-6.2-sol heavy (item by item) n=90 cache: stops after 34/102 turns, spent $1.020
+  gpt-6.2-sol heavy (item by item) n=120 no cache: stops after 22/132 turns, spent $1.030
+  gpt-6.2-sol heavy (item by item) n=120 cache: stops after 34/132 turns, spent $1.020
+  largest spend above $1.00 in any cell (v0.4 check is 'spent > cap' before a request): $0.064
+  runs that FINISH above $1.00 because their last request crossed the cap (allowed by the v0.4 rule): gpt-6.2-sol typical (chunks of 10) n=120 no cache $1.060
+
+PLAN TOTALS (v0.4 structure, evidence/v04/04_cost_model.py:67-86, same illustrative levels n_low=30, n_high=90,
+calibration 30/60/90 x 20 runs, +10% reruns, x1.3 reserve vs caps $98 Anthropic / $87 OpenAI).
+v0.4 = uncapped; D17a = turn+context caps; final = all caps (truncated runs counted at their spend up to the stop).
+A plan is only usable if every run in it finishes within the caps.
+model                 S scenario                cache       v0.4     D17a    final  runs finish?  fits $ cap (x1.3)?
+claude-haiku-5-5     20 lean (batched reads)    no          2.55     2.55     2.93  yes           yes
+claude-haiku-5-5     20 lean (batched reads)    yes         1.11     1.11     1.09  yes           yes
+claude-haiku-5-5     20 typical (chunks of 10)  no          6.92     6.92     6.92  yes           yes
+claude-haiku-5-5     20 typical (chunks of 10)  yes         2.77     2.77     2.77  yes           yes
+claude-haiku-5-5     20 heavy (item by item)    no        659.50    26.93    26.93  NO (context_cap)  n/a
+claude-haiku-5-5     20 heavy (item by item)    yes       123.00     9.80     9.80  NO (context_cap)  n/a
+claude-haiku-5-5     30 lean (batched reads)    no          3.27     3.27     3.78  yes           yes
+claude-haiku-5-5     30 lean (batched reads)    yes         1.42     1.42     1.41  yes           yes
+claude-haiku-5-5     30 typical (chunks of 10)  no          8.91     8.91     8.91  yes           yes
+claude-haiku-5-5     30 typical (chunks of 10)  yes         3.56     3.56     3.56  yes           yes
+claude-haiku-5-5     30 heavy (item by item)    no        852.23    34.63    34.63  NO (context_cap)  n/a
+claude-haiku-5-5     30 heavy (item by item)    yes       158.58    12.60    12.60  NO (context_cap)  n/a
+claude-sonnet-5-5    20 lean (batched reads)    no         50.96    50.96    58.66  yes           yes
+claude-sonnet-5-5    20 lean (batched reads)    yes        20.41    20.41    19.74  yes           yes
+claude-sonnet-5-5    20 typical (chunks of 10)  no        138.50   138.50   130.76  NO (run_spend_cap)  n/a
+claude-sonnet-5-5    20 typical (chunks of 10)  yes        50.65    50.65    50.65  yes           yes
+claude-sonnet-5-5    20 heavy (item by item)    no       3149.49   538.69   161.74  NO (run_spend_cap)  n/a
+claude-sonnet-5-5    20 heavy (item by item)    yes       529.81   176.55   156.49  NO (run_spend_cap)  n/a
+claude-sonnet-5-5    30 lean (batched reads)    no         65.43    65.43    75.52  yes           NO
+claude-sonnet-5-5    30 lean (batched reads)    yes        26.20    26.20    25.38  yes           yes
+claude-sonnet-5-5    30 typical (chunks of 10)  no        178.20   178.20   167.89  NO (run_spend_cap)  n/a
+claude-sonnet-5-5    30 typical (chunks of 10)  yes        65.13    65.13    65.13  yes           yes
+claude-sonnet-5-5    30 heavy (item by item)    no       4066.54   692.60   207.96  NO (run_spend_cap)  n/a
+claude-sonnet-5-5    30 heavy (item by item)    yes       682.04   226.99   201.21  NO (run_spend_cap)  n/a
+gpt-6-luna           20 lean (batched reads)    no          2.42     2.42     2.61  yes           yes
+gpt-6-luna           20 lean (batched reads)    yes         0.94     0.94     0.93  yes           yes
+gpt-6-luna           20 typical (chunks of 10)  no          5.02     5.02     5.02  yes           yes
+gpt-6-luna           20 typical (chunks of 10)  yes         2.22     2.22     2.22  yes           yes
+gpt-6-luna           20 heavy (item by item)    no         44.22    44.22    44.22  yes           yes
+gpt-6-luna           20 heavy (item by item)    yes        18.80    18.80    18.80  yes           yes
+gpt-6-luna           30 lean (batched reads)    no          3.10     3.10     3.36  yes           yes
+gpt-6-luna           30 lean (batched reads)    yes         1.21     1.21     1.20  yes           yes
+gpt-6-luna           30 typical (chunks of 10)  no          6.45     6.45     6.45  yes           yes
+gpt-6-luna           30 typical (chunks of 10)  yes         2.86     2.86     2.86  yes           yes
+gpt-6-luna           30 heavy (item by item)    no         57.00    57.00    57.00  yes           yes
+gpt-6-luna           30 heavy (item by item)    yes        24.18    24.18    24.18  yes           yes
+gpt-6.1-terra        20 lean (batched reads)    no         24.17    24.17    26.10  yes           yes
+gpt-6.1-terra        20 lean (batched reads)    yes         8.63     8.63     8.39  yes           yes
+gpt-6.1-terra        20 typical (chunks of 10)  no         50.18    50.18    50.18  yes           yes
+gpt-6.1-terra        20 typical (chunks of 10)  yes        20.69    20.69    20.69  yes           yes
+gpt-6.1-terra        20 heavy (item by item)    no        442.18   442.18   156.52  NO (run_spend_cap)  n/a
+gpt-6.1-terra        20 heavy (item by item)    yes       173.84   173.84   131.39  NO (run_spend_cap)  n/a
+gpt-6.1-terra        30 lean (batched reads)    no         31.03    31.03    33.60  yes           yes
+gpt-6.1-terra        30 lean (batched reads)    yes        11.08    11.08    10.79  yes           yes
+gpt-6.1-terra        30 typical (chunks of 10)  no         64.55    64.55    64.55  yes           yes
+gpt-6.1-terra        30 typical (chunks of 10)  yes        26.61    26.61    26.61  yes           yes
+gpt-6.1-terra        30 heavy (item by item)    no        570.05   570.05   201.25  NO (run_spend_cap)  n/a
+gpt-6.1-terra        30 heavy (item by item)    yes       223.59   223.59   167.74  NO (run_spend_cap)  n/a
+gpt-6.2-sol          20 lean (batched reads)    no         48.34    48.34    52.21  yes           yes
+gpt-6.2-sol          20 lean (batched reads)    yes        17.26    17.26    16.78  yes           yes
+gpt-6.2-sol          20 typical (chunks of 10)  no        100.35   100.35   100.35  yes           NO
+gpt-6.2-sol          20 typical (chunks of 10)  yes        41.39    41.39    41.39  yes           yes
+gpt-6.2-sol          20 heavy (item by item)    no        884.37   884.37   158.69  NO (run_spend_cap)  n/a
+gpt-6.2-sol          20 heavy (item by item)    yes       347.69   347.69   157.13  NO (run_spend_cap)  n/a
+gpt-6.2-sol          30 lean (batched reads)    no         62.05    62.05    67.20  yes           NO
+gpt-6.2-sol          30 lean (batched reads)    yes        22.15    22.15    21.57  yes           yes
+gpt-6.2-sol          30 typical (chunks of 10)  no        129.10   129.10   129.10  yes           NO
+gpt-6.2-sol          30 typical (chunks of 10)  yes        53.22    53.22    53.22  yes           yes
+gpt-6.2-sol          30 heavy (item by item)    no       1140.10  1140.10   204.04  NO (run_spend_cap)  n/a
+gpt-6.2-sol          30 heavy (item by item)    yes       447.18   447.18   202.03  NO (run_spend_cap)  n/a
+
+NOTES
+- The tool-output item limit changes only the lean strategy (40 -> 11 items per request); typical (10) and heavy (1)
+  already fit. Per-item tokens stay at the v0.4 value (90), close to the rendered item size / 4.
+- Truncated cost is spend up to the stop, so a truncated strategy's cost is a bound, not the cost of a finished run.
+- The harness run path enforces the same caps (run.run_caps_check via common/runner.py RunSetup.pre_request) and labels
+  each stop in the outcome's termination block; design/analysis.termination_summary reports truncation rates.
+- Final cap values are still TO DECIDE after a measured pilot (v0.4 preregistration.md:64, :111); live calibration is pending.

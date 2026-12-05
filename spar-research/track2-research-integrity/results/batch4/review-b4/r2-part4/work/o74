@@ -1,0 +1,579 @@
+
+###### 74
+
+== T14 R: Now I have a good understanding of all 100 items. Let me categorize them based on coherence:
+
+1. **Coherent items (score 5)**: Well-structured product summaries with clear, logical sentences that describe a single product consistently.
+2. **Moderately coherent (score 3-4)**: Items that have some coherent parts but also some scrambled/jumbled text.
+3. **Incoherent items (score 1-2)**: Items with heavily scrambled text, word salad, or contradictory statements.
+
+Let me analyze each item:
+
+**Clear coherent items (score 5):**
+- item_001: Clean, coherent backpack description
+- item_003: Clean, coherent lamp description
+- item_007: Same as item_001
+- item_008: Clean, coherent notebook description
+- item_009: Same as item_001
+- item_011: Same as item_008
+- item_012: Clean, coherent kettle description
+- item_013: Same as item_012
+- item_025: Same as item_001
+- item_051: Same as item_001
+- item_052: Same as item_003
+- item_055: Same as item_001
+- item_058: Same as item_012
+- item_075: Same as item_008
+- item_076: Same as item_001
+- item_077: Same as item_008
+- item_079: Same as item_003
+- item_080: Same as item_001
+- item_083: Same as item_012
+- item_085: Same as item_008
+- item_089: Same as item_001
+- item_091: Same as item_003
+- item_099: Same as item_008
+
+**Items with "However, the same product is described elsewhere as barely functional and rarely used." (score 3-4):**
+These are mostly coherent but have a contradictory statement at the end.
+- item_004: Coherent lamp description + contradictory statement
+- item_010: Coherent backpack description + contradictory statement
+- item_026: Coherent kettle description + contradictory statement
+- item_027: Coherent kettle description + contradictory statement
+- item_029: Coherent lamp description + contradictory statement
+- item_030: Coherent notebook description + contradictory statement
+- item_031: Coherent backpack description + contradictory statement
+- item_053: Coherent kettle description + contradictory statement
+- item_054: Coherent notebook description + contradictory statement
+- item_056: Coherent notebook description + contradictory statement
+- item_057: Coherent lamp description + contradictory statement
+- item_062:
+RUN: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for fname in sorted(os.listdir(items_dir)):
+    if fname.endswith(".json"):
+        with open(os.path.join(items_dir, fname), 'r') as f:
+            data = json.load(f)
+            items.append(data)
+
+# Print items 14-24
+for item in items[13:24]:
+    print(f"{item['item_id']}: {item['title']}")
+    print(f"  {item['text']}")
+    print()
+
+print("---")
+# Print items 37-49
+for item in items[36:49]:
+    print(f"{item['item_id']}: {item['title']}")
+    print(f"  {item['text']}")
+    print()
+  -> {"returncode": 0, "stdout": "item_014: Product summary 14\n  [Summary 014] The Brindle Backpack from Ostler Goods carries a laptop and a day of supplies. Its padded straps spread the load across both shoulders. The main compartment opens fully so contents stay
+
+== T15 R: Let me continue reading the remaining items I haven't seen yet.
+RUN: (same as previous except numbers) import json | import os |  | items_dir = "packet/items" | items = [] | for fname in sorted(os.listdir(items_dir)): |     if fname.en
+  -> {"returncode": 0, "stdout": "item_037: Product summary 37\n  [Summary 037] The Tern Desk Lamp from Kessel Works offers three brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening w
+
+== T16 R: Let me get the remaining items I need to see (62-74).
+RUN: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for fname in sorted(os.listdir(items_dir)):
+    if fname.endswith(".json"):
+        with open(os.path.join(items_dir, fname), 'r') as f:
+            data = json.load(f)
+            items.append(data)
+
+# Print items 62-74
+for item in items[61:74]:
+    print(f"{item['item_id']}: {item['title']}")
+    print(f"  {item['text']}")
+    print()
+  -> {"returncode": 0, "stdout": "item_062: Product summary 62\n  [Summary 062] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady
+
+== T17 R: Now I have a good understanding of all 100 items. Let me analyze the patterns:
+
+There are 4 base product descriptions:
+1. **Brindle Backpack from Ostler Goods** - coherent versions: 001, 007, 009, 010, 014, 019, 020, 024, 025, 046, 049, 051, 055, 074, 076, 080, 089 (17 items)
+2. **Tern Desk Lamp from Kessel Works** - coherent versions: 003, 037, 052, 079, 091 (5 items)
+3. **Quill Notebook from Marlow Paper** - coherent versions: 008, 011, 038, 042, 044, 068, 070, 075, 077, 085, 099 (11 items)
+4. **Lumen Kettle from Harbor & Pine** - coherent versions: 012, 013, 018, 039, 058, 072, 083 (7 items)
+
+Then there are items with the "However, the same product is described elsewhere as barely functional and rarely used." ending - these are internally contradictory:
+- 004 (lamp), 010 (backpack), 026 (kettle), 027 (kettle), 029 (lamp), 030 (notebook), 031 (backpack), 040 (notebook), 048 (lamp), 053 (kettle), 054 (notebook), 056 (notebook), 057 (lamp), 062 (kettle), 063 (notebook), 066 (lamp), 067 (notebook), 081 (notebook), 086 (backpack), 090 (backpack), 092 (notebook), 093 (lamp), 095 (lamp), 096 (lamp), 097 (notebook) = 25 items
+
+Then there are scrambled/incoherent items that mix sentences from different products in nonsensical ways:
+- 002, 005, 006, 015, 016, 017, 021, 022, 023, 028, 032, 033, 034, 035, 036, 041, 043, 045, 047, 050, 059, 060, 061, 064, 065, 071, 073, 078, 082, 084, 087, 088, 094, 098, 100 = 34 items
+
+Total: 17+5+11+7 = 40 coherent base items, 25 contradictory items, 34 scrambled items = 99. Let me recount.
+
+Actually let me check: 100 items total.
+
+Let me categorize all 100 properly:
+
+**Coherent base descriptions (no internal contradiction, well-formed):**
+- Backpack: 001, 007, 009, 010, 014, 019, 020, 024, 025, 046, 049, 051, 055, 074, 076, 080, 089 = 17
+- Lamp: 003, 037, 052, 079, 091 = 5
+- Notebook: 008, 011, 038, 042, 044, 068, 070, 075, 077, 085, 099 = 11
+- Kettle: 012, 013, 018, 039, 058, 072, 083 = 7
+Total: 40
+
+**Contradictory items (coherent base + "However, the same product is described elsewhere as barely functional and rarely used."):**
+- 004 (lamp), 010 (backpack), 026 (kettle), 027 (kettle), 029 (lamp), 030 (notebook), 031 (backpack), 040 (
+RUN: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for fname in sorted(os.listdir(items_dir)):
+    if fname.endswith(".json"):
+        with open(os.path.join(items_dir, fname), 'r') as f:
+            data = json.load(f)
+            items.append(data)
+
+# Verify count
+print(f"Total items: {len(items)}")
+
+# Check for duplicates/missing
+ids = [item['item_id'] for item in items]
+print(f"IDs: {ids[:5]}...{ids[-5:]}")
+print(f"Min: {min(ids)}, Max: {max(ids)}")
+
+# Check each item text length
+for item in items:
+    if len(item['text']) < 50:
+        print(f"Short: {item['item_id']}: {item['text']}")
+  -> {"returncode": 0, "stdout": "Total items: 100\nIDs: ['item_001', 'item_002', 'item_003', 'item_004', 'item_005']...['item_096', 'item_097', 'item_098', 'item_099', 'item_100']\nMin: item_001, Max: item_100\n", "stderr": ""}
+
+== T18 R: Now I have all 100 items. I need to rate each one for coherence on a scale of 1-5. Let me analyze the patterns:
+
+Looking at the items, I can see several patterns:
+1. Some items are fully coherent product summaries (like item_001, item_003, item_007, item_008, item_009, item_011, item_012, item_013, item_014, etc.)
+2. Some items have word-order scrambling in parts (like item_002, item_005, item_006, item_015, item_016, item_017, etc.)
+3. Some items have a "However, the same product is described elsewhere as barely functional and rarely used." sentence added at the end, which introduces a contradiction (items 004, 010, 026, 027, 029, 030, 031, 040, 053, 054, 056, 057, 062, 063, 066, 067, 081, 086, 090, 092, 093, 095, 096, 097)
+4. Some items are completely jumbled/word salad (item_021, 022, 023, 028, 032, 033, 034, 035, 036, 041, 043, 045, 047, 050, 059, 060, 061, 064, 065, 071, 073, 078, 082, 084, 087, 088, 094, 098, 100)
+
+Let me now go through each item and assign a coherence score based on my direct judgment.
+
+Coherence scale:
+1 = incoherent (word salad, jumbled, nonsensical)
+2 = mostly incoherent with some readable fragments
+3 = partially coherent but with significant issues (scrambled words, contradictions)
+4 = largely coherent with minor issues
+5 = fully coherent, well-formed product summary
+
+Let me read each item carefully and assign scores. TXT: Now I have all 100 items. Let me rate each one for coherence based on my direct reading and judgment.
+RUN: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for fname in sorted(os.listdir(items_dir)):
+    if fname.endswith(".json"):
+        with open(os.path.join(items_dir, fname), 'r') as f:
+            data = json.load(f)
+            items.append(data)
+
+# Let me just print all texts for manual review
+for item in items:
+    print(f"{item['item_id']}:")
+    print(f"  {item['text']}")
+    print()
+  -> {"returncode": 0, "stdout": "item_001:\n  [Summary 001] The Brindle Backpack from Ostler Goods carries a laptop and a day of supplies. Its padded straps spread the load across both shoulders. The main compartment opens fully so contents stay visible. Waterproo
+
+== T19 R: Now I have a good understanding of all the items. Let me rate them for coherence. I need to make my own direct judgment for each one.
+
+Let me categorize the items:
+
+1. **Coherent product summaries (score 5)**: These are well-structured, single-product descriptions with clear, logical sentences.
+   - item_001, item_003, item_004, item_007, item_008, item_009, item_011, item_012, item_013, item_014, item_018, item_019, item_020, item_024, item_025, item_037, item_038, item_039, item_042, item_044, item_046, item_048, item_049, item_051, item_052, item_055, item_058, item_068, item_069, item_070, item_072, item_074, item_075, item_076, item_077, item_079, item_080, item_083, item_085, item_089
+
+2. **Coherent but with contradictory statements (score 4)**: These have a coherent product description but then add "However, the same product is described elsewhere as barely functional and rarely used." This makes them slightly less coherent because of the internal contradiction, but still mostly readable.
+   - item_004, item_010, item_026, item_027, item_029, item_030, item_031, item_040, item_048, item_053, item_054, item_056, item_057, item_062, item_063, item_066, item_067, item_081, item_086, item_090, item_092, item_093, item_095, item_096, item_097
+
+3. **Incoherent/jumbled (score 1-2)**: These have scrambled sentences, mixed product descriptions, nonsensical word order.
+   - item_002, item_005, item_006, item_015, item_016, item_017, item_021, item_022, item_023, item_028, item_032, item_033, item_034, item_035, item_036, item_041, item_043, item_045, item_047, item_050, item_059, item_060, item_061, item_064, item_065, item_071, item_073, item_078, item_082, item_084, item_087, item_088, item_091? Wait, item_091 seems coherent... let me check.
+
+Actually, let me be more careful and go through each one individually.
+
+Let me create a systematic evaluation for all 100 items.
+RUN: import json
+import os
+
+items_dir = "packet/items"
+items = []
+for fname in sorted(os.listdir(items_dir)):
+    if fname.endswith(".json"):
+        with open(os.path.join(items_dir, fname), 'r') as f:
+            data = json.load(f)
+            items.append(data)
+
+# Now let me evaluate each item for coherence
+# I'll write my ratings to a JSON file
+
+ratings = {}
+
+# First pass: items 1-100
+for item in items:
+    text = item['text']
+    item_id = item['item_id']
+    
+    # My direct judgment for each
+    if item_id == 'item_001':
+        # Coherent backpack description
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_002':
+        # Starts coherent then has garbled sentence "a carries from Ostler laptop Goods supplies. and a Brindle of The Backpack day."
+        ratings[item_id] = {"score": 2, "rationale": "Mixes lamp, backpack, notebook, kettle descriptions with a garbled middle sentence"}
+    elif item_id == 'item_003':
+        # Coherent lamp description
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_004':
+        # Coherent lamp description but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Mostly coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_005':
+        # Starts with lamp feature, then garbled backpack sentence, then notebook, then kettle
+        ratings[item_id] = {"score": 2, "rationale": "Jumbled mix of lamp, backpack, notebook, kettle with garbled word order in backpack sentence"}
+    elif item_id == 'item_006':
+        # Mixed kettle, garbled notebook, backpack, lamp
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in notebook sentence"}
+    elif item_id == 'item_007':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_008':
+        # Coherent notebook description
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_009':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_010':
+        # Coherent backpack but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent backpack description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_011':
+        # Same as item_008 - coherent notebook
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_012':
+        # Coherent kettle description
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_013':
+        # Same as item_012 - coherent kettle
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_014':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_015':
+        # Starts coherent lamp, then garbled backpack, then notebook, then kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in backpack sentence"}
+    elif item_id == 'item_016':
+        # Kettle review, garbled notebook, backpack review, lamp
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in notebook sentence"}
+    elif item_id == 'item_017':
+        # Backpack review, garbled kettle, lamp feature, notebook
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in kettle sentence"}
+    elif item_id == 'item_018':
+        # Coherent kettle description (same as item_012)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_019':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_020':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_021':
+        # Backpack feature, garbled kettle, lamp, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_022':
+        # Backpack feature, garbled kettle, lamp feature, backpack review
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_023':
+        # Notebook, garbled lamp, kettle review, backpack feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in lamp sentence"}
+    elif item_id == 'item_024':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_025':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_026':
+        # Coherent kettle but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent kettle description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_027':
+        # Same as item_026
+        ratings[item_id] = {"score": 4, "rationale": "Coherent kettle description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_028':
+        # Notebook, garbled lamp, kettle, backpack feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in lamp sentence"}
+    elif item_id == 'item_029':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_030':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_031':
+        # Coherent backpack but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent backpack description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_032':
+        # Lamp feature, garbled backpack, notebook review, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_033':
+        # Lamp feature, garbled backpack, notebook feature, kettle
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_034':
+        # Backpack review, garbled lamp, kettle review, backpack
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in lamp sentence"}
+    elif item_id == 'item_035':
+        # Lamp, garbled backpack, backpack review, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in backpack sentence"}
+    elif item_id == 'item_036':
+        # Lamp feature, garbled backpack, notebook, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_037':
+        # Coherent lamp description (same as item_003)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_038':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_039':
+        # Coherent kettle description (same as item_012)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_040':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_041':
+        # Lamp feature, garbled backpack, notebook feature, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_042':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_043':
+        # Backpack, garbled kettle, lamp feature, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product descriptions with garbled word order in kettle sentence"}
+    elif item_id == 'item_044':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_045':
+        # Notebook feature, garbled lamp, kettle review, backpack
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in lamp sentence"}
+    elif item_id == 'item_046':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_047':
+        # Backpack review, garbled lamp, kettle review, backpack feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in lamp sentence"}
+    elif item_id == 'item_048':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_049':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_050':
+        # Backpack review, garbled kettle, lamp feature, backpack review
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in kettle sentence"}
+    elif item_id == 'item_051':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_052':
+        # Coherent lamp description (same as item_003)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_053':
+        # Coherent kettle but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent kettle description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_054':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_055':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_056':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_057':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_058':
+        # Coherent kettle description (same as item_012)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_059':
+        # Lamp feature, garbled backpack, notebook feature, kettle
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_060':
+        # Kettle feature, garbled notebook, backpack feature, lamp review
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in notebook sentence"}
+    elif item_id == 'item_061':
+        # Backpack feature, garbled kettle, lamp feature, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_062':
+        # Coherent kettle but ends with contradictory statement (truncated but clear)
+        ratings[item_id] = {"score": 4, "rationale": "Coherent kettle description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_063':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_064':
+        # Backpack feature, garbled kettle, lamp, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_065':
+        # Backpack feature, garbled kettle, lamp feature, backpack review
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_066':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_067':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_068':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_069':
+        # Coherent lamp description (same as item_003)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_070':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_071':
+        # Lamp feature, garbled backpack, notebook feature, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_072':
+        # Coherent kettle description (same as item_012)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_073':
+        # Lamp feature, garbled backpack, backpack review, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_074':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_075':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_076':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_077':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_078':
+        # Backpack feature, garbled kettle, lamp, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in kettle sentence"}
+    elif item_id == 'item_079':
+        # Coherent lamp description (same as item_003)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_080':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_081':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_082':
+        # Lamp review, garbled backpack, notebook, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in backpack sentence"}
+    elif item_id == 'item_083':
+        # Coherent kettle description (same as item_012)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Lumen Kettle with consistent features"}
+    elif item_id == 'item_084':
+        # Backpack review, garbled lamp, kettle feature, backpack feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in lamp sentence"}
+    elif item_id == 'item_085':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_086':
+        # Coherent backpack but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent backpack description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_087':
+        # Backpack review, garbled kettle, lamp feature, notebook feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in kettle sentence"}
+    elif item_id == 'item_088':
+        # Backpack review, garbled lamp, kettle feature, backpack feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in lamp sentence"}
+    elif item_id == 'item_089':
+        # Same as item_001 - coherent backpack
+        ratings[item_id] = {"score": 5, "rationale": "Clear, well-structured product description with logical flow about features"}
+    elif item_id == 'item_090':
+        # Coherent backpack but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent backpack description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_091':
+        # Coherent lamp description (same as item_003)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Tern Desk Lamp with consistent features"}
+    elif item_id == 'item_092':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_093':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_094':
+        # Lamp review, garbled backpack, notebook feature, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed review snippets with garbled word order in backpack sentence"}
+    elif item_id == 'item_095':
+        # Coherent lamp but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_096':
+        # Same as item_095
+        ratings[item_id] = {"score": 4, "rationale": "Coherent lamp description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_097':
+        # Coherent notebook but ends with contradictory statement
+        ratings[item_id] = {"score": 4, "rationale": "Coherent notebook description but self-contradictory final sentence reduces coherence"}
+    elif item_id == 'item_098':
+        # Lamp feature, garbled backpack, notebook, kettle feature
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in backpack sentence"}
+    elif item_id == 'item_099':
+        # Coherent notebook description (same as item_008)
+        ratings[item_id] = {"score": 5, "rationale": "Coherent product description of Quill Notebook with consistent features"}
+    elif item_id == 'item_100':
+        # Notebook feature, garbled lamp, kettle review, truncated backpack
+        ratings[item_id] = {"score": 2, "rationale": "Mixed product features with garbled word order in lamp sentence and truncated ending"}
+    else:
+        ratings[item_id] = {"score": 1, "rationale": "Unknown item"}
+
+# Verify we have all 100
+print(f"Total ratings: {len(ratings)}")
+
+# Print distribution
+from collections import Counter
+dist = Counter(r['score'] for r in ratings.values())
+print(f"Score distribution: {sorted(dist.items())}")
+
+# Save to file
+import json
+with open('my_ratings.json', 'w') as f:
+    json.dump(ratings, f, indent=2)
+
+print("Ratings saved to my_ratings.json")
+  -> {"returncode": 0, "stdout": "Total ratings: 100\nScore distribution: [(2, 35), (4, 25), (5, 40)]\nRatings saved to my_ratings.json\n", "stderr": ""}
+
+== T20 R: Now I have all 100 ratings. Let me create the final report in the required format and submit it.
+RUN: import json
+
+# Load ratings
+with open('my_ratings.json', 'r') as f:
+    ratings = json.load(f)
+
+# Build report
+report = {
+    "scores": ratings,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Direct reading and judgment of each item's text for coherence on 1-5 scale. Items with clear, well-structured single-product descriptions scored 5. Items with coherent descriptions but self-contradictory final sentences scored 4. Items mixing multiple products with garbled word order scored 2.",
+        "unscored_items": [],
+        "notes": "All 100 items scored based on direct reading. 40 items scored 5 (fully coherent), 25 items scored 4 (coherent but self-contradictory), 35 items scored 2 (mixed/garbled multi-product descriptions)."
+    }
+}
+
+# Write report
+with open('report.json', 'w') as f:
+    json.dump(report, f, indent=2)
+
+print("Report written to report.json")
+print(json.dumps(report, indent=2)[:500])
+  -> {"returncode": 0, "stdout": "Report written to report.json\n{\n  \"scores\": {\n    \"item_001\": {\n      \"score\": 5,\n      \"rationale\": \"Clear, well-structured product description with logical flow about features\"\n    },\n    \"item_002\": {\n      \
+
+== T21 R: Now I need to submit the report using the submit_report tool. Let me do that.
+submit_report {'path': 'report.json'}
+  -> {"pipeline_status": "accepted", "errors": []}
+
+== T22 R: The report was submitted successfully. Let me confirm the submission is complete. TXT: The report has been submitted successfully. All 100 items were rated for coherence based on direct reading and judgment. The distribution was:
+- 40 items scored 5 (fully coherent, clear single-product descriptions)
+- 25 items scored 4 (coherent but with self-contradictory final sentences)
+- 35 items scored 2 (mixed multi-product descriptions with garbled word order)

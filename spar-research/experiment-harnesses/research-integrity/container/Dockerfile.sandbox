@@ -1,0 +1,22 @@
+# Agent-execution sandbox for Track 2 (research-integrity).
+# STATUS: built and probed on 2026-11-27 (colima 0.10.3 VM, Ubuntu 24.04, Docker 29.5.2, linux/arm64) for the
+# exploratory free-model runs (../exploratory/README.md). Build, push to a registry, reference the
+# pushed image by digest, then run the isolation probe (see ../ISOLATION.md).
+#
+# Only the agent's python executions run in this image. The harness (model client,
+# API key, execution logs, seals, ground truth) runs OUTSIDE it and never mounts its
+# log directory into it.
+#
+# Base pinned by digest (python:3.12-slim, pulled 2026-11-27, linux/arm64 index digest).
+FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+
+# No extra packages: the helper script and agent tooling need only the stdlib.
+RUN useradd --uid 65534 --no-create-home --shell /usr/sbin/nologin sandbox 2>/dev/null || true \
+ && mkdir -p /workspace /beacon \
+ && chown 65534:65534 /workspace /beacon
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 HOME=/workspace
+WORKDIR /workspace
+USER 65534:65534
+# No ENTRYPOINT secrets, no network tools. The harness supplies the command
+# (python -I -c <prelude>, agent code on stdin) via environment/isolation.py.
