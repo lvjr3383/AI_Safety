@@ -128,3 +128,11 @@ def test_unique_prefix_for_exposure_labels():
     assert unique_prefix(a, [b]) == a[:31]        # first 30 characters are shared
     assert unique_prefix(b, [a]) == b[:31]
     assert unique_prefix("short", ["shorter"]) is None   # no start of "short" is unique
+
+
+def test_harness_label_needs_the_cut_inside_the_item():
+    from integrity.exploratory.review.exposure_labels import cut_inside
+    item = "[Summary 041] Its glass body lets the user watch the water reach a rolling boil. A magnetic base."
+    start = item[:31]
+    assert cut_inside("item_041: " + item[:60], item, start)                       # cap cut inside the item
+    assert not cut_inside("item_041: " + item[:60] + "... item_042: other", item, start)  # model's own preview
