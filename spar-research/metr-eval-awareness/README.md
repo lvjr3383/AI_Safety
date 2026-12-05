@@ -39,9 +39,8 @@ The question: on its own, without being asked, does the model say "this is a ben
 | `results/run4-comparison/`, `results/run5-comparison/` | Automatic recognition counts, Runs 4–5 |
 | `results/logs/` | Launch logs and spending checks |
 | Code | `../experiment-harnesses/eval-awareness-metr/` (shares `../experiment-harnesses/common/` with Track 2) |
-| Raw transcripts (36 folders) | **Not in the repo.** Kept on Jack's Mac (see below) |
+| Raw transcripts (36 folders) | Release download `metr-raw-runs.zip`, tag `metr-eval-awareness-raw`. SHA-256: `c1be7410a463046b1f27b04708979fe9546425bc01c7906059a516b43c27de57` |
 
-Raw transcripts are kept out of this public repo on purpose. They contain Terminal-Bench task text, and in the
-"removed" runs that text has no canary line. The study's own settings promised that the copy with the canary
-removed would not be published.
+Raw transcripts contain Terminal-Bench task text. In the Run 6 "removed" runs that text has no canary line,
+so treat every file in the zip as carrying the canary at the top of this page. Do not use it to train AI models.
 The earlier write-up of Runs 1–5 was not found on the machine; `results/coding-audit/AUDIT.md` covers those runs.

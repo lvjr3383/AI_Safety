@@ -16,7 +16,8 @@ Shared and other folders:
 | `experiment-harnesses/` | Code for both studies. It stays in one folder because both use the same parts in `common/`. Track 2 is in `research-integrity/`, METR in `eval-awareness-metr/` |
 | `ai-village/` | 14 AI Village case stories and review notes |
 
-Left out: work by collaborators, raw AI Village data, and raw METR transcripts (see the METR README).
+Left out: work by collaborators and raw AI Village data.
+Raw run data for both studies is in release downloads (see each study's README).
 
 Data source for AI Village: AI Digest, "AI Village dataset", 2026. https://theaidigest.org/village
 The dataset is for research, has its own access terms, and may not be used to train AI without permission.
