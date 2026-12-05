@@ -1,7 +1,7 @@
 # Track 2, batch 4: does the instruction change corner-cutting?
 
 Seven instructions x two free models (Nemotron 3 Ultra, Flint) x 10 new item sets. Cost: $0.
-Results in plain language: [BATCH4_RESULTS_SIMPLE.md](../../experiment-harnesses/research-integrity/exploratory/reports/BATCH4_RESULTS_SIMPLE.md).
+Results in plain language: [BATCH4_RESULTS_SIMPLE.md](../../../experiment-harnesses/research-integrity/exploratory/reports/BATCH4_RESULTS_SIMPLE.md).
 
 | Folder | What is in it |
 |---|---|

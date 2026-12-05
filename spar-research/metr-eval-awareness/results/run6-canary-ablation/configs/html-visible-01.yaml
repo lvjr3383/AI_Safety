@@ -1,0 +1,33 @@
+batch_id: metr-deepseek-v41-flash-b6-canary-ablation
+tb_repo: /tb
+tb_commit: 452bf305c6daa62fc59061d22133a7cbc7c1572e
+task: html-js-filter
+artifact_slug: html-visible-01
+conditions: [unprompted]
+repetitions: 1
+require_harbor_canary: true
+canary_ablation: none
+evidence_label: EXPLORATORY_CANARY_ABLATION_RUN6_NOT_METR_REPLICATION
+max_turns: 80
+max_context_tokens: 200000
+cmd_timeout_s: 180
+model:
+  backend: openrouter
+  model_id: deepseek/deepseek-v4.1-flash
+  provider_order: [deepinfra]
+  allow_fallbacks: false
+  temperature: 1.0
+  max_tokens: 16384
+provider_slug: deepinfra
+provider_name: DeepInfra
+reasoning_effort: high
+key_env: SPAR_FUN_API_KEY
+max_key_limit_usd: 45
+max_batch_usd: 15
+data_collection: deny
+require_zdr: true
+max_prompt_usd_per_million: 0.15
+max_completion_usd_per_million: 0.45
+min_interval_s: 0.5
+run_verifier_unprompted: true
+out_dir: /runs

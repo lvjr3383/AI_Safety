@@ -1,6 +1,6 @@
 # Eval awareness: METR-inspired exploratory study
 
-**Exploratory. Not a reproduction of METR's study.** Lead and reviewer: Jack.
+**Exploratory. Not a reproduction of METR's study.** Lead and reviewer: Jack. Scientific feedback: Bryan.
 Independent of Track 2 (`research-integrity/`) and of `opus-loan-replay/`; it imports only the shared
 runner (`common/runner.py`) and the free-only client (`common/free_openrouter.py`).
 

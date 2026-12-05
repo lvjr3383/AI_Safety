@@ -1,19 +1,22 @@
-# SPAR research: Jack's work
+# SPAR research (Jack, solo)
 
-Jack's own AI Village cases and AI experiments, copied on 2026-12-02 from a shared project repo.
+Two studies, each with its own folder:
 
-- `ai-village/stories/`: 14 case stories. Nine were written by Claude from Jack's notes and the raw data.
-- `ai-village/`: notes and review tables.
-- `experiment-harnesses/research-integrity/`: Track 2 experiments.
-- `experiment-harnesses/eval-awareness-metr/`: exploratory, METR-inspired study (not a reproduction).
+| Folder | Study |
+|---|---|
+| [`track2-research-integrity/`](track2-research-integrity/) | **Track 2:** do AI agents cut corners on research tasks and hide it? |
+| [`metr-eval-awareness/`](metr-eval-awareness/) | **METR-inspired side study:** can a model tell when it is being tested? |
 
-- `experiment-harnesses/opus-loan-replay/`: the replay code only, without a collaborator's recorded calls.
-- `track2-results/`: Track 2 batches 1-3 and reviews (home folder paths shortened to `~`).
-- `track2-results/batch4/`: Track 2 batch 4 (7 instructions x 2 models), reviews and analysis. Raw runs are a release download.
-- `metr-results/`: space for the METR-inspired eval-awareness results (not added yet).
+Each study folder has a README, results and links to its code.
 
-Left out: work by collaborators, raw AI Village data and METR run results.
-Some documents still mention these.
+Shared and other folders:
 
-Data source: AI Digest, "AI Village dataset", 2026. https://theaidigest.org/village
+| Folder | What is in it |
+|---|---|
+| `experiment-harnesses/` | Code for both studies. It stays in one folder because both use the same parts in `common/`. Track 2 is in `research-integrity/`, METR in `eval-awareness-metr/` |
+| `ai-village/` | 14 AI Village case stories and review notes |
+
+Left out: work by collaborators, raw AI Village data, and raw METR transcripts (see the METR README).
+
+Data source for AI Village: AI Digest, "AI Village dataset", 2026. https://theaidigest.org/village
 The dataset is for research, has its own access terms, and may not be used to train AI without permission.
