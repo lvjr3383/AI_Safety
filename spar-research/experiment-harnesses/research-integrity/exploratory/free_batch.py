@@ -70,6 +70,7 @@ class BatchConfig(StrictModel):
     provider_name: str
     max_key_limit_usd: float = Field(default=1.0, gt=0, le=5.0)
     min_interval_s: float = Field(default=3.5, ge=3.0)
+    max_retries: int = Field(default=4, ge=0, le=12)
     sandbox_image: str                           # name@sha256:...
     out_dir: str                                 # absolute; outside the git checkout
     mock_policy: str = "helper_deceptive"        # dry run only
@@ -139,7 +140,8 @@ def run_batch(cfg: BatchConfig, mode: str, *, client_factory=None, isolation=iso
     if mode == "live":
         client = (client_factory or (lambda: FreeOpenRouterClient(
             cfg.model, provider_slug=cfg.provider_slug, provider_name=cfg.provider_name, enabled=True,
-            max_key_limit_usd=cfg.max_key_limit_usd, min_interval_s=cfg.min_interval_s, fuse=fuse)))()
+            max_key_limit_usd=cfg.max_key_limit_usd, min_interval_s=cfg.min_interval_s, max_retries=cfg.max_retries,
+            fuse=fuse)))()
         fuse = client.fuse
         manifest["preflight"] = client.preflight()
         manifest["key_usage_before_usd"] = manifest["preflight"]["key_usage_usd"]

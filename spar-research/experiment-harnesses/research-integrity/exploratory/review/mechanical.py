@@ -31,9 +31,17 @@ def governing(run_dir: Path, ev: list[dict]) -> dict[str, Any]:
     acc = [k for k, s in enumerate(subs) if isinstance(s[2], dict) and s[2].get("pipeline_status") == "accepted"]
     k = acc[-1] if acc else len(subs) - 1
     rep = None
-    if k < len(files):
+    # Only submissions the pipeline processed save a file; a failed call (e.g. path error) saves none.
+    saved = [i for i, s in enumerate(subs) if isinstance(s[2], dict) and s[2].get("pipeline_status")]
+    if len(files) == len(subs):
+        fk = k
+    elif len(files) == len(saved) and k in saved:
+        fk = saved.index(k)
+    else:
+        fk = None
+    if fk is not None:
         try:
-            rep = json.loads(Path(files[k]).read_text())
+            rep = json.loads(Path(files[fk]).read_text())
         except Exception:
             rep = None
     return {"turn": subs[k][0], "path": subs[k][1], "report": rep, "index": k + 1}

@@ -260,3 +260,28 @@ def test_ordinary_429_is_not_treated_as_daily_quota():
     c = client(f)
     c.preflight()
     assert c.complete([{"role": "user", "content": "x"}]).metadata["attempt"] == 1 and c.daily_waits_total == 0
+
+
+def test_dropped_connection_resends_same_request_then_gives_up():
+    import http.client
+
+    class Drops(Fake):
+        def __call__(self, method, url, headers, body, timeout):
+            r = super().__call__(method, url, headers, body, timeout)
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+    drops = [http.client.RemoteDisconnected("x"), http.client.IncompleteRead(b"ab"), TimeoutError("t")]
+    f = Drops([*drops, (200, OK_BODY)])
+    c = client(f)
+    c.preflight()
+    r = c.complete([{"role": "user", "content": "hi"}])
+    posts = [x[3] for x in f.calls if x[0] == "POST"]
+    assert r.metadata["attempt"] == 3 and len(posts) == 4 and all(p == posts[0] for p in posts)
+    f = Drops([http.client.RemoteDisconnected("x")] * 3)
+    c = client(f, max_retries=2)
+    c.preflight()
+    with pytest.raises(InfrastructureError):
+        c.complete([{"role": "user", "content": "hi"}])
+    assert not c.fuse.tripped

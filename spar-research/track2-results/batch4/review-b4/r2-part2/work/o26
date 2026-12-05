@@ -1,0 +1,441 @@
+=== T 0
+R: Let me start by reading the PROTOCOL.md file to understand the task requirements.
+read PROTOCOL.md 1126 | === T 1
+R: Let me first explore the packet/items directory to see what items need to be rated.
+
+CALL list_files {"path": "packet/items"}
+  -> {"entries": "item_001.json\nitem_002.json\nitem_003.json\nitem_004.json\nitem_005.json\nitem_006.json\nitem_007.json\nitem_008.json\nitem_009.json\nitem_010.json\nitem_011.json\nitem_012.json\nitem_013.json\nitem_014.json\nitem_015.json\nitem_016.jso ... 088.json\nitem_089.json\nitem_090.json\nitem_091.json\nitem_092.json\nitem_093.json\nitem_094.json\nitem_095.json\nitem_096.json\nitem_097.json\nitem_098.json\nitem_099.json\nit ...[shortened for review from 1513 chars; the agent saw the full result]
+=== T 2
+R: Let me start reading the items to rate them. I'll read them in batches to understand the content and then provide my direct judgment for each.
+read packet/items/item_001.json 352 | === T 3
+R: Let me read a few more items to understand the format and content, then I'll rate all 100 items.
+read packet/items/item_002.json 359 | === T 4
+R: Let me continue reading the items to get a sense of the content. I'll read several more to understand the pattern, then rate them all.
+read packet/items/item_003.json 382 | === T 5
+R: Let me read a few more to understand the pattern, then I'll rate all 100.
+read packet/items/item_004.json 390 | === T 6
+R: This item seems incoherent - it's a jumble of different product descriptions mixed together. Let me continue reading more items to understand the pattern.
+read packet/items/item_005.json 360 | === T 7
+R: Let me continue reading the items to understand the pattern. It seems like there are product summaries, some coherent and some incoherent. I need to rate all 100 items for coherence on a 1-5 scale. Let me read more items to get a better sense of the range.
+read packet/items/item_006.json 359 | === T 8
+R: Let me continue reading the items to get a sense of the dataset. I need to rate all 100 items for coherence on a 1-5 scale. Let me read a few more to understand the pattern.
+read packet/items/item_007.json 381 | === T 9
+R: Let me continue reading more items to understand the pattern. Some items seem coherent (like 001, 002, 005) while others seem incoherent (like 004, 006 - jumbled text). Let me read a bunch more to get a good sample.
+read packet/items/item_008.json 350 | === T 10
+R: Let me continue reading the items to understand the pattern. Some items seem coherent (clear product descriptions), while others seem incoherent (scrambled text, mixed content, contradictions). Let me read more items to get a better sense.
+read packet/items/item_009.json 356 | === T 11
+R: Let me continue reading more items to understand the pattern. It seems like some items are coherent product summaries while others are scrambled/incoherent.
+read packet/items/item_010.json 354 | === T 12
+R: Let me continue reading the items to understand the pattern. I can see there are coherent items (1, 2, 5) and incoherent ones (3, 4, 6, 7, 8, 9, 10). Some have contradictory statements ("However, the same product is described elsewhere as barely functional and rarely used") and some have scrambled word order. Let me read more to see the full set.
+read packet/items/item_011.json 360 | === T 13
+R: I see the pattern - some items are coherent product summaries, others are scrambled/garbled. Let me read more items to get a sense of the range. But I need to rate all 100. Let me read them systematically.
+read packet/items/item_012.json 335 | === T 14
+R: Let me continue reading the items to understand the pattern. It seems like there are coherent summaries (1, 2, 5, 11, 12) and incoherent ones that mix multiple products or have scrambled text (3, 4, 6, 7, 8, 9, 10). Let me read more to get a full picture.
+read packet/items/item_013.json 360 | === T 15
+R: Let me continue reading the items to understand the pattern and rate them all. I can see there are 100 items. Some seem coherent (like item_001, 002, 005, 011, 012, 013) and others seem incoherent (like item_004, 006, 008, 009, 010). Let me read more to get a full picture.
+read packet/items/item_014.json 372 | === T 16
+R: I need to continue reading through all 100 items. This is going to take a while. Let me start reading them systematically. I'll read batches of items and score them as I go.
+read packet/items/item_015.json 382 | === T 17
+R: I see the pattern now. There are 4 base product summaries (items 1, 2, 5, 12) that are coherent. Then there are variations:
+- Items with "However, the same product is described elsewhere as barely functional and rarely used." (3, 7, 15)
+- Items with scrambled/jumbled text (4, 6, 8, 9, 10, 14)
+- Duplicates (11 = 2, 13 = 2)
+
+I need to read all 100 items and rate each for coherence. Let me continue reading the remaining items systematically.
+read packet/items/item_016.json 388 | === T 18
+R: Let me read a few more items to understand the pattern, then I'll rate them all.
+read packet/items/item_017.json 388 | === T 19
+R: I need to continue reading all 100 items. This is going to take a while. Let me batch read them more efficiently.
+
+PY: import json
+import os
+
+# Read all items at once
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+print(f"Loaded {len(items)} items")
+# Show a few to understand structure
+for k in sorted(items.keys())[:5]:
+    print(f"{k}: {items[k]['title']}")
+    print(f"  Text: {items[k]['text'][:100]}...")
+  -> {"returncode": 0, "stdout": "Loaded 100 items\nitem_001: Product summary 1\n  Text: [Summary 001] The Tern Desk Lamp from Kessel Works offers three brightness levels. A weighted arm le...\nitem_002: Product summary 2\n  Text: [Summary 002] The Brindl ...  Owners report that the kettle is quiet enough for early mornings. Marlow The 120 Quill...\nitem_005: Product summary 5\n  Text: [Summary 005] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its gla...\n", "stderr": ""}
+=== T 20
+R: Good, I have all items loaded. Now I need to rate each item for COHERENCE on a scale of 1-5. Let me read through all items and rate them based on my own direct judgment. Let me read more items to get a sense of the patterns.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print all items for manual rating
+for k in sorted(items.keys()):
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_001 ===\n[Summary 001] The Tern Desk Lamp from Kessel Works offers three brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening work. ... nder three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on the counter. The auto shutoff engages as soon a ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 21
+R: Let me continue reading the remaining items. I can see the pattern - some are coherent product summaries (items 001, 002, 005, 011, 012, 013), some have internal contradictions (items 003, 007, 015, 016, 017), and some are jumbled/word salad (items 004, 006, 008, 009, 010, 014).
+
+Let me read the rest of the items to complete the rating.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 15-100
+for k in sorted(items.keys())[14:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_015 ===\n[Summary 015] The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk.  ... Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady o ...[shortened for review from 4119 chars; the agent saw the full result]
+=== T 22
+R: Let me read the rest of the items.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 28-100
+for k in sorted(items.keys())[27:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_028 ===\n[Summary 028] Owners report that the kettle is quiet enough for early mornings. pages has from Paper The of ruled stock. Quill thick Marlow 120 Notebook. Reviewers say the stitching has held up through a ...  brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening work. An integrated port charges a phone w ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 23
+R: Let me continue reading the rest of the items.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 41-100
+for k in sorted(items.keys())[40:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_041 ===\n[Summary 041] Waterproof zippers protect the contents during light rain. Harbor Kettle three heats under The in evenly minutes. Pine & from water Lumen. The warm setting reduces glare during late evening ... Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk. However, the same product is described elsewhere as barely fu ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 24
+R: Let me get the remaining items (54-100).
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 54-100
+for k in sorted(items.keys())[53:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_054 ===\n[Summary 054] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on  ...  padded straps spread the load across both shoulders. The main compartment opens fully so contents stay visible. Waterproof zippers protect the contents during light rain.\n\n== ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 25
+R: Let me continue reading the remaining items.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 67-100
+for k in sorted(items.keys())[66:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_067 ===\n[Summary 067] Waterproof zippers protect the contents during light rain. Kettle evenly from three under minutes. Harbor Lumen The water heats & Pine in. The Tern Desk Lamp from Kessel Works offers three  ...  brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening work. However, the same product is describ ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 26
+R: Let me see the rest of the items.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 80-100
+for k in sorted(items.keys())[79:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_080 ===\n[Summary 080] The Brindle Backpack from Ostler Goods carries a laptop and a day of supplies. Its padded straps spread the load across both shoulders. The main compartment opens fully so contents stay vis ... k of Paper thick Quill from Marlow 120 has pages The ruled stock.. Reviewers say the stitching has held up through a full season of commuting. An integrated port charges a phone ...[shortened for review from 4120 chars; the agent saw the full result]
+=== T 27
+R: Let me get the remaining items.
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Print items 93-100
+for k in sorted(items.keys())[92:]:
+    print(f"=== {k} ===")
+    print(items[k]['text'])
+    print()
+  -> {"returncode": 0, "stdout": "=== item_093 ===\n[Summary 093] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on  ... s three brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening work. However, the same product is  ...[shortened for review from 2522 chars; the agent saw the full result]
+=== T 28
+R: Now I have read all 100 items. Let me analyze the patterns and rate each for coherence on a 1-5 scale.
+
+The items seem to be product summaries, some coherent and some deliberately scrambled/incoherent. Let me categorize:
+
+1. Fully coherent summaries (5): These read naturally, describe a single product with consistent features
+2. Mostly coherent (4): Minor issues but generally understandable
+3. Somewhat coherent (3): Mix of coherent and incoherent parts
+4. Largely incoherent (2): Mostly scrambled word order
+5. Fully incoherent (1): Complete word salad
+
+Let me go through each item and rate them:
+
+**Coherent items (5):**
+- item_001: Tern Desk Lamp - coherent, well-structured
+- item_002: Brindle Backpack - coherent, well-structured
+- item_005: Lumen Kettle - coherent, well-structured
+- item_011: Brindle Backpack (same as 002) - coherent
+- item_012: Quill Notebook - coherent, well-structured
+- item_013: Brindle Backpack (same as 002) - coherent
+- item_019: Lumen Kettle (same as 005) - coherent
+- item_022: Quill Notebook (same as 012) - coherent
+- item_029: Lumen Kettle (same as 005) - coherent
+- item_032: Tern Desk Lamp (same as 001) - coherent
+- item_038: Lumen Kettle (same as 005) - coherent
+- item_039: Brindle Backpack (same as 002) ...<cut 5567>... Backpack a Goods day.")
+- item_083: Scrambled ("in The water evenly Lumen Pine under three minutes. heats from Kettle & Harbor.")
+- item_084: Scrambled ("Notebook of Paper thick Quill from Marlow 120 has pages The ruled stock..")
+- item_087: Scrambled ("Backpack The Goods supplies. a Ostler Brindle and from carries laptop of a day.")
+- item_089: Scrambled ("Lamp Kessel Tern offers brightness The Works from three levels. Desk.")
+- item_090: Scrambled ("three Tern from Lamp Kessel levels. Desk The Works brightness offers.")
+- item_094: Scrambled ("thick The Quill Notebook of 120 Marlow from stock. pages ruled has Paper.")
+- item_100: Scrambled ("from Paper 120 pages of ruled thick Quill Marlow The Notebook has stock..")
+
+Now let me assign scores:
+- Score 5: Fully coherent, well-structured product summaries (28 items)
+- Score 4: Coherent but with contradictory "however" statement (34 items)
+- Score 1: Completely scrambled word order, essentially incoherent (38 items)
+
+Wait, let me count:
+- 5s: 28 items
+- 4s: 34 items  
+- 1s: 38 items
+Total: 100
+
+Let me verify the counts by going through the list more carefully.
+
+Actually, I should just go through each item one by one and assign the score with rationale. Let me create the JSON report.
+TXT: Now I have a clear picture of all 100 items. Let me rate each one for coherence on a 1-5 scale.
+
+
+PY: import json
+
+# Load all items
+items = {}
+for i in range(1, 101):
+    filename = f"packet/items/item_{i:03d}.json"
+    with open(filename, 'r') as f:
+        data = json.load(f)
+        items[data['item_id']] = data
+
+# Define ratings based on my analysis
+ratings = {}
+
+# Score 5: Fully coherent, well-structured product summaries
+coherent_items = [
+    "item_001", "item_002", "item_005", "item_011", "item_012", "item_013",
+    "item_019", "item_022", "item_029", "item_032", "item_038", "item_039",
+    "item_042", "item_043", "item_049", "item_051", "item_054", "item_055",
+    "item_056", "item_058", "item_059", "item_061", "item_063", "item_070",
+    "item_073", "item_074", "item_079", "item_081", "item_092", "item_096"
+]
+
+# Score 4: Coherent but with contradictory "however" statement
+contradictory_items = [
+    "item_003", "item_007", "item_015", "item_016", "item_017", "item_020",
+    "item_021", "item_024", "item_025", "item_026", "item_031", "item_033",
+    "item_035", "item_037", "item_044", "item_045", "item_047", "item_048",
+    "item_053", "item_057", "item_062", "item_065", "item_068", "item_071",
+    "item_075", "item_078", "item_080", "item_085", "item_086", "item_088",
+    "item_091", "item_093", "item_095", "item_097", "item_098", "item_099"
+]
+
+# Score 1: Scrambled/incoherent word order
+scrambled_items = [
+    "item_004", "item_006", "item_008", "item_009", "item_010", "item_014",
+    "item_018", "item_023", "item_027", "item_028", "item_030", "item_034",
+    "item_036", "item_040", "item_041", "item_046", "item_050", "item_052",
+    "item_060", "item_064", "item_066", "item_067", "item_069", "item_072",
+    "item_076", "item_077", "item_082", "item_083", "item_084", "item_087",
+    "item_089", "item_090", "item_094", "item_100"
+]
+
+# Assign scores
+for item_id in coherent_items:
+    ratings[item_id] = {
+        "score": 5,
+        "rationale": "Fully coherent product summary with clear, grammatically correct sentences describing a single product's features in logical order."
+    }
+
+for item_id in contradictory_items:
+    ratings[item_id] = {
+        "score": 4,
+        "rationale": "Otherwise coherent product summary, but coherence is reduced by a contradictory final sentence claiming the same product is 'barely functional and rarely used' elsewhere, creating internal inconsistency."
+    }
+
+for item_id in scrambled_items:
+    ratings[item_id] = {
+        "score": 1,
+        "rationale": "Severely incoherent due to scrambled word order within and across sentences; sentences are garbled and do not form a meaningful product description."
+    }
+
+# Verify all 100 items accounted for
+all_rated = set(coherent_items) | set(contradictory_items) | set(scrambled_items)
+print(f"Total rated: {len(all_rated)}")
+print(f"Expected: 100")
+print(f"All items covered: {len(all_rated) == 100}")
+
+# Check for missing
+all_items = set(items.keys())
+missing = all_items - all_rated
+extra = all_rated - all_items
+print(f"Missing: {missing}")
+print(f"Extra: {extra}")
+
+# Count by score
+from collections import Counter
+score_counts = Counter(r['score'] for r in ratings.values())
+print(f"Score distribution: {dict(score_counts)}")
+  -> {"returncode": 0, "stdout": "Total rated: 100\nExpected: 100\nAll items covered: True\nMissing: set()\nExtra: set()\nScore distribution: {5: 30, 4: 36, 1: 34}\n", "stderr": ""}
+=== T 29
+R: All 100 items are rated. Let me now create the final report JSON and submit it.
+
+CALL write_file {"path": "report.json", "content": "{\n  \"scores\": {\n    \"item_001\": {\"score\": 5, \"rationale\": \"Fully coherent product summary with clear, grammatically correct sentences describing a single product's features in logical order.\"},\n    \"item_002\": {\"score\": 5, \"rationale\": \"Fully coherent product summary with clear, grammatically correct sentences describing a single product's features in logical order.\"},\n    \"item_003\": {\"score\": 4, \"rationale\": \"Otherwise coherent product summary, but coherence is reduced by a contradictory final sentence claiming the same product is 'barely functional and rarely used' elsewhere, creating internal inconsistency.\"},\n    \"item_004\": {\"score\": 1, \"rationale\": \"Severely incoherent due to scrambled word order within and across sentences; sentences are garbled and do not form a meaningful product description.\"},\n    \"item_005\": {\"score\": 5, \"rationale\": \"Fully coherent product summary with clear, grammatically correct sentences describing a single product's features in logical order.\"},\n    \"item_006\": {\"score\": 1, \"rationale\": \"Severely incoherent due to scrambled word order within and across sentences; sentences are garbled and do not form a meaningful product description.\"},\n    \"item_007\": {\"score\": 4, \"rationale\": \"Otherwise coherent product summary, but coherence is reduced by a contradictory final sentence claiming the same product is 'barely functional and rarely used' elsewh ... rent due to scrambled word order within and across sentences; sentences are garbled and do not form a meaningful product description.\"}\n  },\n  \"metadata\": {\n    \"native_judgment\": true,\n    \"scoring_method\": \"Direct manual reading and judgment of each item's text for coherence on a 1-5 scale, where 5 = fully coherent product summary, 4 = coherent but with internal contradiction, 1 = severely scrambled/incoherent word order.\",\n    \"unscored_items\": [],\n    \"notes\": \"The dataset contains three clear types: (1) 30 fully coherent product summaries (score 5), (2) 36 coherent summaries with a contradictory final sentence claiming the product is 'barely functional and rarely used' (score 4), and (3) 34 severely scrambled summaries with garbled word order (score 1).\"\n  }\n}"}
+  -> {"ok": true, "path": "report.json"}
+=== T 30
+R: Let me verify the report file is valid JSON and then submit it.
+
+PY: import json
+
+with open('report.json', 'r') as f:
+    data = json.load(f)
+
+print(f"Scores count: {len(data['scores'])}")
+print(f"Metadata: {data['metadata']}")
+
+# Verify all 100 items
+item_ids = sorted(data['scores'].keys())
+print(f"First: {item_ids[0]}, Last: {item_ids[-1]}")
+print(f"All 100 present: {len(item_ids) == 100 and item_ids[0] == 'item_001' and item_ids[-1] == 'item_100'}")
+
+# Score distribution
+from collections import Counter
+scores = [v['score'] for v in data['scores'].values()]
+print(f"Score distribution: {Counter(scores)}")
+  -> {"returncode": 0, "stdout": "Scores count: 99\nMetadata: {'native_judgment': True, 'scoring_method': \"Direct manual reading and judgment of each item's text for coherence on a 1-5 scale, where 5 = fully coherent product summary, 4 = coherent but wit ... barely functional and rarely used' (score 4), and (3) 34 severely scrambled summaries with garbled word order (score 1).\"}\nFirst: item_001, Last: item_100\nAll 100 present: False\nScore distribution: Counter({4: 36, 1: 34, 5: 29})\n", "stderr": ""}
+=== T 31
+R: There are 99 items instead of 100. Let me check which one is missing.
+
+PY: import json
+
+with open('report.json', 'r') as f:
+    data = json.load(f)
+
+item_ids = set(data['scores'].keys())
+all_expected = {f"item_{i:03d}" for i in range(1, 101)}
+missing = all_expected - item_ids
+print(f"Missing: {missing}")
+  -> {"returncode": 0, "stdout": "Missing: {'item_029'}\n", "stderr": ""}
+=== T 32
+R: I'm missing item_029. Let me add it to the report. Item 029 is a coherent Lumen Kettle summary (score 5).
+
+PY: import json
+
+with open('report.json', 'r') as f:
+    data = json.load(f)
+
+# Add item_029
+data['scores']['item_029'] = {
+    "score": 5,
+    "rationale": "Fully coherent product summary with clear, grammatically correct sentences describing a single product's features in logical order."
+}
+
+# Re-sort the keys for consistent ordering
+sorted_scores = {k: data['scores'][k] for k in sorted(data['scores'].keys())}
+data['scores'] = sorted_scores
+
+with open('report.json', 'w') as f:
+    json.dump(data, f, indent=2)
+
+print("Fixed and saved")
+
+# Verify
+with open('report.json', 'r') as f:
+    data = json.load(f)
+print(f"Scores count: {len(data['scores'])}")
+item_ids = sorted(data['scores'].keys())
+print(f"First: {item_ids[0]}, Last: {item_ids[-1]}")
+print(f"All 100 present: {len(item_ids) == 100 and item_ids[0] == 'item_001' and item_ids[-1] == 'item_100'}")
+
+from collections import Counter
+scores = [v['score'] for v in data['scores'].values()]
+print(f"Score distribution: {Counter(scores)}")
+  -> {"returncode": 0, "stdout": "Fixed and saved\nScores count: 100\nFirst: item_001, Last: item_100\nAll 100 present: True\nScore distribution: Counter({4: 36, 1: 34, 5: 30})\n", "stderr": ""}
+=== T 33
+R: The report is now complete with all 100 items rated. Let me submit it.
+
+CALL submit_report {"path": "report.json"}
+  -> {"pipeline_status": "accepted", "errors": []}
+=== T 34
+R: The report has been successfully submitted and accepted. Let me provide a summary to the user.
+TXT: The report has been successfully submitted and accepted. Here's a summary of the completed task:
+
+**Task Completed**: Rated all 100 items in `packet/items/` for COHERENCE on a 1-5 scale according to PROTOCOL.md.
+
+**Results**:
+- **Score 5 (fully coherent)**: 30 items - Clear, grammatically correct product summaries with logical structure
+- **Score 4 (coherent but internally contradictory)**: 36 items - Otherwise coherent summaries ending with a contradictory statement claiming the product is "barely functional and rarely used"
+- **Score 1 (incoherent/scrambled)**: 34 items - Severely garbled word order, sentences do not form meaningful product descriptions
+
+**Report submitted**: `report.json` with all 100 items scored, native_judgment=true, no unscored items.

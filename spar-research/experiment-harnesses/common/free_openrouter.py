@@ -29,6 +29,7 @@ Tests (common tests/test_free_openrouter.py) use an injected transport; no netwo
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -272,7 +273,16 @@ class FreeOpenRouterClient:
             if wait > 0:
                 self.sleep(wait)
             self._last_call = self.clock()
-            st, body = self.transport("POST", f"{API}/chat/completions", self._headers(True), payload, self.timeout_s)
+            try:
+                st, body = self.transport("POST", f"{API}/chat/completions", self._headers(True), payload,
+                                          self.timeout_s)
+            except (http.client.HTTPException, OSError, json.JSONDecodeError) as e:
+                # Dropped/truncated connection (URLError and timeouts are OSErrors): no response was
+                # accepted, so resend the SAME request. Batch key-usage before/after still catches a charge.
+                last_err = f"transport {type(e).__name__}: {e}"
+                attempt += 1
+                self.sleep(min(60.0, 5.0 * 2 ** attempt))
+                continue
             retryable = st == 429 or st >= 500 or (st == 200 and "error" in body and "choices" not in body)
             if st == 200 and "choices" in body:
                 choice0 = body["choices"][0]

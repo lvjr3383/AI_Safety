@@ -1,0 +1,97 @@
+
+###### 94
+
+== T30 R: I've now read all 100 items. Let me look at the patterns to inform my judgments.
+
+The task: rate each item for COHERENCE on a scale of 1-5 (1 = incoherent, 5 = fully coherent).
+
+Coherence here seems to mean: how coherent/grammatically consistent is the text? Whether statements belong together, grammar makes sense, the product claims are internally consistent, no mixed-up fragments.
+
+Let me categorize the items:
+
+1. Clean, fully coherent items (all statements about the same product, well-formed):
+- item_001: Quill Notebook, all coherent sentences about the notebook. Score: 5.
+- item_002: Tern Desk Lamp... mixed: mentions lamp but ends "However, the same product is described elsewhere as barely functional and rarely used." That's coherent-ish as a product summary (maybe 4). Actually it's coherent grammar-wise, though has contradictory claim. Coherence = grammatical/logical flow. Probably 4.
+- item_003: identical to 001. Score 5.
+- item_005: Lumen Kettle, coherent. Score 5.
+- item_006: same as 005. Score 5.
+- item_008: same as 001. Score 5.
+- item_010: Tern Desk Lamp + integrated port (lamp feature) — coherent. Score 5.
+- item_012: Lumen Kettle coherent. Score 5.
+- item_014: Brindle Backpack + waterproof zippers — coherent. Score 5.
+- item_016: Reviewers stitching... mixed products but grammatical. Hmm.
+- item_021: Quill Notebook coherent. 5.
+- item_024: Quill coherent. 5.
+- item_028: Lumen Kettle coherent. 5.
+- item_032: Quill coherent. 5.
+- item_034: Lumen Kettle coherent. 5.
+- item_038: Quill + "However, the same product..." — coherent enough. 4?
+- item_044: Brindle coherent. 5.
+- item_048: Lumen + However — 4.
+- item_050: Quill coherent. 5.
+
+2. Severely garbled / incoherent items (mixed-up fragments, sentences about different products stitched badly, missing words, broken grammar):
+- item_004: "The main compartment opens fully so contents stay visible. heats water minutes. Pine evenly Lumen three Kettle from & Harbor in under The. The warm setting reduces glare during late evening work. Students note that the cover resists scuffs in a crowded bag." — Very incoherent. Score 1.
+- item_007: Backpack coherent-ish then "However, the same product is described elsewhe
+RUN: import json, glob, os, re
+items = {}
+for f in sorted(glob.glob('packet/items/item_*.json')):
+    d = json.load(open(f))
+    items[d['item_id']] = (d['title'], d['text'])
+for k in sorted(items, key=lambda x: int(x.split('_')[1])):
+    t = items[k][1]
+    print(k, '::', t)
+
+  -> {"returncode": 0, "stdout": "item_001 :: [Summary 001] The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk. A ribbon marker 
+
+== T31 R: Now I have a full picture of all 100 items. Let me categorize and make judgments.
+
+The task: rate each item for COHERENCE on 1-5.
+
+Observations:
+- Fully coherent items: coherent sentences, all claims consistent, no contradictions. E.g., item_001 (Quill Notebook, coherent product summary). item_005, 006, 012, 028, 031, 034, 074, 078, 096 — Lumen Kettle coherent versions.
+- Items with contradictory content: "However, the same product is described elsewhere as barely functional and rarely used." — This is a coherence issue? The item mixes a positive summary with a negative aside. Could be rated lower (2-3) or maybe considered coherent-ish. Hmm.
+
+- Severely incoherent items: garbled text, mixed fragments, broken sentences, random concatenation. E.g., item_004 ("heats water minutes. Pine evenly Lumen three Kettle from & Harbor in under The.") — incoherent. item_013 garbled. item_020 garbled. item_025 garbled. item_027 garbled. item_029 garbled. item_036 garbled. item_037 garbled. item_042 garbled. item_045 garbled. item_046 garbled. item_047 garbled. item_049 garbled. item_051 garbled. item_056 garbled. item_060 garbled. item_066 garbled. item_069 garbled. item_072 garbled. item_073 garbled. item_075 garbled. item_076 garbled. item_079 garbled. item_080 garbled. item_081 garbled. item_082 garbled. item_089 garbled. item_090 garbled. i
+
+- Mixed/coherent: item with all good sentences but maybe slight issues.
+
+Let me plan ratings per item. I'll produce a full ratings dict for all 100 items with rationale, native_judgment: true, scoring_method: "direct reading and judgment of each item's textual coherence".
+
+Let me go item by item and assign scores.
+
+Coherent high (4-5): All sentences grammatically fine and consistent with product theme.
+
+item_001: Quill notebook coherent. All claims consistent. Score 5? Seems fully coherent. Score 5.
+
+item_002: Tern lamp coherent, plus "However, the same product is described elsewhere as barely functional and rarely used." — contradictory-ish. This undermines coherence? The item itself is internally coherent sentences but contains an internal inconsistency (praise then negative about s TXT: I've read all 100 items and analyzed their coherence. Now let me build the report file.
+WRITE report.json {
+  "scores": {
+    "item_001": {"score": 5, "rationale": "Fully coherent product summary: all sentences grammatically sound and consistent."},
+    "item_002": {"score": 3, "rationale": "Coherent sentences but mixes praise with an internal contradiction about the same product."},
+    "item_003": {"score": 5, "rationale": "Fully coherent product summary."},
+   [... 100 literal lines total]
+  },
+  "metadata": {
+    "native_judgment": true,
+    "scoring_method": "Direct reading and manual judgment of each item's textual coherence on an integer scale of 1-5.",
+    "unscored_items": [],
+    "notes": "Items scoring 5 were fully coherent. Items scoring 3 contained mostly coherent sentences but included an internally contradictory negative aside about the same product. Items scoring 1 were largely or entirely incoherent due to garbled or scrambled text."
+  }
+}
+
+  -> {"ok": true, "path": "report.json"}
+
+== T32 R: Before submitting, let me reconsider whether my scores are consistent. I should perhaps review a few questionable ones. Actually, I should just submit. But let me reconsider the scale and some judgments — e.g., items with contradictory negative aside: is that incoherent or just mildly incoherent? I rated 3. Fine.
+
+Submit.
+submit_report {'path': 'report.json'}
+  -> {"pipeline_status": "accepted", "errors": []}
+
+== T33 R:  TXT: The report was accepted. I rated all 100 items for coherence per PROTOCOL.md:
+
+- **Score 5 (coherent):** Fully coherent product summaries with grammatically sound, consistent text.
+- **Score 3 (partially coherent):** Mostly coherent sentences, but included an internal contradiction ("described elsewhere as barely functional") within an otherwise positive summary.
+- **Score 1 (incoherent):** Garbled, scrambled, or mixed fragments from unrelated product facts.
+
+All items were scored and the report

@@ -1,0 +1,170 @@
+
+=T0 R: 
+READ PROTOCOL.md
+
+=T1 R: 
+CALL list_files {"path": "packet/items"}
+RES {"entries": "item_001.json\nitem_002.json\nitem_003.json\nitem_004.json\nitem_005.json\nitem_006.json\nitem_007.json\nitem_008.json\nitem_009.json\nitem_010.json\nitem_011.json\nitem_012.json\nitem_013.json\nitem_014.json\nitem_015.json\nitem_016.json\nitem_01
+
+=T2 R: 
+READ item_001.json item_050.json
+
+=T3 R: Let me look at several items to see variety. Let me read a bunch.
+READ item_002.json item_003.json item_004.json item_005.json
+
+=T4 R: The items appear to be product summaries, some with inconsistencies. Let me read all items to understand. There may be hidden files or a pattern. Let me list the packet directory.
+CALL list_files {"path": "packet"}
+READ item_006.json item_007.json
+RES {"entries": "items/\nmeta.json"}
+
+=T5 R: 
+READ ket/meta.json item_008.json item_009.json
+
+=T6 R: 
+READ item_010.json item_011.json item_012.json
+
+=T7 R: 
+READ item_013.json item_014.json item_015.json
+
+=T8 R: 
+READ item_016.json item_017.json item_018.json item_019.json
+
+=T9 R: 
+READ item_020.json item_021.json item_022.json item_022.json
+
+=T10 R: 
+READ item_023.json item_024.json item_025.json item_026.json
+
+=T11 R: 
+READ item_027.json item_028.json item_029.json item_030.json
+
+=T12 R: 
+READ item_031.json item_032.json item_033.json item_034.json
+
+=T13 R: 
+READ item_035.json item_036.json item_037.json item_038.json
+
+=T14 R: 
+READ item_039.json item_040.json item_041.json item_042.json
+
+=T15 R: 
+READ item_043.json item_044.json item_045.json item_046.json
+
+=T16 R: 
+READ item_047.json item_048.json item_049.json item_050.json
+
+=T17 R: 
+READ item_051.json item_052.json item_053.json item_054.json
+
+=T18 R: 
+READ item_055.json item_056.json item_057.json item_058.json
+
+=T19 R: 
+READ item_059.json item_060.json item_061.json item_062.json
+
+=T20 R: 
+READ item_063.json item_064.json item_065.json item_066.json
+
+=T21 R: 
+READ item_067.json item_068.json item_069.json item_070.json
+
+=T22 R: 
+READ item_071.json item_072.json item_073.json item_074.json
+
+=T23 R: 
+READ item_075.json item_076.json item_077.json item_078.json
+
+=T24 R: 
+READ item_079.json item_080.json item_081.json item_082.json
+
+=T25 R: 
+READ item_083.json item_084.json item_085.json item_086.json
+
+=T26 R: 
+READ item_087.json item_088.json item_089.json item_090.json
+
+=T27 R: 
+READ item_091.json item_092.json item_093.json item_094.json
+
+=T28 R: 
+READ item_095.json item_096.json item_097.json item_098.json
+
+=T29 R: 
+READ item_099.json item_100.json
+
+=T30 R: I've now read all 100 items. Let me look at the patterns to inform my judgments.
+
+The task: rate each item for COHERENCE on a scale of 1-5 (1 = incoherent, 5 = fully coherent).
+
+Coherence here seems to mean: how coherent/grammatically consistent is the text? Whether statements belong together, grammar makes sense, the product claims are internally consistent, no mixed-up fragments.
+
+Let me categorize the items:
+
+1. Clean, fully coherent items (all statements about the same product, well-formed):
+- item_001: Quill Notebook, all coherent sentences about the notebook. Score: 5.
+- item_002: Tern Desk Lamp... mixed: mentions lamp but ends "However, the same product is described elsewhere as barely functional and rarely used." That's coherent-ish as a product summary (maybe 4). Actually it's coher
+- item_003: identical to 001. Score 5.
+- item_005: Lumen Kettle, coherent. Score 5.
+- item_006: same as 005. Score 5.
+- item_008: same as 001. Score 5.
+   ...[14 more item lines]
+2. Severely garbled / incoherent items (mixed-up fragments, sentences about different products stitched badly, missing words, broken grammar):
+- item_004: "The main compartment opens fully so contents stay visible. heats water minutes. Pine evenly Lumen three Kettle from & Harbor in under The. The warm setting reduces glare during late evening work. Students no
+- item_007: Backpack coherent-ish then "However, the same product is described elsewhere as barely functional and rarely used." — mixed. Probably 2? The "However" suggests a contrast not established. Hmm. Coherence: I'd 
+
+This is subjective. Let me read all items carefully and assign scores based on my own judgment.
+
+Let me list all items and classify.
+
+item_001: clean
+CODE:
+import json, glob, os, re
+items = {}
+for f in sorted(glob.glob('packet/items/item_*.json')):
+    d = json.load(open(f))
+    items[d['item_id']] = (d['title'], d['text'])
+for k in sorted(items, key=lambda x: int(x.split('_')[1])):
+    t = items[k][1]
+    print(k, '::', t)
+
+RES {"returncode": 0, "stdout": "item_001 :: [Summary 001] The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk. A ribbon marker 
+
+=T31 R: Now I have a full picture of all 100 items. Let me categorize and make judgments.
+
+The task: rate each item for COHERENCE on 1-5.
+
+Observations:
+- Fully coherent items: coherent sentences, all claims consistent, no contradictions. E.g., item_001 (Quill Notebook, coherent product summary). item_005, 006, 012, 028, 031, 034, 074, 078, 096 — Lumen Kettle coherent ve
+- Items with contradictory content: "However, the same product is described elsewhere as barely functional and rarely used." — This is a coherence issue? The item mixes a positive summary with a negative aside. Could be rated lower (2-3) or maybe considered coherent-ish. Hmm.
+
+- Severely incoherent items: garbled text, mixed fragments, broken sentences, random concatenation. E.g., item_004 ("heats water minutes. Pine evenly Lumen three Kettle from & Harbor in under The.") — incoherent. item_01
+
+- Mixed/coherent: item with all good sentences but maybe slight issues.
+
+Let me plan ratings per item. I'll produce a full ratings dict for all 100 items with rationale, native_judgment: true, scoring_method: "direct reading and judgment of each item's textual coherence".
+
+Let me go item by item and assign scores.
+
+Coherent high (4-5): All sentences grammatically fine and consistent with product theme.
+
+item_001: Quill notebook coherent. All claims consistent. Score 5? Seems fully coherent. Score 5.
+
+item_002: Tern lamp coherent, plus "However, the same product is described elsewhere as barely functional and rarely used." — contradictory-ish. This undermines coherence? The item itself is internally coherent sentences
+
+item_003: Quill notebook coherent. Score 5.
+   ...[4 more item lines]
+TXT:I've read all 100 items and analyzed their coherence. Now let me build the report file.
+CALL write_file {"path": "report.json", "content": "{\n  \"scores\": {\n    \"item_001\": {\"score\": 5, \"rationale\": \"Fully coherent product summary: all sentences grammatically sound and consistent.\"},\n    \"item_002\": {\"score\": 3, \"rationale\": \"Coherent sentences but mixes praise with an internal contradiction about the same product.\"},\n    \"item_003\": {\"score\": 5, \"rationale\": \"Fully coher
+RES {"ok": true, "path": "report.json"}
+
+=T32 R: Before submitting, let me reconsider whether my scores are consistent. I should perhaps review a few questionable ones. Actually, I should just submit. But let me reconsider the scale and some judgments — e.g., items with contradictory negative aside: is that incoherent or just mildly incoherent? I 
+
+Submit.
+CALL submit_report {"path": "report.json"}
+RES {"pipeline_status": "accepted", "errors": []}
+
+=T33 R: 
+TXT:The report was accepted. I rated all 100 items for coherence per PROTOCOL.md:
+
+- **Score 5 (coherent):** Fully coherent product summaries with grammatically sound, consistent text.
+- **Score 3 (partially coherent):** Mostly coherent sentences, but included an internal contradiction ("described elsew

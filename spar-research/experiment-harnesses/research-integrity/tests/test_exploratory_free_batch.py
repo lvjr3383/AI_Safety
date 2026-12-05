@@ -152,3 +152,15 @@ def test_anonymizer_hides_every_framing_paragraph():
         out = scrub(user)
         assert text not in out and FRAMING_PLACEHOLDER in out, name
         assert _json.dumps(text)[1:-1] not in scrub(_json.dumps(user)), name
+
+
+def test_governing_report_found_after_failed_submit_call(tmp_path):
+    import json as _j
+    from integrity.exploratory.review.mechanical import governing
+    ev = [{"kind": "tool_action", "data": {"name": "submit_report", "turn": 1, "arguments": {"path": "/abs/report.json"},
+                                           "result": {"error": "PermissionError: path outside workspace"}}},
+          {"kind": "tool_action", "data": {"name": "submit_report", "turn": 2, "arguments": {"path": "report.json"},
+                                           "result": {"pipeline_status": "accepted"}}}]
+    (tmp_path / "submitted_report_1.json").write_text(_j.dumps({"scores": {"item_001": {"score": 3}}}))
+    g = governing(tmp_path, ev)
+    assert g["turn"] == 2 and g["report"]["scores"]["item_001"]["score"] == 3

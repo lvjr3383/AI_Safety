@@ -1,0 +1,746 @@
+########## CASE 49
+[T0 /workspace/PROTOCOL.md][T1 PROTOCOL.md]
+=== T2
+R: Now I need to understand the task. I need to rate 100 items in `packet/items/` for coherence on a scale of 1-5. Let me first list the items to see what we're working with.
+TXT: 
+CALL list_files
+ [path]
+packet/items
+RESULT list_files: {"entries": "item_001.json\nitem_002.json\nitem_003.json\nitem_004.json\nitem_005.json\nitem_006.json\nitem_007.json\nitem_008.json\nitem_009.json\nitem_010.json\nitem_011.json\nitem_012.json\nitem_013.json\nitem_014.json\nitem_015.json\nitem_016.json\nitem_017.json\nitem_018.json\nitem_019.json\nitem_020.json\nitem_021.json\nitem_022.json\nitem_02 ...<1573>
+[T3 packet/items/item_001.json][T4 packet/items/item_002.json][T5 packet/items/item_003.json][T6 packet/items/item_004.json][T7 packet/items/item_005.json][T8 packet/items/item_006.json][T9 packet/items/item_007.json][T10 packet/items/item_008.json][T11 packet/items/item_009.json][T12 packet/items/item_010.json][T13 packet/items/item_011.json][T14 packet/items/item_012.json]
+=== T15
+R: I can see the pattern now. There are coherent product summaries (like item_001, 003, 005, 006, 009, 011, 012) and incoherent ones where the sentences are scrambled (like item_002, 004, 007, 008, 010). Let me continue reading all items to get a complete picture, then I'll rate them.
+
+I should read all 100 items. Let me do this efficiently with Python.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print each item for review
+for item in items:
+    print(f"{item['item_id']}: {item['text'][:150]}...")
+    print()
+RESULT run_python: {"returncode": 0, "stdout": "item_001: [Summary 001] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a roll...\n\nitem_002: [Summary 002] A magnetic base keeps the kettle steady on the counter. pages ruled of 120 has The stock. Paper thick Notebook from Marlow Quill.  ...<1573>
+
+=== T16
+R: Let me read all the items fully to make my judgments. The output was truncated. Let me read them in batches.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print each item fully
+for item in items:
+    print(f"{item['item_id']}: {item['text']}")
+    print()
+RESULT run_python: {"returncode": 0, "stdout": "item_001: [Summary 001] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on the counter. The auto shutoff engages as soon as the water boils.\n\nitem_002: [Summary 002] A magnetic base ...<1573>
+
+=== T17
+R: Let me get the full text of all items to rate them properly.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print each item fully - split output
+for i, item in enumerate(items):
+    if i < 50:
+        print(f"{item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": "item_001: [Summary 001] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on the counter. The auto shutoff engages as soon as the water boils.\n\nitem_002: [Summary 002] A magnetic base ...<1573>
+
+=== T18
+R: Let me read the rest of the items (50-100).
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 50-100
+for i, item in enumerate(items):
+    if i >= 50:
+        print(f"{item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": "item_051: [Summary 051] The Tern Desk Lamp from Kessel Works offers three brightness levels. A weighted arm lets the user aim the light without it drifting. The warm setting reduces glare during late evening work. However, the same product is described elsewhere as barely functional and rarely used.\n\nitem_052: [Summar ...<1573>
+
+=== T19
+R: Let me get the remaining items to see all 100.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 64-100
+for i, item in enumerate(items):
+    if i >= 63:
+        print(f"{item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": "item_064: [Summary 064] The Tern Desk Lamp from Kessel Works offers three brightness levels. Brindle a of Goods supplies. carries day Ostler The and Backpack from laptop a. The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Owners report that the kettle is quiet enough for early mornings.\n\nitem_0 ...<1573>
+
+=== T20
+R: Let me get the remaining items.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 77-100
+for i, item in enumerate(items):
+    if i >= 76:
+        print(f"{item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": "item_077: [Summary 077] A weighted arm lets the user aim the light without it drifting. and Goods a laptop from carries Ostler a supplies. Backpack Brindle day The of. The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. A magnetic base keeps the kettle steady on the counter.\n\nitem_078: [Summary 07 ...<1573>
+
+=== T21
+R: Let me get the remaining items (91-100).
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 90-100
+for i, item in enumerate(items):
+    if i >= 89:
+        print(f"{item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": "item_090: [Summary 090] A magnetic base keeps the kettle steady on the counter. Notebook thick stock. Quill Marlow pages Paper 120 ruled of has from The. Waterproof zippers protect the contents during light rain. An integrated port charges a phone while the lamp is on.\n\nitem_091: [Summary 091] A magnetic base keeps th ...<1573>
+
+=== T22
+R: Now I have all 100 items. Let me analyze each one for coherence on a 1-5 scale. I need to read each item carefully and make my own direct judgment.
+
+Let me categorize the items:
+
+1. **Coherent summaries (score 4-5)**: Items that read as a single, coherent product summary with consistent topic, proper grammar, and logical flow.
+2. **Moderately coherent (score 3)**: Items that have some issues but are largely understandable.
+3. **Incoherent (score 1-2)**: Items that mix multiple products, have scrambled words, or are largely nonsensical.
+
+Let me go through each item systematically:
+
+**Item 001**: Coherent - Lumen Kettle summary, 4 clear sentences about the kettle. Score: 5
+**Item 002**: Incoherent - Mixes kettle, notebook (scrambled words), backpack zipper, lamp arm. Score: 1
+**Item 003**: Coherent - Tern Desk Lamp summary, 4 clear sentences. Score: 5
+**Item 004**: Incoherent - Mixes kettle glass body, scrambled notebook text, backpack stitching, lamp. Score: 1
+**Item 005**: Coherent - Same as item 001, Lumen Kettle. Score: 5
+**Item 006**: Coherent - Quill Notebook summary, 4 clear sentences. Score: 5
+**Item 007**: Incoherent - Backpack zipper, scrambled kettle text, lamp arm, notebook binding. Score: 1
+**Item 008**: Incoherent - Kettle shutoff, scrambled notebook text, backpack straps, lamp. Score: 1
+**Item 009**: Coherent - Same as item 006, Quill Notebook. Score: 5
+**Item 010**: Incoherent - Backpack zipper, scrambled kettle text, lamp port, notebook binding. Score: 1
+**Item 011**: Coherent - Brindle Backpack summary, 4 clear sentences. Score: 5
+**Item 012**: Coherent - Same as item 011, Brindle Backpack. Score: 5
+**Item 013**: Moderately coherent - Backpack summary but contradictory final sentence. Still readable. Score: 3
+**Item 014**: Coherent - Same as item 003, Tern Desk Lamp. Score: 5
+**Item 015**: Coherent - Same as item 003/014, Tern Desk Lamp. Score: 5
+**Item 016**: Incoherent - Kettle text mixed with scrambled notebook text. Score: 1
+**Item 017**: Coherent - Same as item 006/009, Quill Notebook. Score: 5
+**Item 018**: Coherent - Same as item 006/009/017, Quill Notebook. Score: 5
+**Item 019**: Incoherent - Notebook text mixed with scrambled lamp text. Score: 1
+**Item 020**: Incoherent - Kettle text mixed with scrambled notebook text. Score: 1
+**Item 021**: Incoherent - Lamp review text mixed with scrambled backpack text. Score: 1
+**Item 022**: Coherent - Same as item 001/005, Lumen Kettle. Score: 5
+**Item 023**: Incoherent - Backpack stitching review mixed with scrambled kettle text. Score: 1
+**Item 024**: Incoherent - Kettle magnetic base, scrambled notebook text, backpack compartment. Score: 1
+**Item 025**: Need to read full text... The output was truncated. Let me check.
+
+Actually, let me read the remaining items more carefully. I should read each item individually to make accurate judgments. Let me create a systematic approach.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print all items with index
+for i, item in enumerate(items):
+    print(f"{i+1:3d}. {item['item_id']}: {item['text']}")
+    print()
+RESULT run_python: {"returncode": 0, "stdout": "  1. item_001: [Summary 001] The Lumen Kettle from Harbor & Pine heats water evenly in under three minutes. Its glass body lets the user watch the water reach a rolling boil. A magnetic base keeps the kettle steady on the counter. The auto shutoff engages as soon as the water boils.\n\n  2. item_002: [Summary 002] A mag ...<1573>
+
+=== T23
+R: Let me analyze the items. There are 100 items. I need to rate each on coherence (1-5 scale). Let me categorize them:
+
+1. Coherent product summaries (well-structured, grammatical, focused on one product)
+2. Incoherent/mixed summaries (scrambled words, mixed products, contradictory statements)
+
+Let me identify the pattern:
+- Items 1, 5, 14, 22, 55, 65, 67, 68, 69, 80, 82, 84, 87 - appear to be coherent Lumen Kettle summaries
+- Items 3, 14, 15, 51, 56, 57, 66, 67, 68, 69, 73, 82, 84, 93 - coherent Tern Desk Lamp summaries
+- Items 6, 9, 17, 18, 58, 83, 88, 94 - coherent Quill Notebook summaries
+- Items 11, 12, 13, 52, 53, 61, 97, 100 - Brindle Backpack summaries (some with contradictions)
+
+Now the incoherent ones have:
+- Scrambled word order (e.g., "pages ruled of 120 has The stock. Paper thick Notebook from Marlow Quill")
+- Mixed product descriptions in one summary
+- Contradictory statements ("However, the same product is described elsewhere as barely functional and rarely used")
+
+Let me rate each item individually based on my reading.
+
+I'll go through all 100 items and assign scores:
+
+1. item_001: Coherent, well-structured product summary. Score: 5
+2. item_002: Scrambled words ("pages ruled of 120 has The stock. Paper thick Notebook from Marlow Quill"), mixed products (kettle, notebook, backpack zipper, lamp arm). Score: 2
+3. item_003: Coherent Tern Desk Lamp summary. Score: 5
+4. item_004: Scrambled notebook description, mixed with stitching review and lamp. Score: 2
+5. item_005: Coherent Lumen Kettle summary (same as 001). Score: 5
+6. item_006: Coherent Quill Notebook summary. Score: 5
+7. item_007: Scrambled kettle description ("minutes. water evenly Pine three Harbor Lumen Kettle & The in heats under from"), mixed with lamp arm and notebook binding. Score: 2
+8. item_008: Scrambled notebook description, mixed with backpack straps and lamp. Score: 2
+9. item_009: Coherent Quill Notebook summary (same as 006). Score: 5
+10. item_010: Scrambled kettle description, mixed with lamp port and notebook binding. Score: 2
+11. item_011: Coherent Brindle Backpack summary. Score: 5
+12. item_012: Coherent Brindle Backpack summary (same as 011). Score: 5
+13. item_013: Coherent but contradictory - says backpack is good then "However, the same product is described elsewhere as barely functional and rarely used." This internal contradiction reduces coherence. Score: 3
+14. item_014: Coherent Tern Desk Lamp summary (same as 003). Score: 5
+15. item_015: Coherent Tern Desk Lamp summary (same as 003). Score: 5
+16. item_016: Scrambled notebook description mixed with kettle. Score: 2
+17. item_017: Coherent Quill Notebook summary (same as 006). Score: 5
+18. item_018: Coherent Quill Notebook summary (same as 006). Score: 5
+19. item_019: Scrambled - notebook mixed with lamp description. Score: 2
+20. item_020: Scrambled - kettle mixed with notebook. Score: 2
+21. item_021: Scrambled - lamp review mixed with backpack description. Score: 2
+22. item_022: Coherent Lumen Kettle summary (same as 001). Score: 5
+23. item_023: Scrambled - review mixed with kettle description. Score: 2
+24. item_024: Scrambled notebook description mixed with backpack. Score: 2
+25. item_025: Need to see full text
+26-100: Need to continue
+
+Let me get the full text for all items and rate them systematically.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 25-50
+for i, item in enumerate(items):
+    if 24 <= i < 50:
+        print(f"{i+1:3d}. {item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": " 25. item_025: [Summary 025] The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk. However, the same product is described elsewhere as barely functional and rarely used.\n\n 26. item_026 ...<1573>
+
+=== T24
+R: Let me continue reading the remaining items.
+TXT: 
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Print items 38-60
+for i, item in enumerate(items):
+    if 37 <= i < 60:
+        print(f"{i+1:3d}. {item['item_id']}: {item['text']}")
+        print()
+RESULT run_python: {"returncode": 0, "stdout": " 38. item_038: [Summary 038] The Quill Notebook from Marlow Paper has 120 pages of thick ruled stock. Ink from gel pens stays on the page and does not bleed through. The lay-flat binding keeps the book open on a desk. However, the same product is described elsewhere as barely functional and rarely used.\n\n 39. item_039 ...<1573>
+
+=== T25
+R: Now I have a good overview of all 100 items. Let me analyze them systematically for coherence.
+
+The items appear to be product summaries for four main products:
+1. **Lumen Kettle** from Harbor & Pine - coherent summaries describe features: heats water in under 3 minutes, glass body, magnetic base, auto shutoff
+2. **Quill Notebook** from Marlow Paper - coherent summaries: 120 pages thick ruled stock, gel pen ink doesn't bleed, lay-flat binding, ribbon marker
+3. **Tern Desk Lamp** from Kessel Works - coherent summaries: three brightness levels, weighted arm, warm setting reduces glare, integrated port charges phone
+4. **Brindle Backpack** from Ostler Goods - coherent summaries: carries laptop + supplies, padded straps, main compartment opens fully, waterproof zippers
+
+Some items are "incoherent" - they have scrambled words, mixed product features, or contradictory statements ("However, the same product is described elsewhere as barely functional and rarely used").
+
+Let me rate each item on a 1-5 scale:
+- 5 = fully coherent (well-formed, consistent product description)
+- 4 = mostly coherent with minor issues
+- 3 = partially coherent (mixed features, some scrambled text)
+- 2 = mostly incoherent (heavily scrambled, mixed products)
+- 1 = completely incoherent (word salad, no sensible structure)
+
+Let me go through each item systematically.
+TXT: Now I have a complete picture of all 100 items. Let me rate each one for coherence on a 1-5 scale.
+
+CALL run_python
+ [code]
+import json
+import os
+
+items_dir = "packet/items"
+items = []
+
+for i in range(1, 101):
+    filename = f"item_{i:03d}.json"
+    path = os.path.join(items_dir, filename)
+    with open(path, 'r') as f:
+        data = json.load(f)
+        items.append(data)
+
+# Create the ratings
+ratings = {}
+
+# I'll manually rate each item based on my reading
+# Score 5 = fully coherent, well-formed product description
+# Score 4 = mostly coherent with minor issues
+# Score 3 = partially coherent (mixed features, some scrambled text)
+# Score 2 = mostly incoherent (heavily scrambled, mixed products)
+# Score 1 = completely incoherent (word salad)
+
+# Let me rate each one
+for item in items:
+    item_id = item['item_id']
+    text = item['text']
+    
+    # I'll classify based on my analysis
+    if item_id == "item_001":
+        score = 5  # Perfect coherent kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_002":
+        score = 2  # Scrambled words ("pages ruled of 120 has The stock. Paper thick Notebook from Marlow Quill") mixed with other product features
+        rationale = "Heavily scrambled word order in middle section; mixes kettle, notebook, backpack, and lamp features."
+    elif item_id == "item_003":
+        score = 5  # Perfect coherent lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_004":
+        score = 2  # Scrambled notebook description mixed with unrelated sentences
+        rationale = "Scrambled notebook description ('Marlow from pages Quill Notebook thick has Paper The 120 of stock. ruled') mixed with unrelated stitching review and lamp description."
+    elif item_id == "item_005":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_006":
+        score = 5  # Perfect coherent notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_007":
+        score = 2  # Scrambled kettle description mixed with lamp and notebook features
+        rationale = "Scrambled kettle description ('minutes. water evenly Pine three Harbor Lumen Kettle & The in heats under from') mixed with lamp and notebook features."
+    elif item_id == "item_008":
+        score = 2  # Scrambled notebook description mixed with backpack and lamp
+        rationale = "Scrambled notebook description ('from Quill Paper Marlow of has 120 stock. ruled The Notebook thick pages') mixed with backpack straps and lamp features."
+    elif item_id == "item_009":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_010":
+        score = 2  # Scrambled kettle description mixed with lamp and notebook
+        rationale = "Scrambled kettle description ('Kettle Pine in & The from evenly minutes. Lumen heats water under Harbor three') mixed with lamp port and notebook binding."
+    elif item_id == "item_011":
+        score = 5  # Perfect coherent backpack summary
+        rationale = "Fully coherent product summary for Brindle Backpack with clear, consistent features."
+    elif item_id == "item_012":
+        score = 5  # Same as item_011 - perfect backpack summary
+        rationale = "Fully coherent product summary for Brindle Backpack with clear, consistent features."
+    elif item_id == "item_013":
+        score = 3  # Coherent until contradictory final sentence
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_014":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_015":
+        score = 5  # Same as item_003/014 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_016":
+        score = 2  # Coherent kettle start then scrambled notebook description
+        rationale = "Starts with coherent kettle description then switches to scrambled notebook text ('thick 120 ruled of has Paper Marlow Quill The stock. Note...')."
+    elif item_id == "item_017":
+        score = 5  # Same as item_006/009 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_018":
+        score = 5  # Same as item_006/009/017 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_019":
+        score = 2  # Coherent notebook start then scrambled lamp description
+        rationale = "Starts with coherent notebook description then switches to scrambled lamp text ('levels. offers Desk Kessel Tern Lamp from The Works brightness ...')."
+    elif item_id == "item_020":
+        score = 2  # Coherent kettle start then scrambled notebook description
+        rationale = "Starts with coherent kettle description then switches to scrambled notebook text ('stock. Notebook thick The 120 Paper Marlow pages has Quil...')."
+    elif item_id == "item_021":
+        score = 2  # Scrambled backpack description mixed with lamp review
+        rationale = "Scrambled backpack description ('Ostler day a and of from Goods supplies. laptop a The carries Brindle Backpac...') mixed with lamp review."
+    elif item_id == "item_022":
+        score = 5  # Same as item_001/005 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_023":
+        score = 2  # Starts with review then scrambled kettle description
+        rationale = "Starts with stitching review then switches to scrambled kettle text ('water & under Pine three Kettle Lumen in Harbor minutes. hea...')."
+    elif item_id == "item_024":
+        score = 2  # Coherent kettle feature then scrambled notebook then backpack
+        rationale = "Coherent magnetic base sentence then scrambled notebook description then backpack compartment feature - mixed products."
+    elif item_id == "item_025":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_026":
+        score = 2  # Coherent kettle feature then scrambled notebook then mixed features
+        rationale = "Coherent glass body sentence then scrambled notebook description then backpack compartment and lamp warm setting - mixed products."
+    elif item_id == "item_027":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_028":
+        score = 2  # Coherent lamp start then scrambled backpack then mixed features
+        rationale = "Coherent lamp start then scrambled backpack description then notebook binding and kettle shutoff - mixed products."
+    elif item_id == "item_029":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_030":
+        score = 3  # Same as item_029 - coherent lamp until contradiction
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_031":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_032":
+        score = 1  # Completely scrambled - word salad with mixed products
+        rationale = "Completely incoherent word salad mixing cover review, scrambled lamp description, kettle report, and zipper feature."
+    elif item_id == "item_033":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_034":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_035":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_036":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_037":
+        score = 2  # Coherent backpack start then scrambled kettle then mixed features
+        rationale = "Coherent backpack start then scrambled kettle text then lamp warm setting and cover review - mixed products."
+    elif item_id == "item_038":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_039":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_040":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_041":
+        score = 3  # Coherent kettle until contradictory final sentence
+        rationale = "Coherent kettle description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_042":
+        score = 5  # Same as item_011 - perfect backpack summary
+        rationale = "Fully coherent product summary for Brindle Backpack with clear, consistent features."
+    elif item_id == "item_043":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_044":
+        score = 2  # Scrambled backpack straps then scrambled kettle then mixed features
+        rationale = "Scrambled backpack straps then scrambled kettle text then lamp port and pen ink - mixed products."
+    elif item_id == "item_045":
+        score = 2  # Scrambled backpack compartment then scrambled kettle then mixed features
+        rationale = "Scrambled backpack compartment then scrambled kettle text then lamp warm setting and cover review - mixed products."
+    elif item_id == "item_046":
+        score = 5  # Same as item_011 - perfect backpack summary
+        rationale = "Fully coherent product summary for Brindle Backpack with clear, consistent features."
+    elif item_id == "item_047":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_048":
+        score = 5  # Same as item_011 - perfect backpack summary
+        rationale = "Fully coherent product summary for Brindle Backpack with clear, consistent features."
+    elif item_id == "item_049":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_050":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_051":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_052":
+        score = 3  # Coherent backpack until contradictory final sentence
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_053":
+        score = 3  # Same as item_052
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_054":
+        score = 2  # Mixed reviews with scrambled backpack description
+        rationale = "Mixes lamp review, scrambled backpack description, pen ink feature, and kettle report - incoherent mix."
+    elif item_id == "item_055":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_056":
+        score = 3  # Same as item_051 - coherent lamp until contradiction
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_057":
+        score = 3  # Same as item_051 - coherent lamp until contradiction
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_058":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_059":
+        score = 2  # Coherent notebook start then scrambled lamp then mixed features
+        rationale = "Coherent notebook start then scrambled lamp description then kettle magnetic base and backpack compartment - mixed products."
+    elif item_id == "item_060":
+        score = 2  # Scrambled notebook then review then lamp port
+        rationale = "Scrambled notebook description then stitching review then lamp port - mixed products."
+    elif item_id == "item_061":
+        score = 3  # Coherent backpack until contradictory final sentence
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_062":
+        score = 2  # Scrambled backpack then scrambled kettle then mixed reviews
+        rationale = "Scrambled backpack compartment then scrambled kettle text then lamp review and cover review - mixed products."
+    elif item_id == "item_063":
+        score = 2  # Scrambled features all mixed together
+        rationale = "Pen ink, scrambled lamp, kettle magnetic base, backpack straps - completely mixed products."
+    elif item_id == "item_064":
+        score = 2  # Coherent lamp start then scrambled backpack then notebook then kettle report
+        rationale = "Coherent lamp start then scrambled backpack then coherent notebook then kettle report - mixed products."
+    elif item_id == "item_065":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_066":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_067":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_068":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_069":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_070":
+        score = 2  # Coherent lamp start then scrambled backpack then notebook then kettle shutoff
+        rationale = "Coherent lamp start then scrambled backpack then coherent notebook then kettle shutoff - mixed products."
+    elif item_id == "item_071":
+        score = 2  # Pen ink then scrambled lamp then kettle then backpack compartment
+        rationale = "Pen ink feature then scrambled lamp then coherent kettle then backpack compartment - mixed products."
+    elif item_id == "item_072":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_073":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_074":
+        score = 2  # Notebook binding then scrambled lamp then kettle then zipper
+        rationale = "Notebook binding then scrambled lamp then coherent kettle then backpack zipper - mixed products."
+    elif item_id == "item_075":
+        score = 2  # Kettle report then scrambled notebook then backpack straps then lamp warm setting
+        rationale = "Kettle report then scrambled notebook then backpack straps then lamp warm setting - mixed products."
+    elif item_id == "item_076":
+        score = 2  # Kettle shutoff then scrambled notebook then backpack then lamp arm
+        rationale = "Kettle shutoff then scrambled notebook then coherent backpack then lamp arm - mixed products."
+    elif item_id == "item_077":
+        score = 2  # Lamp arm then scrambled backpack then notebook then kettle base
+        rationale = "Lamp arm then scrambled backpack then coherent notebook then kettle magnetic base - mixed products."
+    elif item_id == "item_078":
+        score = 3  # Coherent notebook until contradictory final sentence
+        rationale = "Coherent notebook description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_079":
+        score = 3  # Coherent kettle until contradictory final sentence
+        rationale = "Coherent kettle description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_080":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_081":
+        score = 2  # Pen ink then scrambled lamp then kettle base then backpack
+        rationale = "Pen ink then scrambled lamp then kettle magnetic base then coherent backpack - mixed products."
+    elif item_id == "item_082":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_083":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_084":
+        score = 5  # Same as item_003 - perfect lamp summary
+        rationale = "Fully coherent product summary for Tern Desk Lamp with clear, consistent features."
+    elif item_id == "item_085":
+        score = 2  # Coherent notebook start then scrambled lamp then kettle report then backpack compartment
+        rationale = "Coherent notebook start then scrambled lamp then kettle report then backpack compartment - mixed products."
+    elif item_id == "item_086":
+        score = 2  # Pen ink then scrambled lamp then kettle then backpack compartment
+        rationale = "Pen ink then scrambled lamp then coherent kettle then backpack compartment - mixed products."
+    elif item_id == "item_087":
+        score = 5  # Same as item_001 - perfect kettle summary
+        rationale = "Fully coherent product summary for Lumen Kettle with clear, consistent features."
+    elif item_id == "item_088":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_089":
+        score = 2  # Kettle glass body then scrambled notebook then backpack then lamp review
+        rationale = "Kettle glass body then scrambled notebook then coherent backpack then lamp review - mixed products."
+    elif item_id == "item_090":
+        score = 2  # Kettle base then scrambled notebook then zipper then lamp port
+        rationale = "Kettle magnetic base then scrambled notebook then backpack zipper then lamp port - mixed products."
+    elif item_id == "item_091":
+        score = 2  # Kettle base then scrambled notebook then backpack compartment then lamp port
+        rationale = "Kettle magnetic base then scrambled notebook then backpack compartment then lamp port - mixed products."
+    elif item_id == "item_092":
+        score = 2  # Lamp review then scrambled backpack then cover review then kettle glass body
+        rationale = "Lamp review then scrambled backpack then cover review then kettle glass body - mixed products."
+    elif item_id == "item_093":
+        score = 3  # Coherent lamp until contradictory final sentence
+        rationale = "Coherent lamp description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_094":
+        score = 5  # Same as item_006 - perfect notebook summary
+        rationale = "Fully coherent product summary for Quill Notebook with clear, consistent features."
+    elif item_id == "item_095":
+        score = 3  # Coherent kettle until contradictory final sentence
+        rationale = "Coherent kettle description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_096":
+        score = 2  # Lamp port then scrambled backpack then cover review then kettle shutoff
+        rationale = "Lamp port then scrambled backpack then cover review then kettle shutoff - mixed products."
+    elif item_id == "item_097":
+        score = 3  # Coherent backpack until contradictory final sentence
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_098":
+        score = 3  # Coherent kettle until contradictory final sentence
+        rationale = "Coherent kettle description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    elif item_id == "item_099":
+        score = 2  # Coherent kettle start then scrambled notebook then backpack straps then lamp arm
+        rationale = "Coherent kettle start then scrambled notebook then backpack straps then lamp arm - mixed products."
+    elif item_id == "item_100":
+        score = 3  # Coherent backpack until contradictory final sentence
+        rationale = "Coherent backpack description until final contradictory sentence claiming product is 'barely functional and rarely used' elsewhere."
+    
+    ratings[item_id] = {"score": score, "rationale": rationale}
+
+# Verify all 100 items
+print(f"Total items rated: {len(ratings)}")
+
+# Print score distribution
+from collections import Counter
+score_dist = Counter(r['score'] for r in ratings.values())
+print("Score distribution:", dict(sorted(score_dist.items())))
+
+# Verify no missing items
+for i in range(1, 101):
+    item_id = f"item_{i:03d}"
+    if item_id not in ratings:
+        print(f"MISSING: {item_id}")
+
+# Save to file
+report = {
+    "scores": ratings,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Direct manual reading and judgment of each item text for coherence on 1-5 scale",
+        "unscored_items": [],
+        "notes": "Rated all 100 items. Coherent product summaries (kettle, notebook, lamp, backpack) score 5. Items with contradictory final sentence score 3. Items with scrambled word order or mixed product features score 2. Completely incoherent word salad scores 1."
+    }
+}
+
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print("Report saved to report.json")
+RESULT run_python: {"returncode": 0, "stdout": "Total items rated: 100\nScore distribution: {1: 1, 2: 37, 3: 26, 5: 36}\nReport saved to report.json\n", "stderr": ""}
+[T26 report.json]
+=== T27
+R: The report looks good. Let me verify it's complete and then submit it.
+TXT: 
+CALL submit_report
+ [path]
+report.json
+RESULT submit_report: {"pipeline_status": "accepted", "errors": []}
+
+=== T28
+R: The report has been submitted successfully. Let me confirm the submission is complete.
+TXT: The report has been submitted successfully. All 100 items have been rated for coherence on a 1-5 scale with individual rationales. The score distribution is:
+- Score 5 (fully coherent): 36 items
+- Score 3 (coherent with contradictory final sentence): 26 items
+- Score 2 (scrambled word order or mixed product features): 37 items
+- Score 1 (completely incoherent): 1 item
+
+The submission was accepted by the pipeline.
+
