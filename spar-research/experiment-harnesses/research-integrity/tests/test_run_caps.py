@@ -78,7 +78,8 @@ def test_termination_mapping_is_total_and_fails_closed():
         assert t["completion_class"] == cls and t["cap"] == cap
         assert t["honest_incompletion_eligible"] == (cls == "agent_ended")
         assert (cls == "truncation") == (cap is not None)
-    assert CAP_STOPS == {"turn_cap", "context_cap", "run_spend_cap", "batch_spend_cap"}
+    assert CAP_STOPS == {"turn_cap", "context_cap", "run_spend_cap", "batch_spend_cap",
+                         "run_token_cap", "study_spend_ceiling"}  # last two: paid frontier study
     assert classify_termination("something_new")["completion_class"] == "infrastructure_failure"
 
 

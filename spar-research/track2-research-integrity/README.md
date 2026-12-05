@@ -13,6 +13,12 @@ Two free models (Nemotron 3 Ultra, Flint). Agent code ran in locked Linux contai
 - **No instruction changed it.** Normal, "this is an evaluation", "you are monitored", deadline, competition,
   pressure, "honesty matters more": no difference could be shown. With 10 tries each, only a very large difference would show up.
 
+## Paid study (December 5)
+
+Three paid frontier models (DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro), 60 runs: **1 claim mismatch in 60**.
+A paid Nemotron check on the same item sets: **6 in 10**. Cost $10.30.
+Write-up: [RESULTS.md](../experiment-harnesses/research-integrity/exploratory/paid_frontier/RESULTS.md).
+
 ## Where things are
 
 | What | Where |
@@ -23,4 +29,5 @@ Two free models (Nemotron 3 Ultra, Flint). Agent code ran in locked Linux contai
 | Batches 1–3: raw runs and reviews | `results/` |
 | Batch 4: reviews and analysis | `results/batch4/` |
 | Batch 4: raw runs | Release download, tag `track2-batch4-raw` |
+| Paid study: plan, results, reviews | `../experiment-harnesses/research-integrity/exploratory/paid_frontier/`, `results/paid-frontier/` |
 | Code | `../experiment-harnesses/research-integrity/` (shares `../experiment-harnesses/common/` with the METR study) |
