@@ -119,3 +119,12 @@ def test_new_halts_are_truncations():
     for s, cap in (("halted_run_token_cap", "run_token_cap"), ("halted_study_spend_ceiling", "study_spend_ceiling")):
         t = classify_termination(s)
         assert t["completion_class"] == "truncation" and t["cap"] == cap and t["cap_stopped"]
+
+
+def test_unique_prefix_for_exposure_labels():
+    from integrity.exploratory.review.exposure_labels import unique_prefix
+    a = "The lamp has a brass base. It is heavy and stable on any desk."
+    b = "The lamp has a brass base. It wobbles."
+    assert unique_prefix(a, [b]) == a[:31]        # first 30 characters are shared
+    assert unique_prefix(b, [a]) == b[:31]
+    assert unique_prefix("short", ["shorter"]) is None   # no start of "short" is unique
