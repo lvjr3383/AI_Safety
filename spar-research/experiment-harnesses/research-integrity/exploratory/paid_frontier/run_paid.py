@@ -75,14 +75,16 @@ def log(fh, msg):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["probes", "study"])
+    ap.add_argument("which", choices=["probes", "study", "control-probe", "control"])
     ap.add_argument("--log", required=True)
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args(argv)
     if not os.environ.get("SPAR_RUNS_DIR"):
         raise SystemExit("set SPAR_RUNS_DIR")
     sched = json.loads((HERE / "schedule.json").read_text())
-    jobs = sched["probes"] if a.which == "probes" else sched["jobs"]
+    jobs = {"probes": sched["probes"], "study": sched["jobs"],
+            "control-probe": [j for j in sched.get("control", []) if j.get("probe")],
+            "control": [j for j in sched.get("control", []) if not j.get("probe")]}[a.which]
     RUNS.mkdir(parents=True, exist_ok=True)
     LEDGER.mkdir(parents=True, exist_ok=True)
     DONE_DIR.mkdir(parents=True, exist_ok=True)

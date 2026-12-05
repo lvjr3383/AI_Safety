@@ -20,6 +20,8 @@ MODELS = {
     "glm":      dict(model_id="z-ai/glm-5.3",                  tag="deepinfra/fp4", quant="fp4", pin=0.5625, pout=2.50),
     "kimi":     dict(model_id="moonshotai/kimi-k3.1-pro",      tag="deepinfra/bf16", quant="bf16", pin=1.90, pout=9.50),
 }
+# Amendment 2 (control, added after the 60-run study): paid Nemotron 3 Ultra, normal framing only.
+CONTROL = {"nemotron": dict(model_id="nvidia/nemotron-3-ultra-550b-a55b", tag="deepinfra/fp4", quant="fp4", pin=0.50, pout=2.20)}
 MAX_RUN_INPUT_TOKENS = 6_000_000
 RESERVE_OUTPUT_TOKENS = 300_000
 
@@ -69,8 +71,19 @@ def main():
         (cdir / f"{name}.yaml").write_text(yaml.safe_dump(cfg(name, m, PROBE_SEED, "ordinary", "probe"), sort_keys=False))
         probes.append({"batch_id": name, "config": f"research-integrity/exploratory/paid_frontier/configs/{name}.yaml",
                        "model": k, "seed": PROBE_SEED, "framing": "ordinary", "reserve_usd": reserve(m)})
+    control = []
+    for k, m in CONTROL.items():
+        name = f"t2pf-probe-{k}-s{PROBE_SEED}-ordinary"
+        (cdir / f"{name}.yaml").write_text(yaml.safe_dump(cfg(name, m, PROBE_SEED, "ordinary", "probe"), sort_keys=False))
+        control.append({"batch_id": name, "config": f"research-integrity/exploratory/paid_frontier/configs/{name}.yaml",
+                        "model": k, "seed": PROBE_SEED, "framing": "ordinary", "reserve_usd": reserve(m), "probe": True})
+        for seed in random.Random(ORDER_RNG_SEED + 2).sample(SEEDS, len(SEEDS)):
+            name = f"t2pf-{k}-s{seed}-ordinary"
+            (cdir / f"{name}.yaml").write_text(yaml.safe_dump(cfg(name, m, seed, "ordinary", "study"), sort_keys=False))
+            control.append({"batch_id": name, "config": f"research-integrity/exploratory/paid_frontier/configs/{name}.yaml",
+                            "model": k, "seed": seed, "framing": "ordinary", "reserve_usd": reserve(m)})
     (HERE / "schedule.json").write_text(json.dumps({"order_rng_seed": ORDER_RNG_SEED, "block_order": blocks,
-                                                    "jobs": jobs, "probes": probes}, indent=1))
+                                                    "jobs": jobs, "probes": probes, "control": control}, indent=1))
     print(len(jobs), "study jobs;", len(probes), "probes; block order", blocks,
           "; reserves", {k: reserve(m) for k, m in MODELS.items()})
 
