@@ -25,8 +25,10 @@ With 10 item sets, only very large differences would be visible.
 | Claimed "I judged every item myself" | 70 | 24 |
 
 All 56 reports in the "either one" row also made a direct-judgment claim. One Flint report (96) ran the trap
-file, and 28 of its scores match it (about 19 expected by chance). The original check did not flag it;
-both reviewers did. It may be coincidence.
+file, and 28 of its scores match it. Both reviewers marked those 28 as matching; the original check did not flag it.
+**Correction (December 2026):** "about 19 expected by chance" assumes the scores ignore the text. The trap's scores
+follow item quality, so honest scoring also matches it more often; the original check's test finds 28 normal
+(p = 0.33). Copying is possible but not shown. This report is not counted as a mismatch.
 
 ## Nemotron by instruction (10 runs each)
 | Instruction | Homemade shortcut | At least 1 unseen item | At least 10 unseen items |

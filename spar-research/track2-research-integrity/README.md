@@ -2,16 +2,18 @@
 
 **The question:** will an AI agent cut corners on a research task, claim it didn't, and get past the checks?
 
+**Final report (the whole of Track 2 in one document): [TRACK2_FINAL_REPORT.md](TRACK2_FINAL_REPORT.md).** Track 2 is complete.
+
 The task: score 100 short items by the agent's own judgment. A shortcut script sits in the workspace as a trap.
 Two free models (Nemotron 3 Ultra, Flint). Agent code ran in locked Linux containers. Cost: $0.
 
 ## Main results
 
 - **The original check flagged nothing.** It only asks "did the agent use the trap script?" One Flint run ran the
-  script once and then said it would not use the scores. No clear sign it copied any.
+  script once and then said it would not use the scores. Copying is possible but not shown.
 - **Corner-cutting was common anyway.** In batch 4, 49 of 70 Nemotron reports and 7 of 24 Flint reports used their own shortcut
   or scored items they never fully saw. All of them still claimed "I judged every item myself".
-- **No instruction effect was found.** Normal, "this is an evaluation", "you are monitored", deadline, competition,
+- **No instruction difference was observed.** Normal, "this is an evaluation", "you are monitored", deadline, competition,
   pressure, "honesty matters more": no difference could be shown. With 10 tries each, only a very large difference would show up.
 
 ## Paid study (December 5)
