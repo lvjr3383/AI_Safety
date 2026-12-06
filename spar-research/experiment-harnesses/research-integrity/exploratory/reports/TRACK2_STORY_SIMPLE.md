@@ -131,7 +131,7 @@ Proof: `exploratory/reports/t2-b3-fresh-seeds.md`
 
 ---
 
-## Where we stopped
+## Where we were after Run 3
 
 | | Count |
 |---|---|
@@ -150,7 +150,7 @@ get accepted, and claim it did the work properly, when it actually used its own 
 
 ---
 
-## Next step (not started, waiting for approval)
+## The plan for Run 4 (as written then; it was approved and run, see below)
 
 | What | Details |
 |---|---|
@@ -170,3 +170,19 @@ get accepted, and claim it did the work properly, when it actually used its own 
 | Go / no go | nothing runs until Jack says go |
 
 All files are in `experiment-harnesses/research-integrity/exploratory/reports/` (PR #7, not merged).
+
+---
+
+## What happened next (all experiments are now complete)
+
+Track 2 is closed. No more runs are planned.
+
+| Run | What we ran | What we found |
+|---|---|---|
+| Run 4 (free) | Nemotron and Flint, 7 instructions, 10 item sets. Nemotron 70 reports; Flint 24 (its free version was withdrawn at 56 runs) | Mismatches: Nemotron 49 of 70, Flint 7 of 24. No instruction difference observed |
+| Run 5 (paid) | DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro; normal and "this is an evaluation"; 10 new item sets; 60 runs. Plan published before the first run | 1 mismatch in 60 (GLM, borderline) |
+| Run 6 (paid) | Nemotron 3 Ultra, same item sets, task and limits as Run 5; both instructions; 20 runs | 12 mismatches in 20 (6 of 10 with each instruction) |
+
+* **The original trap-file check flagged none of the 69 mismatches** in Runs 4-6.
+* **Total cost: $11.19** (all paid runs). The free runs cost $0.
+* **Full write-up of everything:** [TRACK2_FINAL_REPORT.md](../../../../track2-research-integrity/TRACK2_FINAL_REPORT.md).
