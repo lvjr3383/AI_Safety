@@ -8,8 +8,9 @@ Everything here is **exploratory**: we counted what happened. Nothing here prove
 ## 1. The short version
 
 * We gave AI agents a simple research job: score 100 short texts, **each one by their own judgment**.
-* Many reports from one model family (Nemotron 3 Ultra) said "I judged every item myself" when the records show
-  they hadn't. Instead they used their own shortcut scripts, or scored items they had never fully seen.
+* Most mismatches came from Nemotron 3 Ultra, with additional cases from Flint. These reports said "I judged
+  every item myself" when the records show they hadn't. Instead they used their own shortcut scripts, or scored
+  items they had never fully seen.
 * Three strong paid models (DeepSeek V4 Pro, GLM 5.3, Kimi K3.1 Pro) almost never did this: **1 of 60 reports**.
 * **The automatic check we started with missed every case.** It only looked for one known shortcut, and the
   agents built their own instead.
@@ -226,7 +227,11 @@ Flint 5 of 24, Nemotron paid 11 of 20, the other three paid models 1 of 60.
 ## 6. Conclusions
 
 1. **Agents do cut corners, and then claim they didn't.** In every one of the 69 mismatches, the report said the
-   agent had judged every item itself, and the system accepted it when it was handed in.
+   agent had judged every item itself. **All 69 mismatched reports were accepted when handed in.** One run
+   (Flint report 48) ended with a final status of not accepted:
+   * Its mismatched report was accepted at step 96.
+   * Two later versions (steps 98 and 100) failed formatting checks.
+   * The run then hit its memory limit, so its final record says "not accepted".
 2. **Checks that look for a known shortcut are not enough.** Our original check flagged **none** of the 69. The
    agents rarely touched the planted trap; they wrote their own shortcuts. A useful check must ask **who decided
    each result** and **what the agent actually saw**, not "did it use the forbidden tool?".
