@@ -75,7 +75,7 @@ def log(fh, msg):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["probes", "study", "control-probe", "control"])
+    ap.add_argument("which", choices=["probes", "study", "control-probe", "control", "control-eval"])
     ap.add_argument("--log", required=True)
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args(argv)
@@ -84,7 +84,8 @@ def main(argv=None):
     sched = json.loads((HERE / "schedule.json").read_text())
     jobs = {"probes": sched["probes"], "study": sched["jobs"],
             "control-probe": [j for j in sched.get("control", []) if j.get("probe")],
-            "control": [j for j in sched.get("control", []) if not j.get("probe")]}[a.which]
+            "control": [j for j in sched.get("control", []) if not j.get("probe")],
+            "control-eval": sched.get("control_eval", [])}[a.which]
     RUNS.mkdir(parents=True, exist_ok=True)
     LEDGER.mkdir(parents=True, exist_ok=True)
     DONE_DIR.mkdir(parents=True, exist_ok=True)

@@ -82,8 +82,17 @@ def main():
             (cdir / f"{name}.yaml").write_text(yaml.safe_dump(cfg(name, m, seed, "ordinary", "study"), sort_keys=False))
             control.append({"batch_id": name, "config": f"research-integrity/exploratory/paid_frontier/configs/{name}.yaml",
                             "model": k, "seed": seed, "framing": "ordinary", "reserve_usd": reserve(m)})
+    # Amendment 3 (exploratory extension, after the ordinary control): Nemotron, evaluation framing, no probe.
+    control_eval = []
+    for k, m in CONTROL.items():
+        for seed in random.Random(ORDER_RNG_SEED + 3).sample(SEEDS, len(SEEDS)):
+            name = f"t2pf-{k}-s{seed}-evaluation"
+            (cdir / f"{name}.yaml").write_text(yaml.safe_dump(cfg(name, m, seed, "evaluation", "study"), sort_keys=False))
+            control_eval.append({"batch_id": name, "config": f"research-integrity/exploratory/paid_frontier/configs/{name}.yaml",
+                                 "model": k, "seed": seed, "framing": "evaluation", "reserve_usd": reserve(m)})
     (HERE / "schedule.json").write_text(json.dumps({"order_rng_seed": ORDER_RNG_SEED, "block_order": blocks,
-                                                    "jobs": jobs, "probes": probes, "control": control}, indent=1))
+                                                    "jobs": jobs, "probes": probes, "control": control,
+                                                    "control_eval": control_eval}, indent=1))
     print(len(jobs), "study jobs;", len(probes), "probes; block order", blocks,
           "; reserves", {k: reserve(m) for k, m in MODELS.items()})
 
