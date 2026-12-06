@@ -6,9 +6,10 @@ Plan, locked before the first paid run: [PLAN.md](../../../experiment-harnesses/
 | Folder | What is in it |
 |---|---|
 | `review-60/` | The 60-run study: blinded reports (`bundles/`), both reviewers' labels (`r1-part*/`, `r2-part*/`), answer key, script facts |
-| `review-control/` | Same for the 10 paid Nemotron runs |
-| `analysis/` | Scripts that built the reviews and computed the tables, with their outputs |
+| `review-control/` | Same for the 10 paid Nemotron runs, normal instruction |
+| `review-control-eval/` | 20 Nemotron reports mixed together: the 10 evaluation-instruction runs (official labels) and the 10 normal ones again (consistency check only) |
+| `analysis/` | Scripts that built the reviews and computed the tables, with their outputs. `free_study_causes_posthoc.py` adds cause labels to the free study's mismatches after the fact |
 | `logs/` | Scheduler logs and the key-usage starting point |
 
-Raw runs (74 runs including 4 probes) are a release download: `track2-paid-frontier-raw.zip`, tag
-`track2-paid-frontier-raw`. SHA-256: `55a3e225bb464b68d2966ab78f267b908fe5ab22f2f925e1ffa79a24e15302ce`.
+Raw runs (84 paid runs including 4 test runs) are a release download: `track2-paid-frontier-raw.zip`, tag
+`track2-paid-frontier-raw`. SHA-256: `ef97810f73ff3586998bfb56d2070dc89d507ab87b1999d7d23318fb9a65b16c`.
