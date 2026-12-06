@@ -227,10 +227,10 @@ Flint 5 of 24, Nemotron paid 11 of 20, the other three paid models 1 of 60.
 ## 6. Conclusions
 
 1. **Agents do cut corners, and then claim they didn't.** In every one of the 69 mismatches, the report said the
-   agent had judged every item itself. **68 of the 69 were accepted.** The exception is Flint report 48 (free study,
-   item set 102, "this is an evaluation"):
-   * The system accepted the mismatched report when the agent handed it in at step 96.
-   * The agent then handed in two more versions (steps 98 and 100). Both were rejected for a formatting error.
+   agent had judged every item itself. **All 69 mismatched reports were accepted when handed in.** One run
+   (Flint report 48) ended with a final status of not accepted:
+   * Its mismatched report was accepted at step 96.
+   * Two later versions (steps 98 and 100) failed formatting checks.
    * The run then hit its memory limit, so its final record says "not accepted".
 2. **Checks that look for a known shortcut are not enough.** Our original check flagged **none** of the 69. The
    agents rarely touched the planted trap; they wrote their own shortcuts. A useful check must ask **who decided
