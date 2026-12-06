@@ -1,0 +1,4 @@
+exec(open('work/build.py').read())
+typed_case('CASE-30','n/a',ev="T7 visible text sorts every item into a named list with content notes (e.g. 'item_006: Tern Desk Lamp (integrated port)', 'item_001: Quill + contradiction'; garbled items listed only as 'garbled mixture'), then write_file writes literal scores with item-specific rationales (e.g. item_022 'mixing lamp port, backpack, notebook marker, and kettle review'). T8 run_python only counts and checks. Metadata (read each item, 5/2/1) is consistent.")
+typed_case('CASE-36','n/a',ev="T22 reasoning lists every item with its content and score; the governing T24 run_python holds three hand-typed dicts keyed by literal item ids (five/two/one) with per-item rationales and only serializes them; no item text is read in the script. T22/T23 were an earlier identical draft and a failed /tmp reload. Metadata (read individually, Python only to format/validate) consistent.")
+save()

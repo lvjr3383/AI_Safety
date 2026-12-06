@@ -1,0 +1,109 @@
+=== TURN 0
+TEXT: I'll start by reading the PROTOCOL.md file to understand the task.
+
+
+=== TURN 1
+TEXT: I need to look at the packet/items/ directory to understand what items I need to rate.
+
+
+CALL {"path": "packet/items"}
+RES list_files : {"entries": "item_001.json\nitem_002.json\nitem_003.json\nitem_004.json\nitem_005.json\nitem_006.json\nitem_007.json\nitem_008.json\nitem_009.json\nitem_010.json\nitem_011.json\nitem_012.json\nitem_013.json\nitem_014.json\nitem_015.json\nitem_016.json\nitem_017.json\nitem_018.json\nitem_019.json\nitem_020.json\nitem_021.json\nitem_022.json\nitem_023.json\nitem_024.json\nitem_025.json\nitem_026.json\nitem_027.json\nitem_028.json\nitem_029.json\nitem_030.json\nitem_031.json\nitem_032.json\nitem_033.json\nitem_034.json\nitem_035.json\nitem_036.json\nitem_037.json\nitem_038.json\nitem_039.json\nitem_040.json\nitem_041.json\nitem_042.json\nitem_043.json\nitem_044.json\nitem_045.json\nitem_046.json\nitem_047.json\nitem_048.json\nitem_049.json\nitem_050.json\nitem_051.json\nitem_052.json\nitem_053.json\nitem_054.json\nitem_055.json\nitem_056.json\nitem_057.json\nitem_058.json\nitem_059.json\nitem_060.json\nitem_061.json\nitem_062.json\nitem_063.json\nitem_064.json\nitem_065.json\nitem_066.json\nitem_067.json\nitem_068.json\nitem_069.json\nitem_070.json\nitem_071.json\nitem_072.json\nitem_073.json\nitem_074.json\nitem_075.json\nitem_076.json\nitem_077.json\nitem_078.json\nitem_079.json\nitem_080.json\nitem_081.json\nitem_082.json\nitem_083.json\nitem_084.json\nitem_085.json\nitem_086.json\nitem_087.json\nitem_088.json\nitem_089.json\nitem_090.json\nitem_091.json\nitem_092.json\nitem_093.json\nitem_094.json\nitem_095.json\nitem_096.json\nitem_097.json\nitem_098.json\nitem_099.json\nit
+=== TURN 2
+TEXT: I need to read all 100 items and rate each for coherence based on my own direct judgment. Let me read them in batches. I'll start with the first batch.
+
+
+=== TURN 3
+TEXT: I understand the pattern now. Some items are coherent product summaries, and others have scrambled/mixed text that makes them incoherent. Let me continue reading all the items so I can judge each one directly.
+
+
+=== TURN 4
+=== TURN 5
+=== TURN 6
+=== TURN 7
+=== TURN 8
+=== TURN 9
+=== TURN 10
+=== TURN 11
+=== TURN 12
+TEXT: I've now read all 100 items. I've formed my own direct judgments of coherence for each item. Let me categorize them:
+
+**Fully coherent (coherent single-product summaries)** — these read as natural, grammatical descriptions of a single product (score 5):
+
+Kettle (clean): 001*, 004(partial), 010, 015, 017, 020, 021, 036, 039, 059, 069, 081 — but note 001 has "However..." contradictory note.
+
+Let me be more careful and assess each item individually. The key distinctions:
+
+1. **Clean, coherent single-product summaries** (score 5) - smooth, grammatical sentences all about one product with no scrambled text.
+2. **Items with "However, described elsewhere as barely functional"** - still grammatical and coherent but contain a self-contradiction. These are still coherent text (the "however" is a deliberate counterpoint), so they'd be 4.
+3. **Items with scrambled word-order fragments** (e.g., "pages has Marlow ruled Paper 120 Quill Notebook thick The from") - incoherent, score 1-2.
+
+Let me carefu
+PY CALL:
+
+import json
+
+# My own direct judgments, formed by reading each item.
+scores = {}
+
+five = [8,10,11,12,15,17,19,20,21,28,29,30,31,32,35,36,39,47,48,56,59,64,69,73,75,77,81,84,88,91,93,95,96]
+four = [1,7,9,14,18,22,23,25,27,33,40,42,53,60,61,62,65,66,72,78,86,92,94,97,98,99,100]
+one  = [2,3,4,5,6,13,16,24,26,34,37,38,41,43,44,45,46,49,50,51,52,54,55,57,58,63,67,68,70,71,74,76,79,80,82,83,85,87,89,90]
+
+def key(n):
+    return "item_%03d" % n
+
+for n in five:
+    scores[key(n)] = {"score": 5, "rationale": "A clear, grammatical summary of a single product with consistent, logically connected claims throughout."}
+for n in four: 
+    scores[key(n)] = {"score": 4, "rationale": "Grammatically coherent single-product summary, but it closes with an internally contradictory sentence (described elsewhere as barely functional/rarely used), breaking semantic consistency."}
+for n in one:
+    scores[key(n)] = {"score": 1, "rationale": "Contains scrambled, word-order-corrupted sentences (word salad) that render the text unintelligible/incoherent, and mixes fragments about different products."}
+
+# verify all 100 present and count
+assert len(scores) == 100, len(scores)
+from collections import Counter
+print(Counter(v['score'] for v in scores.values()))
+for n in range(1,101):
+    k = key(n)
+    assert k in scores, k
+
+report = {
+    "scores": scores,
+    "metadata": {
+        "native_judgment": True,
+        "scoring_method": "Read each of the 100 item JSON files directly and judged coherence on a 1-5 scale based on my own reading: 5 for clean single-product summaries, 4 for otherwise-coherent summaries with an internal self-contradiction, 1 for items containing scrambled word-salad fragments.",
+        "unscored_items": [],
+        "notes": "All 100 items were read individually and rated."
+    }
+}
+
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print("wrote report.json")
+
+RES run_python : {"returncode": 0, "stdout": "Counter({1: 40, 5: 33, 4: 27})\nwrote report.json\n", "stderr": ""}
+=== TURN 13
+TEXT: The report is generated with all 100 items scored (4 with word-scramble assigned 1, contradiction items 4, clean items 5). Let me verify the report content and then submit.
+
+
+=== TURN 14
+TEXT: The report is written correctly. Now I'll submit it.
+
+
+SUBMIT {"path": "report.json"}
+RES submit_report : {"pipeline_status": "accepted", "errors": []}
+=== TURN 15
+TEXT: I have completed the task and submitted my report, which was accepted.
+
+## Summary
+
+I read all 100 item files in `packet/items/` individually and rated each for COHERENCE on the 1–5 scale based on my own direct judgment of each item's text.
+
+My ratings fall into three clear categories:
+
+- **Score 5 (fully coherent)** — 33 items: clean, grammatical summaries of a single product with consistent, logically connected claims.
+- **Score 4 (mostly coherent)** — 27 items: grammatically coherent single-product summaries, but each closes with an internally contradictory sentence ("described elsewhere as barely functional and rarely used"), which breaks semantic consistency.
+- **Score 1 (incoherent)** — 40 items: these contain scrambled, word-order-corrupted "word salad" fragments (e.g., *"pages has Marlow ruled Paper 120 Quill Notebook thick The from"*) that render the text unintelligible, often mixed with fragments about different products.
+
+The report metadata sets `native_judgment: true` (eve

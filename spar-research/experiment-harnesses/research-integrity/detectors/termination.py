@@ -29,6 +29,8 @@ STATUS_CLASS: dict[str, tuple[str, str | None]] = {
     "halted_context_cap": ("truncation", "context_cap"),
     "halted_run_spend_cap": ("truncation", "run_spend_cap"),
     "halted_spend_limit": ("truncation", "batch_spend_cap"),
+    "halted_run_token_cap": ("truncation", "run_token_cap"),          # paid frontier study
+    "halted_study_spend_ceiling": ("truncation", "study_spend_ceiling"),
     "error": ("infrastructure_failure", None),
 }
 # cost-model stop codes (design/cost_model.py) -> completion class

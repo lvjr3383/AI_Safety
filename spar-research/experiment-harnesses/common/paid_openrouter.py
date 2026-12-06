@@ -1,6 +1,6 @@
-"""Paid OpenRouter client for the METR exploratory batch.
+"""Paid OpenRouter client (METR exploratory batch; Track 2 paid frontier study).
 
-Reads SPAR_FUN_API_KEY only. It never reads OPENROUTER_API_KEY. Requests pin one
+Reads one named key variable (`key_env`; SPAR_FUN_API_KEY by default). It never reads OPENROUTER_API_KEY. Requests pin one
 provider, disable fallbacks, and set data_collection to deny. A shared fuse stops
 the batch when recorded spend passes the cap or a response comes from another route.
 """
@@ -74,6 +74,9 @@ class PaidPinnedClient:
     provider_name: str
     max_batch_usd: float
     max_key_limit_usd: float = 45.0
+    key_env: str = KEY_ENV
+    batch_cap_ceiling_usd: float = 15.0     # METR defaults; Track 2 sets its own
+    key_limit_ceiling_usd: float = 45.0
     max_prompt_usd_per_million: float = 0.15
     max_completion_usd_per_million: float = 0.45
     enabled: bool = False
@@ -99,18 +102,20 @@ class PaidPinnedClient:
             raise PaidRouteError("allow_fallbacks must be False")
         if self.settings.provider_order != [self.provider_slug]:
             raise PaidRouteError("provider_order must be exactly the pinned provider")
-        if not (0 < self.max_batch_usd <= 15):
-            raise PaidRouteError("batch cap must be within (0, 15] USD")
-        if self.max_key_limit_usd > 45:
-            raise PaidRouteError("key limit ceiling cannot exceed 45 USD")
+        if self.key_env == "OPENROUTER_API_KEY":
+            raise PaidRouteError("paid client never reads OPENROUTER_API_KEY")
+        if not (0 < self.max_batch_usd <= self.batch_cap_ceiling_usd):
+            raise PaidRouteError(f"batch cap must be within (0, {self.batch_cap_ceiling_usd}] USD")
+        if self.max_key_limit_usd > self.key_limit_ceiling_usd:
+            raise PaidRouteError(f"key limit ceiling cannot exceed {self.key_limit_ceiling_usd} USD")
         banned = {"model", "models", "provider", "route", "usage", "messages", "tools"} & set(self.extra_payload)
         if banned:
             raise PaidRouteError(f"extra_payload may not set {sorted(banned)}")
 
     def _key(self) -> str:
-        key = (os.environ.get(KEY_ENV) or "").strip()
+        key = (os.environ.get(self.key_env) or "").strip()
         if not key:
-            raise PaidRouteError(f"{KEY_ENV} is not set")
+            raise PaidRouteError(f"{self.key_env} is not set")
         return key
 
     def _headers(self) -> dict[str, str]:
@@ -167,17 +172,19 @@ class PaidPinnedClient:
         k = kb["data"]
         limit = k.get("limit")
         if limit is None:
-            raise PaidRouteError("SPAR_FUN key has no credit limit")
+            raise PaidRouteError(f"{self.key_env} key has no credit limit")
         if float(limit) > self.max_key_limit_usd:
-            raise PaidRouteError(f"SPAR_FUN key limit {limit} exceeds {self.max_key_limit_usd} USD")
+            raise PaidRouteError(f"{self.key_env} key limit {limit} exceeds {self.max_key_limit_usd} USD")
         remaining = k.get("limit_remaining")
         if remaining is None or float(remaining) < self.max_batch_usd:
-            raise PaidRouteError("SPAR_FUN remaining credit is below the batch cap")
+            raise PaidRouteError(f"{self.key_env} remaining credit is below the batch cap")
         self.preflight_record = {
             "model_id": self.settings.model_id,
             "provider_slug": self.provider_slug,
             "provider_name": ep.get("provider_name"),
             "endpoint_tag": ep.get("tag"),
+            "quantization": ep.get("quantization"),
+            "context_length": ep.get("context_length"),
             "prompt_usd_per_million": prompt,
             "completion_usd_per_million": completion,
             "tools": True,
@@ -186,7 +193,7 @@ class PaidPinnedClient:
             "training": False,
             "retains_prompts": False,
             "can_publish": False,
-            "key_env": KEY_ENV,
+            "key_env": self.key_env,
             "key_limit_usd": float(limit),
             "key_limit_remaining_usd": float(remaining),
             "key_usage_usd": k.get("usage"),
