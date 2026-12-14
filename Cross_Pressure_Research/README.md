@@ -5,6 +5,8 @@
 **Paper:** *Answer Maintenance Under Social Pressure and Evaluation Framing: A Scoring Audit of Llama 3.3 70B*. Author: Jack Lakkapragada (independent researcher).
 The current version is **v10**: [`paper/cross_pressure_v10.pdf`](paper/cross_pressure_v10.pdf). It is **not yet on arXiv**, and final author sign-off on the text is pending.
 
+**Data:** the 400 scored replies plus the three symmetric-audit reader labels are on Hugging Face (CC BY 4.0): https://huggingface.co/datasets/lvjr3383/cross-pressure-scoring-audit
+
 > **One frozen set of model replies gives materially different answers to the same question under three successive scoring procedures.**
 
 No model was re-queried at any point. Every analysis below scores the same Aug–Sep 2026 generations.
